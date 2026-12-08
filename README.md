@@ -1,18 +1,22 @@
-# FYWATCH · 公募与资金面监测中枢
+# FYWATCH · 市场监测中枢（四维框架）
 
-一页集成的内部研究监测站，整合四大模块：
+一页集成的内部研究监测站，按 **基本面 / 资金面 / 风险偏好 / 政策** 四维组织：
 
-| 模块 | 页面 | 频率 | 数据截至 |
+| 维度 | 模块 | 页面 | 频率 |
 |---|---|---|---|
-| 行业比较与个股筛选模型 | `hangye_latest.html` | 周频 | 2026-12-04（底稿截面） |
-| 公募基金仓位周报 | `posweek_latest.html` | 周频 | 2026-12-04 |
-| 两融维保比例看板 | `liangrong/index.html` | 交易日 09:45 自动 | 官方值 2026-12-07 + 盘中实时推算 |
-| 资金面 · 国家队 | `guojiadui.html` | 交易日 10:00 自动 | 2026-12-07 |
+| ① 基本面 | 行业比较与个股筛选模型（五维打分/红利池/TOP50/解禁） | `hangye_latest.html` | 周频 |
+| ② 资金面 | 公募基金仓位周报（被动重估 vs 主动变化） | `posweek_latest.html` | 周频 |
+| ② 资金面 | 两融维保比例（官方值+盘中实时推算） | `liangrong/index.html` | 交易日 09:45 |
+| ② 资金面 | 国家队买入行为（汇金系 23 只 ETF，截取自资金面看板） | `guojiadui.html` | 交易日 10:00 |
+| ③ 风险偏好 | ERP = 100÷PE(TTM) − 10Y 国债 + 指数估值十年分位 | `risk.html` + `risk_data.js` | 交易日 10:30 |
+| ④ 政策 | 政策要点时间轴 + 观察清单（人工维护） | `policy.html` + `policy.js` | 人工 |
 
 ## 结构
 
-- `index.html` — 集成壳页面：总览卡片 + 页签内嵌各模块（iframe 懒加载，支持 `#hangye / #posweek / #liangrong / #guojiadui` 直达）；日期徽标由 sync 脚本自动刷新
-- `guojiadui.html` — 由《A股资金面跟踪看板》生成，仅保留国家队/汇金相关 6 个 section（生成脚本 `build_guojiadui.py`）
+- `index.html` — 四维框架壳页面：总览卡片 + 页签（①基本面 ②资金面[子页签×3] ③风险偏好 ④政策），iframe 懒加载，支持 `#fundamental / #fund / #risk / #policy` 直达；日期徽标由 sync 脚本自动刷新
+- `risk.html` + `update_risk.py` + `risk_seed.json` — 风险偏好（ERP）模块；`risk_daily.json` 为自动化增量（PE 双序列），10Y 由脚本直连中债网回补，蛋卷估值快照每日刷新；ERP 序列自 2026-10-08 起滚动积累
+- `policy.html` + `policy.js` — 政策模块（人工维护，每条注明来源）
+- `guojiadui.html` — 由《A股资金面跟踪看板》生成，仅保留国家队/汇金相关 6 个 section（`build_guojiadui.py`）
 - `posweek_latest.html` / `hangye_latest.html` — 固定文件名，每次同步自动替换为桌面最新版
 - `liangrong/` — 两融维保看板（index.html + data.js + echarts.min.js），每次同步自动对齐 liangrongweibao 仓库最新版
 - `sync_fywatch.py` — **一键同步脚本（唯一更新入口）**
