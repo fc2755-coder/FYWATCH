@@ -80,7 +80,7 @@ footer{max-width:1440px;margin:0 auto;padding:16px 28px 30px;font-size:11.5px;co
       <h1>FYWATCH · 公募与资金面监测中枢</h1>
       <div class="sub">行业比较 ｜ 公募仓位 ｜ 两融维保 ｜ 国家队资金 —— 一页集成</div>
     </div>
-    <div class="right">数据截至 <b id="asof">2026-12-07</b><br>页面生成 2026-12-08</div>
+    <div class="right">数据截至 <b id="asof">2026-12-07</b><br>页面生成 <b id="gen">2026-12-08</b></div>
   </div>
 </header>
 
@@ -100,36 +100,36 @@ footer{max-width:1440px;margin:0 auto;padding:16px 28px 30px;font-size:11.5px;co
       <h2>四大监测模块，一页集成</h2>
       <p>本页整合行业比较与个股筛选模型、公募基金仓位周报、两融维保比例看板、资金面国家队监测四个模块。行业比较与仓位周报为周频更新（随内部底稿），两融维保比例为交易日 09:45 自动拉取 iFinD EDB 官方值并叠加盘中实时推算，国家队板块截取自《A股资金面跟踪看板》（交易日 10:00 自动更新）。</p>
       <div class="chips">
-        <span class="chip">行业截面 2026-12-04</span>
-        <span class="chip">仓位周报 2026-12-04</span>
-        <span class="chip">两融官方值 2026-12-07 · 盘中实时</span>
-        <span class="chip">国家队 2026-12-07</span>
+        <span class="chip" id="c-hangye">行业截面 2026-12-04</span>
+        <span class="chip" id="c-posweek">仓位周报 2026-12-04</span>
+        <span class="chip" id="c-liangrong">两融官方值 2026-12-07 · 盘中实时</span>
+        <span class="chip" id="c-guojiadui">国家队 2026-12-07</span>
       </div>
     </div>
     <div class="grid">
       <div class="mod" style="--ac:var(--indigo)">
-        <span class="tag">周频 · 截面 2026-12-04</span>
+        <span class="tag" id="t-hangye">周频 · 截面 2026-12-04</span>
         <h3>行业比较与个股筛选模型</h3>
         <p>申万一级 / 二级行业与全A个股五维打分：盈利动能、盈利质量、估值性价比、长期底部、拥挤度安全分；附红利资产池、TOP50 组合、解禁预警与评分口径明细。</p>
         <div class="meta">来源：多维数据比较底稿 + 公募持仓 + 东财月线/F10</div>
-        <div class="btns"><button class="btn pri" data-go="hangye">进入模块</button><a class="btn gho" href="hangye_20261204.html" target="_blank">新窗口打开</a></div>
+        <div class="btns"><button class="btn pri" data-go="hangye">进入模块</button><a class="btn gho" href="hangye_latest.html" target="_blank">新窗口打开</a></div>
       </div>
       <div class="mod" style="--ac:var(--teal)">
-        <span class="tag">周频 · 2026-12-04</span>
+        <span class="tag" id="t-posweek">周频 · 2026-12-04</span>
         <h3>公募基金仓位周报</h3>
         <p>行业仓位变化分解为被动重估与主动变化（模型估算看方向）；电子+通信科技仓位合计与周度拆分；Q3 末重仓科技 200 只基金的事件日不对称跟踪。</p>
         <div class="meta">来源：主动权益基金日频收益率面板 + 2026Q3 基金数据库</div>
-        <div class="btns"><button class="btn pri" data-go="posweek">进入模块</button><a class="btn gho" href="posweek_20261204.html" target="_blank">新窗口打开</a></div>
+        <div class="btns"><button class="btn pri" data-go="posweek">进入模块</button><a class="btn gho" href="posweek_latest.html" target="_blank">新窗口打开</a></div>
       </div>
       <div class="mod" style="--ac:var(--amber)">
-        <span class="tag">日频 · 官方值 2026-12-07</span>
+        <span class="tag" id="t-liangrong">日频 · 官方值 2026-12-07</span>
         <h3>两融维保比例看板</h3>
         <p>全市场融资融券维持担保比例：官方公布值 + OLS 模型盘中实时推算；290% 过热线 / 230% 底部线阈值信号、2015 年以来历史分位与前瞻检验。</p>
         <div class="meta">来源：iFinD EDB S016720337/S019833832 · 交易日 09:45 自动更新</div>
         <div class="btns"><button class="btn pri" data-go="liangrong">进入模块</button><a class="btn gho" href="liangrong/index.html" target="_blank">新窗口打开</a></div>
       </div>
       <div class="mod" style="--ac:var(--crimson)">
-        <span class="tag">日频 · 2026-12-07</span>
+        <span class="tag" id="t-guojiadui">日频 · 2026-12-07</span>
         <h3>资金面 · 国家队</h3>
         <p>截取自《A股资金面跟踪看板》国家队部分：汇金系 23 只 ETF 动向、国家队 vs 杠杆盘、两轮与历史轮次对比、救市事件效应、持仓成本浮盈亏与赎回条件。</p>
         <div class="meta">来源：橘子 MCP 汇金 23 只 ETF 日频明细 · 交易日 10:00 自动更新</div>
@@ -139,8 +139,8 @@ footer{max-width:1440px;margin:0 auto;padding:16px 28px 30px;font-size:11.5px;co
   </section>
 
   <!-- iframe 视图 -->
-  <section class="view" id="v-hangye"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载行业比较模型（约 8MB，首次加载稍慢）…</div><iframe data-src="hangye_20261204.html" title="行业比较与个股筛选模型"></iframe></div></section>
-  <section class="view" id="v-posweek"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载公募基金仓位周报…</div><iframe data-src="posweek_20261204.html" title="公募基金仓位周报"></iframe></div></section>
+  <section class="view" id="v-hangye"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载行业比较模型（约 8MB，首次加载稍慢）…</div><iframe data-src="hangye_latest.html" title="行业比较与个股筛选模型"></iframe></div></section>
+  <section class="view" id="v-posweek"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载公募基金仓位周报…</div><iframe data-src="posweek_latest.html" title="公募基金仓位周报"></iframe></div></section>
   <section class="view" id="v-liangrong"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载两融维保比例看板…</div><iframe data-src="liangrong/index.html" title="两融维保比例看板"></iframe></div></section>
   <section class="view" id="v-guojiadui"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载资金面 · 国家队监测…</div><iframe data-src="guojiadui.html" title="资金面国家队监测"></iframe></div></section>
 

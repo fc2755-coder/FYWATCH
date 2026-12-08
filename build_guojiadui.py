@@ -5,8 +5,9 @@
 """
 import io, re, sys
 
-SRC = r"C:/Users/Owner/Desktop/A股资金面跟踪看板.html"
-DST = r"C:/Users/Owner/WorkBuddy/2026-12-08-14-53-16/fywatch/guojiadui.html"
+# 可传参：python build_guojiadui.py [源HTML] [输出HTML]
+SRC = sys.argv[1] if len(sys.argv) > 1 else r"C:/Users/Owner/Desktop/A股资金面跟踪看板.html"
+DST = sys.argv[2] if len(sys.argv) > 2 else r"C:/Users/Owner/WorkBuddy/2026-12-08-14-53-16/fywatch/guojiadui.html"
 
 h = io.open(SRC, encoding="utf-8").read()
 
