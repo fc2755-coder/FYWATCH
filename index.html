@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FYWATCH · 公募与资金面监测中枢</title>
+<title>FYWATCH · 基本面 / 资金面 / 风险偏好 / 政策 监测中枢</title>
 <style>
 :root{
   --bg:#f5f7fb; --card:#ffffff; --ink:#0f172a; --ink2:#475569; --ink3:#94a3b8;
-  --line:#e2e8f0; --brand:#1d4ed8; --brand2:#1e40af;
-  --indigo:#4f46e5; --teal:#0d9488; --amber:#d97706; --crimson:#be123c;
+  --line:#e2e8f0; --brand:#1d4ed8;
+  --indigo:#4f46e5; --teal:#0d9488; --amber:#d97706; --crimson:#be123c; --violet:#7c3aed;
   --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.18);
   --radius:14px;
 }
@@ -16,7 +16,6 @@
 body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-decoration:none}
 
-/* ---------- header ---------- */
 header{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,#0b1220 0%,#101d3a 55%,#14264d 100%);color:#fff;box-shadow:0 2px 12px rgba(2,6,23,.35)}
 .hd{max-width:1440px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:14px}
 .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.5px;box-shadow:0 4px 14px rgba(59,130,246,.45)}
@@ -25,50 +24,52 @@ header{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,#0b122
 .hd .right{margin-left:auto;text-align:right;font-size:12px;color:#93a6c8}
 .hd .right b{color:#e2e8f0;font-weight:600}
 
-/* ---------- tabs ---------- */
 nav{position:sticky;top:65px;z-index:49;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.tabs{max-width:1440px;margin:0 auto;padding:10px 28px;display:flex;gap:8px;overflow-x:auto}
+.tabs{max-width:1440px;margin:0 auto;padding:10px 28px;display:flex;gap:8px;overflow-x:auto;align-items:center}
 .tab{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:13.5px;font-weight:600;padding:8px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .18s;display:flex;align-items:center;gap:7px}
 .tab .dot{width:8px;height:8px;border-radius:50%}
 .tab:hover{border-color:#c7d2fe;color:var(--ink)}
 .tab.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px -4px rgba(29,78,216,.5)}
+.subtab{border:1px dashed var(--line);background:transparent;color:var(--ink3);font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .18s;display:none}
+.subtab.show{display:inline-flex}
+.subtab.on{border-style:solid;color:#fff;background:var(--teal);border-color:var(--teal)}
 
 main{max-width:1440px;margin:0 auto;padding:24px 28px 0}
 .view{display:none}
 .view.on{display:block}
 
-/* ---------- overview ---------- */
 .hero{background:linear-gradient(120deg,#eef4ff 0%,#f8f5ff 100%);border:1px solid #dbe6ff;border-radius:var(--radius);padding:26px 30px;margin-bottom:20px}
 .hero h2{font-size:21px;font-weight:800;letter-spacing:.3px}
-.hero p{color:var(--ink2);font-size:13.5px;margin-top:8px;line-height:1.8;max-width:960px}
+.hero p{color:var(--ink2);font-size:13.5px;margin-top:8px;line-height:1.8;max-width:1000px}
 .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{font-size:12px;font-weight:600;color:#1e40af;background:#fff;border:1px solid #c7d7ff;border-radius:999px;padding:4px 12px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;padding-bottom:28px}
-.mod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
-.mod::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
-.mod:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(15,23,42,.06),0 18px 36px -14px rgba(15,23,42,.25)}
-.mod .tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,#fff);border:1px solid color-mix(in srgb,var(--ac) 25%,#fff);border-radius:999px;padding:3px 10px;width:fit-content}
-.mod h3{font-size:16.5px;font-weight:800}
-.mod p{font-size:12.8px;color:var(--ink2);line-height:1.75;flex:1}
-.mod .meta{font-size:11.5px;color:var(--ink3)}
-.mod .btns{display:flex;gap:8px;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding-bottom:12px}
+.dim{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+.dim::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.dim:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(15,23,42,.06),0 18px 36px -14px rgba(15,23,42,.25)}
+.dim .tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,#fff);border:1px solid color-mix(in srgb,var(--ac) 25%,#fff);border-radius:999px;padding:3px 10px;width:fit-content}
+.dim h3{font-size:16.5px;font-weight:800}
+.dim h3 .no{color:var(--ac);margin-right:6px}
+.dim p{font-size:12.8px;color:var(--ink2);line-height:1.75;flex:1}
+.dim .meta{font-size:11.5px;color:var(--ink3)}
+.dim .btns{display:flex;gap:8px;margin-top:2px}
 .btn{font-size:12.5px;font-weight:700;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid transparent;transition:all .15s}
 .btn.pri{background:var(--ac);color:#fff}
 .btn.pri:hover{filter:brightness(1.08)}
 .btn.gho{background:#fff;border-color:var(--line);color:var(--ink2)}
 .btn.gho:hover{border-color:var(--ac);color:var(--ac)}
 
-/* ---------- iframe ---------- */
 .frame-wrap{position:relative;height:calc(100vh - 190px);min-height:560px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}
-.frame-wrap iframe{width:100%;height:100%;border:0;display:block}
+.frame-wrap iframe{width:100%;height:100%;border:0;display:none}
+.frame-wrap iframe.on{display:block}
 .spin{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#fff;z-index:2;font-size:13px;color:var(--ink3)}
 .spin.hide{display:none}
 .ring{width:30px;height:30px;border-radius:50%;border:3px solid #dbe3f0;border-top-color:var(--brand);animation:sp 0.8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 footer{max-width:1440px;margin:0 auto;padding:16px 28px 30px;font-size:11.5px;color:var(--ink3);line-height:1.9}
-@media (max-width:760px){.hd{padding:12px 16px}.main,main{padding:16px 12px 0}.tabs{padding:8px 12px}}
+@media (max-width:760px){.hd{padding:12px 16px}main{padding:16px 12px 0}.tabs{padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -77,8 +78,8 @@ footer{max-width:1440px;margin:0 auto;padding:16px 28px 30px;font-size:11.5px;co
   <div class="hd">
     <div class="logo">FY</div>
     <div>
-      <h1>FYWATCH · 公募与资金面监测中枢</h1>
-      <div class="sub">行业比较 ｜ 公募仓位 ｜ 两融维保 ｜ 国家队资金 —— 一页集成</div>
+      <h1>FYWATCH · 市场监测中枢</h1>
+      <div class="sub">基本面 ｜ 资金面 ｜ 风险偏好 ｜ 政策 —— 四维一页</div>
     </div>
     <div class="right">数据截至 <b id="asof">2026-12-07</b><br>页面生成 <b id="gen">2026-12-08</b></div>
   </div>
@@ -86,96 +87,119 @@ footer{max-width:1440px;margin:0 auto;padding:16px 28px 30px;font-size:11.5px;co
 
 <nav><div class="tabs" id="tabs">
   <button class="tab on" data-v="home"><span class="dot" style="background:#1d4ed8"></span>总览</button>
-  <button class="tab" data-v="hangye"><span class="dot" style="background:#4f46e5"></span>行业比较与个股筛选</button>
-  <button class="tab" data-v="posweek"><span class="dot" style="background:#0d9488"></span>公募基金仓位周报</button>
-  <button class="tab" data-v="liangrong"><span class="dot" style="background:#d97706"></span>两融维保比例</button>
-  <button class="tab" data-v="guojiadui"><span class="dot" style="background:#be123c"></span>资金面 · 国家队</button>
+  <button class="tab" data-v="fundamental"><span class="dot" style="background:#4f46e5"></span>① 基本面</button>
+  <button class="tab" data-v="fund"><span class="dot" style="background:#0d9488"></span>② 资金面</button>
+  <button class="subtab" data-f="posweek">公募仓位</button>
+  <button class="subtab" data-f="liangrong">两融维保</button>
+  <button class="subtab" data-f="guojiadui">国家队</button>
+  <button class="tab" data-v="risk"><span class="dot" style="background:#d97706"></span>③ 风险偏好</button>
+  <button class="tab" data-v="policy"><span class="dot" style="background:#7c3aed"></span>④ 政策</button>
 </div></nav>
 
 <main>
 
-  <!-- 总览 -->
   <section class="view on" id="v-home">
     <div class="hero">
-      <h2>四大监测模块，一页集成</h2>
-      <p>本页整合行业比较与个股筛选模型、公募基金仓位周报、两融维保比例看板、资金面国家队监测四个模块。行业比较与仓位周报为周频更新（随内部底稿），两融维保比例为交易日 09:45 自动拉取 iFinD EDB 官方值并叠加盘中实时推算，国家队板块截取自《A股资金面跟踪看板》（交易日 10:00 自动更新）。</p>
+      <h2>四维框架：基本面 · 资金面 · 风险偏好 · 政策</h2>
+      <p>本站以「四维框架」集成市场监测：①基本面看行业盈利与估值（行业比较与个股筛选五维模型）；②资金面跟踪三类资金——公募基金仓位（机构行为）、两融维保比例（杠杆盘风险）、国家队买入行为（汇金系 ETF 净流入与持仓成本）；③风险偏好以 ERP（100÷PE−10Y 国债）为核心，叠加主要指数估值十年分位温度计；④政策以人工维护的政策要点时间轴与观察清单呈现。每交易日 10:30 一个任务自动整合全部数据源并更新本站。</p>
       <div class="chips">
         <span class="chip" id="c-hangye">行业截面 2026-12-04</span>
         <span class="chip" id="c-posweek">仓位周报 2026-12-04</span>
         <span class="chip" id="c-liangrong">两融官方值 2026-12-07 · 盘中实时</span>
         <span class="chip" id="c-guojiadui">国家队 2026-12-07</span>
+        <span class="chip" id="c-risk">ERP 截至 2026-12-07</span>
+        <span class="chip" id="c-policy">政策更新 2026-12-08</span>
       </div>
     </div>
     <div class="grid">
-      <div class="mod" style="--ac:var(--indigo)">
+      <div class="dim" style="--ac:var(--indigo)">
         <span class="tag" id="t-hangye">周频 · 截面 2026-12-04</span>
-        <h3>行业比较与个股筛选模型</h3>
-        <p>申万一级 / 二级行业与全A个股五维打分：盈利动能、盈利质量、估值性价比、长期底部、拥挤度安全分；附红利资产池、TOP50 组合、解禁预警与评分口径明细。</p>
+        <h3><span class="no">①</span>基本面</h3>
+        <p>行业比较与个股筛选模型：申万一级 / 二级行业与全A个股五维打分（盈利动能、盈利质量、估值性价比、长期底部、拥挤度安全分），附红利资产池、TOP50 组合、解禁预警。</p>
         <div class="meta">来源：多维数据比较底稿 + 公募持仓 + 东财月线/F10</div>
-        <div class="btns"><button class="btn pri" data-go="hangye">进入模块</button><a class="btn gho" href="hangye_latest.html" target="_blank">新窗口打开</a></div>
+        <div class="btns"><button class="btn pri" data-go="fundamental">进入模块</button><a class="btn gho" href="hangye_latest.html" target="_blank">新窗口打开</a></div>
       </div>
-      <div class="mod" style="--ac:var(--teal)">
-        <span class="tag" id="t-posweek">周频 · 2026-12-04</span>
-        <h3>公募基金仓位周报</h3>
-        <p>行业仓位变化分解为被动重估与主动变化（模型估算看方向）；电子+通信科技仓位合计与周度拆分；Q3 末重仓科技 200 只基金的事件日不对称跟踪。</p>
-        <div class="meta">来源：主动权益基金日频收益率面板 + 2026Q3 基金数据库</div>
-        <div class="btns"><button class="btn pri" data-go="posweek">进入模块</button><a class="btn gho" href="posweek_latest.html" target="_blank">新窗口打开</a></div>
+      <div class="dim" style="--ac:var(--teal)">
+        <span class="tag">三类资金 · 日/周频</span>
+        <h3><span class="no">②</span>资金面</h3>
+        <p>公募基金仓位周报（被动重估 vs 主动变化、科技仓位跟踪）＋ 两融维保比例（官方值 + 盘中实时推算，290/230 阈值）＋ 国家队买入行为（汇金系 23 只 ETF 动向、两轮对比、持仓成本与赎回条件）。</p>
+        <div class="meta">来源：收益率面板 + iFinD EDB + 橘子 MCP 汇金明细</div>
+        <div class="btns"><button class="btn pri" data-go="fund" data-sub="posweek">进入模块</button></div>
       </div>
-      <div class="mod" style="--ac:var(--amber)">
-        <span class="tag" id="t-liangrong">日频 · 官方值 2026-12-07</span>
-        <h3>两融维保比例看板</h3>
-        <p>全市场融资融券维持担保比例：官方公布值 + OLS 模型盘中实时推算；290% 过热线 / 230% 底部线阈值信号、2015 年以来历史分位与前瞻检验。</p>
-        <div class="meta">来源：iFinD EDB S016720337/S019833832 · 交易日 09:45 自动更新</div>
-        <div class="btns"><button class="btn pri" data-go="liangrong">进入模块</button><a class="btn gho" href="liangrong/index.html" target="_blank">新窗口打开</a></div>
+      <div class="dim" style="--ac:var(--amber)">
+        <span class="tag">日频 · <span id="riskdate">2026-12-07</span></span>
+        <h3><span class="no">③</span>风险偏好</h3>
+        <p>ERP 看板：ERP = 100÷PE(TTM) − 10Y 国债（沪深300 / 中证全指双序列），叠加股债收益差、PE 十年分位温度计与 63 只主要指数估值分位表。</p>
+        <div class="meta">来源：iFinD 指数估值 + 中债网收益率 + 蛋卷估值快照</div>
+        <div class="btns"><button class="btn pri" data-go="risk">进入模块</button><a class="btn gho" href="risk.html" target="_blank">新窗口打开</a></div>
       </div>
-      <div class="mod" style="--ac:var(--crimson)">
-        <span class="tag" id="t-guojiadui">日频 · 2026-12-07</span>
-        <h3>资金面 · 国家队</h3>
-        <p>截取自《A股资金面跟踪看板》国家队部分：汇金系 23 只 ETF 动向、国家队 vs 杠杆盘、两轮与历史轮次对比、救市事件效应、持仓成本浮盈亏与赎回条件。</p>
-        <div class="meta">来源：橘子 MCP 汇金 23 只 ETF 日频明细 · 交易日 10:00 自动更新</div>
-        <div class="btns"><button class="btn pri" data-go="guojiadui">进入模块</button><a class="btn gho" href="guojiadui.html" target="_blank">新窗口打开</a></div>
+      <div class="dim" style="--ac:var(--violet)">
+        <span class="tag">人工维护 · <span id="policydate">2026-12-08</span></span>
+        <h3><span class="no">④</span>政策</h3>
+        <p>政策要点时间轴（资本市场 / 财政 / 货币分标签）与观察清单（如中央经济工作会议），每条注明来源与状态；在仓库 policy.js 中维护，页面自动渲染。</p>
+        <div class="meta">来源：官方发布与公开报道转述，不臆造</div>
+        <div class="btns"><button class="btn pri" data-go="policy">进入模块</button><a class="btn gho" href="policy.html" target="_blank">新窗口打开</a></div>
       </div>
     </div>
   </section>
 
-  <!-- iframe 视图 -->
-  <section class="view" id="v-hangye"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载行业比较模型（约 8MB，首次加载稍慢）…</div><iframe data-src="hangye_latest.html" title="行业比较与个股筛选模型"></iframe></div></section>
-  <section class="view" id="v-posweek"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载公募基金仓位周报…</div><iframe data-src="posweek_latest.html" title="公募基金仓位周报"></iframe></div></section>
-  <section class="view" id="v-liangrong"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载两融维保比例看板…</div><iframe data-src="liangrong/index.html" title="两融维保比例看板"></iframe></div></section>
-  <section class="view" id="v-guojiadui"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载资金面 · 国家队监测…</div><iframe data-src="guojiadui.html" title="资金面国家队监测"></iframe></div></section>
+  <section class="view" id="v-fundamental"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载行业比较模型（约 8MB，首次加载稍慢）…</div>
+    <iframe data-src="hangye_latest.html" title="行业比较与个股筛选模型"></iframe></div></section>
+
+  <section class="view" id="v-fund">
+    <div id="f-posweek" class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载公募基金仓位周报…</div><iframe data-src="posweek_latest.html" title="公募基金仓位周报"></iframe></div>
+    <div id="f-liangrong" class="frame-wrap" style="display:none"><div class="spin"><div class="ring"></div>正在加载两融维保比例看板…</div><iframe data-src="liangrong/index.html" title="两融维保比例看板"></iframe></div>
+    <div id="f-guojiadui" class="frame-wrap" style="display:none"><div class="spin"><div class="ring"></div>正在加载资金面 · 国家队监测…</div><iframe data-src="guojiadui.html" title="资金面国家队监测"></iframe></div>
+  </section>
+
+  <section class="view" id="v-risk"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载风险偏好看板（ERP）…</div><iframe data-src="risk.html" title="风险偏好看板"></iframe></div></section>
+
+  <section class="view" id="v-policy"><div class="frame-wrap"><div class="spin"><div class="ring"></div>正在加载政策监测…</div><iframe data-src="policy.html" title="政策监测"></iframe></div></section>
 
 </main>
 
 <footer>
-  口径说明：行业比较截面日期以《多维数据比较》底稿文件名为准；仓位周报主动变化为模型估算（看方向，非真实交易金额）；两融维保比例官方值 T+1 日发布（T 指交易日），盘中数值为模型实时推算；国家队板块资金流为 ETF 份额变动轧差口径，与两融等渠道口径存在差异。本页仅为内部研究监测用途，不构成投资建议。
+  口径说明：行业比较截面日期以《多维数据比较》底稿文件名为准；仓位周报主动变化为模型估算（看方向，非真实交易金额）；两融维保比例官方值 T+1 日发布（T 指交易日），盘中数值为模型实时推算；国家队板块资金流为 ETF 份额变动轧差口径；ERP = 100÷PE(TTM) − 10Y 国债，日频序列自 2026-10-08 起自动积累，长期分位参考蛋卷十年口径；政策模块为人工维护。本页仅为内部研究监测用途，不构成投资建议。
 </footer>
 
 <script>
 (function(){
-  var loaded = {};
-  function activate(v){
-    document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.dataset.v===v); });
-    document.querySelectorAll('.view').forEach(function(s){ s.classList.toggle('on', s.id==='v-'+v); });
-    if(v==='home') return;
-    var sec = document.getElementById('v-'+v);
+  var curFund = 'posweek';
+  function loadIframe(sec){
     var ifr = sec.querySelector('iframe');
-    if(!loaded[v] && ifr && ifr.dataset.src){
+    if(ifr && ifr.dataset.src && !ifr.src){
+      ifr.addEventListener('load', function(){ var sp = sec.querySelector('.spin'); if(sp) sp.classList.add('hide'); });
       ifr.src = ifr.dataset.src;
-      ifr.addEventListener('load', function(){
-        var sp = sec.querySelector('.spin'); if(sp) sp.classList.add('hide');
-      });
-      loaded[v] = true;
     }
   }
+  function activate(v, fundSub){
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.dataset.v===v); });
+    document.querySelectorAll('.view').forEach(function(s){ s.classList.toggle('on', s.id==='v-'+v); });
+    document.querySelectorAll('.subtab').forEach(function(b){ b.classList.toggle('show', v==='fund'); });
+    if(v==='home') return;
+    var sec = document.getElementById('v-'+v);
+    if(v==='fund'){ switchFund(fundSub || curFund); }
+    else { loadIframe(sec); }
+  }
+  function switchFund(sub){
+    curFund = sub;
+    document.querySelectorAll('.subtab').forEach(function(b){ b.classList.toggle('on', b.dataset.f===sub); });
+    ['posweek','liangrong','guojiadui'].forEach(function(k){
+      var w = document.getElementById('f-'+k);
+      var on = (k===sub);
+      w.style.display = on ? '' : 'none';
+      if(on) loadIframe(w);
+    });
+  }
   document.getElementById('tabs').addEventListener('click', function(e){
-    var t = e.target.closest('.tab'); if(t) activate(t.dataset.v);
+    var t = e.target.closest('.tab'); if(t){ activate(t.dataset.v); return; }
+    var sb = e.target.closest('.subtab'); if(sb){ activate('fund', sb.dataset.f); }
   });
   document.querySelectorAll('[data-go]').forEach(function(b){
-    b.addEventListener('click', function(){ activate(b.dataset.go); window.scrollTo({top:0}); });
+    b.addEventListener('click', function(){ activate(b.dataset.go, b.dataset.sub); window.scrollTo({top:0}); });
   });
-  // URL hash 直达模块
   var h = (location.hash||'').replace('#','');
-  if(['hangye','posweek','liangrong','guojiadui'].indexOf(h)>=0) activate(h);
+  if(['fundamental','fund','risk','policy'].indexOf(h)>=0) activate(h);
 })();
 </script>
 </body>
