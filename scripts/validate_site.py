@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "national.html", "national-logic.html", "margin.html", "margin-logic.html", "fund.html"]
+PAGES = ["index.html", "national.html", "national-logic.html", "margin.html", "margin-logic.html", "fund.html", "unlock.html"]
 errors = []
 
 
@@ -20,7 +20,7 @@ def require(condition, message):
 
 def json_after(text, marker):
     start = text.index(marker) + len(marker)
-    return json.JSONDecoder().raw_decode(text[start:])[0]
+    return json.JSONDecoder().raw_decode(text[start:].lstrip())[0]
 
 
 for name in PAGES:
@@ -42,11 +42,15 @@ national = (ROOT / "national.html").read_text(encoding="utf-8")
 margin = (ROOT / "margin.html").read_text(encoding="utf-8")
 logic = (ROOT / "national-logic.html").read_text(encoding="utf-8")
 fund = (ROOT / "fund.html").read_text(encoding="utf-8")
+unlock = (ROOT / "unlock.html").read_text(encoding="utf-8")
 require('data-sec="4"' in national and 'data-sec="10"' in national, "national sections 4/10 missing")
 require('data-sec="8"' in logic and 'fy-logic-primer' in logic, "national logic content missing")
 for element in ["estVal", "offVal", "c_main", "t_recent", "chart2a", "chart2b", "chart2d"]:
     require(f'id="{element}"' in margin, f"margin element missing: {element}")
 require("第一部分｜行业仓位周报" in fund and "第二部分｜Q3末重仓科技" in fund, "fund report sections missing")
+for element in ["chart-month", "chart-dec", "chart-ind", "tbl-top", "unlock-event-chart"]:
+    require(f'id="{element}"' in unlock, f"unlock element missing: {element}")
+require("70 起" in unlock and "+22.5%" in unlock and "-4.1%" in unlock, "unlock history study missing")
 
 margin_data = json_after((ROOT / "data/margin.js").read_text(encoding="utf-8"), "var DATA = ")
 series = margin_data["series"]
@@ -54,9 +58,10 @@ require(len(series["dates"]) == len(series["wb"]) == len(series["csi"]), "margin
 require(series["dates"][-1] == margin_data["kpi"]["official_date"], "margin official date mismatch")
 require(series["dates"][-1] == "2026-12-08" or series["dates"][-1] > "2026-12-08", "unexpected stale margin fixture")
 summary = json.loads((ROOT / "data/summary.json").read_text(encoding="utf-8"))
-for key in ["national", "margin", "fund"]:
+for key in ["national", "margin", "fund", "unlock"]:
     require(key in summary, f"summary section missing: {key}")
 require(summary["national"]["date"] == json_after(national, "var NC = ")["dates"][-1], "national summary date mismatch")
+require(summary["unlock"]["date"] == json_after(unlock, "const D =")["cutoff"], "unlock summary date mismatch")
 
 node = shutil.which("node")
 if node:

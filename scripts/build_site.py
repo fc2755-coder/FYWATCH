@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NATIONAL_URL = "https://raw.githubusercontent.com/fc2755-coder/SWSMULiquidityWatch/main/index.html"
 MARGIN_URL = "https://raw.githubusercontent.com/fc2755-coder/liangrongweibao/main/index.html"
 ECHARTS_URL = "https://raw.githubusercontent.com/fc2755-coder/liangrongweibao/main/echarts.min.js"
+UNLOCK_URL = "https://unlock-pressure-dashboard.app.workbuddy.host/?sharecode=3SL7PWTC75&shareId=d2372b025cd8410d86ce050225840cec"
 BJT = timezone(timedelta(hours=8))
 DISCLAIMER = '<footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer>'
 
@@ -52,12 +53,13 @@ def fetch(url):
 
 def json_after(text, marker):
     start = text.index(marker) + len(marker)
-    return json.JSONDecoder().raw_decode(text[start:])[0]
+    return json.JSONDecoder().raw_decode(text[start:].lstrip())[0]
 
 
 def header(active, title, description, chips, actions=""):
     items = [("home", "index.html", "总览"), ("national", "national.html", "国家队"),
-             ("margin", "margin.html", "两融"), ("fund", "fund.html", "公募基金")]
+             ("margin", "margin.html", "两融"), ("fund", "fund.html", "公募基金"),
+             ("unlock", "unlock.html", "解禁")]
     nav = "".join('<a%s href="%s">%s</a>' % (' class="active"' if key == active else "", url, label)
                   for key, url, label in items)
     chip_html = "".join('<span class="fy-chip%s">%s</span>' % (" live" if i == 0 else "", html.escape(x))
@@ -67,7 +69,7 @@ def header(active, title, description, chips, actions=""):
 <nav class="fy-nav" aria-label="主导航">{nav}</nav>
 <div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
 </div></header>
-<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / CAPITAL FLOW</div><h1>{title}</h1><p>{description}</p><div class="fy-chip-row">{chip_html}</div></div><div class="fy-module-actions">{actions}</div></section>'''
+<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET MONITOR</div><h1>{title}</h1><p>{description}</p><div class="fy-chip-row">{chip_html}</div></div><div class="fy-module-actions">{actions}</div></section>'''
 
 
 def assets_and_refresh(title):
@@ -206,11 +208,72 @@ def build_fund(source, date):
     return finish_page(text, title + "｜FYWATCH")
 
 
-def build_summary(national, margin_data, fund):
+HISTORY_BLOCK = '''
+<div class="card unlock-history">
+  <div class="unlock-history-head"><h2>历史检验</h2><span>2021 年以来 · 解禁比例 &gt;50% · 70 起 · 日历日</span></div>
+  <div class="unlock-history-kpis"><div><b class="down">-2.0%</b><span>前 28 日 · 胜率 36%</span></div><div><b class="up">+2.9%</b><span>后 28 日 · 胜率 58%</span></div><div><b class="down">-4.1%</b><span>弱市 × 前涨 · 后 28 日</span></div></div>
+  <div class="unlock-history-grid"><div id="unlock-event-chart" class="unlock-event-chart"></div><div class="unlock-group-wrap"><table class="unlock-group-table"><thead><tr><th>分组</th><th>样本</th><th>后 28 日均值</th><th>胜率</th></tr></thead><tbody>
+  <tr><td>强市（25—26）× 前涨</td><td>10</td><td class="up">+22.5%</td><td>70%</td></tr>
+  <tr><td>强市 × 前跌</td><td>26</td><td class="up">+3.2%</td><td>62%</td></tr>
+  <tr><td>弱市（21—24）× 前涨</td><td>16</td><td class="down">-4.1%</td><td>50%</td></tr>
+  <tr><td>弱市 × 前跌</td><td>18</td><td class="down">-2.3%</td><td>33%</td></tr>
+  </tbody></table><div class="unlock-weak-years">弱市后 28 日：2022 <b>-7.8%</b> · 2023 <b>-2.1%</b> · 2024 <b>-6.3%</b></div></div></div>
+  <div class="unlock-history-note">事前抢跑，事后落地；弱市放大冲击。历史研究快照与未来解禁日历分开呈现。</div>
+</div>
+'''
+
+HISTORY_SCRIPT = '''
+<script>
+(function(){
+  var labels=['前28日','前1周','T+7日','T+14日','T+28日','T+56日','T+90日'];
+  var returns=[-2.0,-1.0,0.9,1.0,2.9,6.7,4.3],wins=[36,34,51,49,58,56,48];
+  echarts.init(document.getElementById('unlock-event-chart')).setOption({
+    animation:false,title:{text:'解禁前抢跑抛压，解禁后利空落地',left:0,top:0,textStyle:{fontSize:14,color:'#173b65'}},
+    tooltip:{trigger:'axis'},legend:{top:2,right:0,data:['平均涨跌幅','胜率']},
+    grid:{left:48,right:48,top:58,bottom:32},xAxis:{type:'category',data:labels,axisLabel:{fontSize:11}},
+    yAxis:[{type:'value',name:'均值 %',splitLine:{lineStyle:{color:'#edf1f6'}}},{type:'value',name:'胜率 %',min:0,max:100,splitLine:{show:false}}],
+    series:[{name:'平均涨跌幅',type:'bar',barWidth:'48%',data:returns.map(function(v){return {value:v,itemStyle:{color:v>=0?'#c93434':'#07834f'}}}),label:{show:true,position:'top',formatter:function(p){return (p.value>0?'+':'')+p.value.toFixed(1)+'%'},fontSize:10}},
+      {name:'胜率',type:'line',yAxisIndex:1,data:wins,symbolSize:6,lineStyle:{color:'#c5962d'},itemStyle:{color:'#c5962d'},label:{show:true,formatter:'{c}%',fontSize:10}}]
+  });
+})();
+</script>
+'''
+
+
+def build_unlock(source, date):
+    d = json_after(source, "const D =")
+    hk = json_after(source, "const HK =")
+    text = re.sub(r'<script>\s*/\*\s*\n\s*\*\s*Licensed to the Apache Software Foundation.*?</script>',
+                  '<script src="assets/echarts.min.js"></script>', source, count=1, flags=re.S)
+    text = text.replace('<h1>', '<h1 class="fy-original-header">', 1)
+    text = text.replace('<div class="meta">', '<div class="meta fy-original-header">', 1)
+    text = text.replace('<div class="summary" id="summary"></div>',
+                        '<div class="summary" id="summary"></div>' + HISTORY_BLOCK, 1)
+    text = text.replace('⚠ ', '')
+    july = next(x[1] for x in d["cb"] if x[0] == "2027-07") + next(x[1] for x in d["kc"] if x[0] == "2027-07")
+    december27 = next(x[1] for x in d["cb"] if x[0] == "2027-12") + next(x[1] for x in d["kc"] if x[0] == "2027-12")
+    cx = d["top"][0]
+    dp = next(x for x in d["top"] if x[5] == "大普微-UW")
+    text = re.sub(r'4\. 2027-07 解禁 .*?<br>',
+                  f'4. 2027-07 解禁 {july:,.0f} 亿元，其中长鑫科技一笔 {cx[7]:,.0f} 亿元（占全区间 {cx[8]:.1f}%），单月数据对单一事件高度敏感；2027-12 合计约 {december27:,.0f} 亿元，大普微-UW 为 {dp[7]:,.0f} 亿元。<br>', text, count=1, flags=re.S)
+    verify = ('<br>    7. <b>同花顺交叉核对（2026-12-09）</b>：摩尔线程-U（688795.SH）、百奥赛图（688796.SH）、国际复材（301526.SZ）的解禁日期、数量、股份类型及收盘价均一致；长鑫科技（688825.SH）2027-07 事件暂未获同花顺事件库返回，沿用 Wind 底稿。')
+    text = text.replace('混合排序按 1 港元 ≈ 0.92 人民币近似折算。', '混合排序按 1 港元 ≈ 0.92 人民币近似折算。' + verify, 1)
+    title = "解禁｜压力窗口与历史检验"
+    intro = header("unlock", title, "解禁日历 · 压力窗口 · 事件研究",
+                   [date + " 收盘重估", "A 股＋港股", "70 起历史案例"], '<a class="fy-btn" href="index.html">返回总览 →</a>')
+    auto = '<div class="fy-auto-note"><span><i></i>解禁市值按最新收盘价重估；历史检验为研究快照，不与未来日历混算。</span></div>'
+    text = re.sub(r'<body>', '<body class="fy-source-page fy-unlock-page">' + intro + auto, text, count=1)
+    text = text.replace('</body>', HISTORY_SCRIPT + '\n</body>', 1)
+    return finish_page(text, title + "｜FYWATCH")
+
+
+def build_summary(national, margin_data, fund, unlock_source):
     nc = json_after(national, "var NC = ")
     groups = json_after(national, "var HJ_GROUPS = ")
     margin = json_after(margin_data, "var DATA = ")
     cohort = fund["cohort"]
+    unlock = json_after(unlock_source, "const D =")
+    unlock_hk = json_after(unlock_source, "const HK =")
     estimate = margin.get("estimate") or {}
     summary = {
         "generated_at": datetime.now(BJT).strftime("%Y-%m-%d %H:%M:%S"),
@@ -221,7 +284,10 @@ def build_summary(national, margin_data, fund):
                    "estimate_delta": estimate.get("dwb_main"), "estimate_at": estimate.get("fetched_at")},
         "fund": {"date": fund["summary"]["latest_date"], "ec_current": fund["summary"]["ec_current"],
                  "ec_week_total": fund["summary"]["ec_week_total"], "ec_week_active": fund["summary"]["ec_week_active"],
-                 "cohort_ec_current": round(sum(cohort["indCur"][:2]), 2)}
+                 "cohort_ec_current": round(sum(cohort["indCur"][:2]), 2)},
+        "unlock": {"date": unlock["cutoff"], "dec_total": unlock["dec_total"], "dec_cnt": unlock["dec_cnt"],
+                   "total": unlock["total"], "hk_dec_total": unlock_hk["dec_total"], "events": unlock["events"],
+                   "history_n": 70}
     }
     write(ROOT / "data/summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     write(ROOT / "data/summary.js", "window.FY_SUMMARY = " + json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + ";\n")
@@ -233,6 +299,7 @@ def main():
     parser.add_argument("--national-source")
     parser.add_argument("--margin-repo")
     parser.add_argument("--fund-source")
+    parser.add_argument("--unlock-source")
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
 
@@ -269,6 +336,18 @@ def main():
         fund_path = ROOT / "sources/fund_weekly.html"
     fund_source = read(fund_path)
 
+    if args.unlock_source:
+        unlock_source = read(args.unlock_source)
+    elif args.fetch:
+        try:
+            unlock_source = fetch(UNLOCK_URL).decode("utf-8").replace("\r\n", "\n")
+        except Exception as exc:
+            print(f"[warn] 解禁上游读取失败，使用最近缓存：{exc}")
+            unlock_source = read(ROOT / "sources/unlock_template.html")
+    else:
+        unlock_source = read(ROOT / "sources/unlock_template.html")
+    write(ROOT / "sources/unlock_template.html", unlock_source)
+
     # Keep a local template fallback for manual weekly-only rebuilds.
     write(ROOT / "sources/margin_template.html", margin_template)
     margin_data = read(ROOT / "data/margin.js")
@@ -277,15 +356,18 @@ def main():
     m_data = json_after(margin_data, "var DATA = ")
     m_date = m_data["kpi"]["official_date"]
     f_date = fund_data["summary"]["latest_date"]
+    u_date = json_after(unlock_source, "const D =")["cutoff"]
 
     write(ROOT / "national.html", build_national(national, "main", n_date))
     write(ROOT / "national-logic.html", build_national(national, "logic", n_date))
     write(ROOT / "margin.html", build_margin(margin_template, national, "main", m_date))
     write(ROOT / "margin-logic.html", build_margin(margin_template, national, "logic", m_date))
     write(ROOT / "fund.html", build_fund(fund_source, f_date))
-    summary = build_summary(national, margin_data, fund_data)
+    write(ROOT / "unlock.html", build_unlock(unlock_source, u_date))
+    summary = build_summary(national, margin_data, fund_data, unlock_source)
     print(json.dumps({"status": "ok", "national": summary["national"]["date"],
-                      "margin": summary["margin"]["official_date"], "fund": summary["fund"]["date"]}, ensure_ascii=False))
+                      "margin": summary["margin"]["official_date"], "fund": summary["fund"]["date"],
+                      "unlock": summary["unlock"]["date"]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

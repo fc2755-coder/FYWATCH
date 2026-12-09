@@ -10,12 +10,12 @@
 <body>
 <header class="fy-header"><div class="fy-header-inner">
   <a class="fy-brand" href="index.html"><span class="fy-logo">FY</span><span class="fy-brand-text">FYWATCH<small>市场监控</small></span></a>
-  <nav class="fy-nav" aria-label="主导航"><a class="active" href="index.html">总览</a><a href="national.html">国家队</a><a href="margin.html">两融</a><a href="fund.html">公募基金</a></nav>
+  <nav class="fy-nav" aria-label="主导航"><a class="active" href="index.html">总览</a><a href="national.html">国家队</a><a href="margin.html">两融</a><a href="fund.html">公募基金</a><a href="unlock.html">解禁</a></nav>
   <div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
 </div></header>
 <main class="home-main">
   <section class="home-hero">
-    <div class="hero-copy"><div class="hero-kicker">FYWATCH / MARKET MONITOR</div><h1>市场监控</h1><div class="hero-tags"><span>国家队</span><span>两融</span><span>公募基金</span></div></div>
+    <div class="hero-copy"><div class="hero-kicker">FYWATCH / MARKET MONITOR</div><h1>市场监控</h1><div class="hero-tags"><span>国家队</span><span>两融</span><span>公募基金</span><span>解禁</span></div></div>
     <div class="refresh-panel"><div class="refresh-title"><i class="fy-status-dot"></i>自动刷新</div><div class="refresh-row"><span>09:30</span><b>重点检查</b></div><div class="refresh-row"><span>两融盘中</span><b>15 秒</b></div><div class="refresh-row"><span>数据状态</span><b id="global-asof">读取中…</b></div></div>
   </section>
 
@@ -37,6 +37,12 @@
       <div class="primary-metric"><div class="value" id="fund-current">—</div><div class="label">电子＋通信当前整体估计仓位</div></div>
       <div class="metric-grid"><div class="metric-item"><div class="k">本周整体变化</div><div class="v" id="fund-week">—</div></div><div class="metric-item"><div class="k">本周主动变化</div><div class="v" id="fund-active">—</div></div><div class="metric-item"><div class="k">Q3 科技重仓样本当前</div><div class="v" id="fund-cohort">—</div></div><div class="metric-item"><div class="k">更新频率</div><div class="v">周频</div></div></div>
       <div class="module-links"><a href="fund.html">进入周报展示 →</a></div>
+    </article>
+
+    <article class="module-card"><div class="module-top"><div class="module-name"><span class="module-icon">04</span><div><h3>解禁</h3><p>解禁日历与压力窗口</p></div></div><span class="module-date" id="unlock-date">—</span></div>
+      <div class="primary-metric"><div class="value" id="unlock-dec">—</div><div class="label">2026 年 12 月双创解禁</div></div>
+      <div class="metric-grid"><div class="metric-item"><div class="k">12 月事件</div><div class="v" id="unlock-count">—</div></div><div class="metric-item"><div class="k">14 个月双创合计</div><div class="v" id="unlock-total">—</div></div><div class="metric-item"><div class="k">港股 12 月</div><div class="v" id="unlock-hk">—</div></div><div class="metric-item"><div class="k">历史检验</div><div class="v" id="unlock-history">—</div></div></div>
+      <div class="module-links"><a href="unlock.html">进入数据展示 →</a></div>
     </article>
   </section>
 </main>

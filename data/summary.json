@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 16:33:41",
+  "generated_at": "2026-12-09 16:51:23",
   "national": {
     "date": "2026-12-08",
     "pnl_yi": -256.23,
@@ -21,5 +21,14 @@
     "ec_week_total": -0.7552958558503899,
     "ec_week_active": 0.10903371760353342,
     "cohort_ec_current": 84.41
+  },
+  "unlock": {
+    "date": "2026-12-09",
+    "dec_total": 2554.16,
+    "dec_cnt": 65,
+    "total": 28183.79,
+    "hk_dec_total": 902.1,
+    "events": 410,
+    "history_n": 70
   }
 }
