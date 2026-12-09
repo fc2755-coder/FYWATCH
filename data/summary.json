@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 21:11:07",
+  "generated_at": "2026-12-09 21:15:02",
   "national": {
     "date": "2026-12-08",
     "pnl_yi": -256.23,
@@ -16,7 +16,9 @@
     "balance_yi": 22260.24,
     "estimate_wb": 253.1872,
     "estimate_delta": -1.7281,
-    "estimate_at": "2026-12-09 16:14"
+    "estimate_at": "2026-12-09 16:14",
+    "net_buy_date": "2026-12-08",
+    "net_buy_yi": 73.4
   },
   "fund": {
     "date": "2026-12-04",

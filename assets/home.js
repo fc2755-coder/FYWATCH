@@ -13,8 +13,9 @@
     text('national-return',sign(n.return_pct,2)+'%');color('national-return',n.return_pct);
     text('national-hs300',sign(n.hs300_return_pct,2)+'%');color('national-hs300',n.hs300_return_pct);
     text('national-growth',sign(n.star50_return_pct,2)+'% / '+sign(n.chinext_return_pct,2)+'%');
-    text('margin-date','官方 '+(m.official_date||'—'));text('margin-official',num(m.official_wb,2)+'%');
+    text('margin-date','官方 '+(m.official_date||'—'));
     text('margin-balance',m.balance_yi?num(m.balance_yi/10000,3)+' 万亿':'—');
+    text('margin-net-buy-label',(m.net_buy_date||'最近交易日')+' 两融净买入');text('margin-net-buy',sign(m.net_buy_yi,1)+' 亿');color('margin-net-buy',m.net_buy_yi);
     text('margin-estimate-static',num(m.estimate_wb,2)+'%');
     text('margin-estimate-date',m.estimate_at||'模型推算');text('margin-model-delta',sign(m.estimate_delta,2)+' pp');color('margin-model-delta',m.estimate_delta);
     text('fund-date',f.date||'—');text('fund-current',num(f.ec_current,2)+'%');

@@ -325,6 +325,7 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
     nc = json_after(national, "var NC = ")
     group_returns = {g["label"]: g["pnl_pct"] for g in nc["grp"]}
     groups = json_after(national, "var HJ_GROUPS = ")
+    margin_net_buy = json_after(national, "var NB_VAL = ")[-1]
     margin = json_after(margin_data, "var DATA = ")
     cohort = fund["cohort"]
     active_desc = sorted((x for x in fund["weekly"] if x.get("week_active") is not None and x["week_active"] > 0),
@@ -344,7 +345,8 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
                      "chinext_return_pct": group_returns.get("创业板系")},
         "margin": {"official_date": margin["kpi"]["official_date"], "official_wb": margin["kpi"]["wb"],
                    "balance_yi": margin["kpi"].get("bal_yi"), "estimate_wb": estimate.get("wb_main"),
-                   "estimate_delta": estimate.get("dwb_main"), "estimate_at": estimate.get("fetched_at")},
+                   "estimate_delta": estimate.get("dwb_main"), "estimate_at": estimate.get("fetched_at"),
+                   "net_buy_date": nc["dates"][-1], "net_buy_yi": margin_net_buy},
         "fund": {"date": fund["summary"]["latest_date"], "ec_current": fund["summary"]["ec_current"],
                  "ec_week_total": fund["summary"]["ec_week_total"], "ec_week_active": fund["summary"]["ec_week_active"],
                  "cohort_ec_current": round(sum(cohort["indCur"][:2]), 2),
