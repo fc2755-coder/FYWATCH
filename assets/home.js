@@ -7,10 +7,11 @@
   function render(s){
     if(!s)return;summary=s;
     var n=s.national||{},m=s.margin||{},f=s.fund||{},u=s.unlock||{},i=s.industry||{};
-    text('national-date',n.date||'—');text('national-pnl',sign(n.pnl_yi,1)+' 亿');color('national-pnl',n.pnl_yi);
-    text('national-return',sign(n.return_pct,2)+'%');color('national-return',n.return_pct);
-    text('national-flow',sign(n.daily_net,1)+' 亿');color('national-flow',n.daily_net);
+    text('national-date',n.date||'—');text('national-daily',sign(n.daily_net,1)+' 亿');color('national-daily',n.daily_net);
     text('national-week',sign(n.week_net,1)+' 亿');color('national-week',n.week_net);
+    text('national-return',sign(n.return_pct,2)+'%');color('national-return',n.return_pct);
+    text('national-hs300',sign(n.hs300_return_pct,2)+'%');color('national-hs300',n.hs300_return_pct);
+    text('national-growth',sign(n.star50_return_pct,2)+'% / '+sign(n.chinext_return_pct,2)+'%');
     text('margin-date','官方 '+(m.official_date||'—'));text('margin-official',num(m.official_wb,2)+'%');
     text('margin-balance',m.balance_yi?num(m.balance_yi/10000,3)+' 万亿':'—');
     text('margin-estimate-static',num(m.estimate_wb,2)+'%');

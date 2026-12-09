@@ -323,6 +323,7 @@ def build_industry(source, date):
 
 def build_summary(national, margin_data, fund, unlock_source, industry_source):
     nc = json_after(national, "var NC = ")
+    group_returns = {g["label"]: g["pnl_pct"] for g in nc["grp"]}
     groups = json_after(national, "var HJ_GROUPS = ")
     margin = json_after(margin_data, "var DATA = ")
     cohort = fund["cohort"]
@@ -333,7 +334,10 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
     summary = {
         "generated_at": datetime.now(BJT).strftime("%Y-%m-%d %H:%M:%S"),
         "national": {"date": nc["dates"][-1], "pnl_yi": nc["cum_pnl"][-1], "return_pct": nc["r"][-1],
-                     "daily_net": nc["daily_net"][-1], "week_net": round(sum(g["week"] for g in groups), 2)},
+                     "daily_net": nc["daily_net"][-1], "week_net": round(sum(g["week"] for g in groups), 2),
+                     "hs300_return_pct": group_returns.get("沪深300系"),
+                     "star50_return_pct": group_returns.get("科创50系"),
+                     "chinext_return_pct": group_returns.get("创业板系")},
         "margin": {"official_date": margin["kpi"]["official_date"], "official_wb": margin["kpi"]["wb"],
                    "balance_yi": margin["kpi"].get("bal_yi"), "estimate_wb": estimate.get("wb_main"),
                    "estimate_delta": estimate.get("dwb_main"), "estimate_at": estimate.get("fetched_at")},
