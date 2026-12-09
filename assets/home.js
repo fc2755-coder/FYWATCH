@@ -6,7 +6,7 @@
   function color(id,v){var e=document.getElementById(id);if(e)e.classList.add(v>=0?'fy-up':'fy-down')}
   function render(s){
     if(!s)return;summary=s;
-    var n=s.national||{},m=s.margin||{},f=s.fund||{},u=s.unlock||{};
+    var n=s.national||{},m=s.margin||{},f=s.fund||{},u=s.unlock||{},i=s.industry||{};
     text('national-date',n.date||'—');text('national-pnl',sign(n.pnl_yi,1)+' 亿');color('national-pnl',n.pnl_yi);
     text('national-return',sign(n.return_pct,2)+'%');color('national-return',n.return_pct);
     text('national-flow',sign(n.daily_net,1)+' 亿');color('national-flow',n.daily_net);
@@ -22,6 +22,8 @@
     text('unlock-date',u.date||'—');text('unlock-dec',u.dec_total?Number(u.dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
     text('unlock-count',u.dec_cnt?u.dec_cnt+' 笔':'—');text('unlock-total',u.total?Number(u.total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
     text('unlock-hk',u.hk_dec_total?Number(u.hk_dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿港元':'—');text('unlock-history',u.history_n?u.history_n+' 起案例':'—');
+    text('industry-date',i.date||'—');text('industry-stocks',i.stocks?Number(i.stocks).toLocaleString('zh-CN')+' 只':'—');
+    text('industry-l1',i.l1?i.l1+' 个':'—');text('industry-l2',i.l2?i.l2+' 个':'—');text('industry-dimensions',i.dimensions?i.dimensions+' 维':'—');
     text('global-asof','已载入');
   }
   render(summary);

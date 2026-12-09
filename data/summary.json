@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 16:51:23",
+  "generated_at": "2026-12-09 17:10:53",
   "national": {
     "date": "2026-12-08",
     "pnl_yi": -256.23,
@@ -30,5 +30,13 @@
     "hk_dec_total": 902.1,
     "events": 410,
     "history_n": 70
+  },
+  "industry": {
+    "date": "2026-12-04",
+    "stocks": 2082,
+    "stocks_total": 2116,
+    "l1": 30,
+    "l2": 124,
+    "dimensions": 5
   }
 }

@@ -18,12 +18,14 @@ import re
 import shutil
 from datetime import datetime, timedelta, timezone
 from urllib.request import Request, urlopen
+from urllib.parse import quote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 NATIONAL_URL = "https://raw.githubusercontent.com/fc2755-coder/SWSMULiquidityWatch/main/index.html"
 MARGIN_URL = "https://raw.githubusercontent.com/fc2755-coder/liangrongweibao/main/index.html"
 ECHARTS_URL = "https://raw.githubusercontent.com/fc2755-coder/liangrongweibao/main/echarts.min.js"
 UNLOCK_URL = "https://unlock-pressure-dashboard.app.workbuddy.host/?sharecode=3SL7PWTC75&shareId=d2372b025cd8410d86ce050225840cec"
+INDUSTRY_API = "https://api.github.com/repos/fc2755-coder/SWSMUindustryComparison/contents/docs"
 BJT = timezone(timedelta(hours=8))
 DISCLAIMER = '<footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer>'
 
@@ -39,6 +41,8 @@ def write(path, text):
 
 
 def fetch(url):
+    parts = urlsplit(url)
+    url = urlunsplit((parts.scheme, parts.netloc, quote(parts.path, safe="/%"), parts.query, parts.fragment))
     last_error = None
     for _ in range(3):
         try:
@@ -59,7 +63,7 @@ def json_after(text, marker):
 def header(active, title, description, chips, actions=""):
     items = [("home", "index.html", "总览"), ("national", "national.html", "国家队"),
              ("margin", "margin.html", "两融"), ("fund", "fund.html", "公募基金"),
-             ("unlock", "unlock.html", "解禁")]
+             ("industry", "industry.html", "行业比较"), ("unlock", "unlock.html", "解禁")]
     nav = "".join('<a%s href="%s">%s</a>' % (' class="active"' if key == active else "", url, label)
                   for key, url, label in items)
     chip_html = "".join('<span class="fy-chip%s">%s</span>' % (" live" if i == 0 else "", html.escape(x))
@@ -267,13 +271,64 @@ def build_unlock(source, date):
     return finish_page(text, title + "｜FYWATCH")
 
 
-def build_summary(national, margin_data, fund, unlock_source):
+def industry_data(source):
+    match = re.search(r'<script id="modelData" type="application/json">(.*?)</script>', source, re.S)
+    if not match:
+        raise ValueError("行业比较 modelData 未找到")
+    return json.loads(match.group(1))
+
+
+def fetch_industry_latest():
+    items = json.loads(fetch(INDUSTRY_API).decode("utf-8"))
+    candidates = []
+    for item in items:
+        match = re.fullmatch(r"行业比较与个股筛选模型_(\d{8})\.html", item.get("name", ""))
+        if match:
+            candidates.append((match.group(1), item))
+    if not candidates:
+        raise ValueError("上游未找到行业比较日期文件")
+    date, item = max(candidates, key=lambda x: x[0])
+    meta_path = ROOT / "sources/industry_meta.json"
+    meta = json.loads(read(meta_path)) if meta_path.exists() else {}
+    cache = ROOT / "sources/industry_template.html"
+    if meta.get("sha") == item.get("sha") and meta.get("asof") == date and cache.exists():
+        return read(cache)
+    source = fetch(item["download_url"]).decode("utf-8").replace("\r\n", "\n")
+    write(cache, source)
+    write(meta_path, json.dumps({"asof": date, "sha": item.get("sha"), "filename": item["name"]}, ensure_ascii=False, indent=2) + "\n")
+    return source
+
+
+def build_industry(source, date):
+    data = industry_data(source)
+    nav_match = re.search(r'<nav class="nav">.*?</nav>', source, re.S)
+    if not nav_match:
+        raise ValueError("行业比较页签未找到")
+    nav = nav_match.group(0)
+    nav = nav.replace('<button data-page="dividends">红利资产</button>', '')
+    nav = nav.replace('<button data-page="top50">TOP50组合</button>', '')
+    text = re.sub(r'<header class="hero">.*?</header>', '', source, count=1, flags=re.S)
+    text = text.replace('按估值状态与利润消化分类；默认显示低估值A股，红利质量仅在独立页签判断',
+                        '点击股票查看盈利、ROE、估值与拥挤度明细')
+    text = text.replace('<div class="rule"><b>红利资产筛选</b>', '<div class="rule fy-hidden"><b>红利资产筛选</b>')
+    title = "行业比较｜行业与个股评分"
+    default_stocks = sum(not x.get("recentIPO") for x in data["stocks"])
+    intro = header("industry", title, "盈利 · ROE · 估值 · 拥挤度",
+                   [date + " 截面", f"{default_stocks:,} 只个股", "点击名称查看明细"], '<a class="fy-btn" href="index.html">返回总览 →</a>')
+    auto = '<div class="fy-auto-note"><span><i></i>周频更新；行业与个股点击交互已保留，TOP50 与红利筛选不展示。</span></div>'
+    subnav = '<div class="industry-subnav"><div class="wrap">' + nav + '</div></div>'
+    text = re.sub(r'<body>', '<body class="fy-source-page fy-industry-page">' + intro + auto + subnav, text, count=1)
+    return finish_page(text, title + "｜FYWATCH")
+
+
+def build_summary(national, margin_data, fund, unlock_source, industry_source):
     nc = json_after(national, "var NC = ")
     groups = json_after(national, "var HJ_GROUPS = ")
     margin = json_after(margin_data, "var DATA = ")
     cohort = fund["cohort"]
     unlock = json_after(unlock_source, "const D =")
     unlock_hk = json_after(unlock_source, "const HK =")
+    industry = industry_data(industry_source)
     estimate = margin.get("estimate") or {}
     summary = {
         "generated_at": datetime.now(BJT).strftime("%Y-%m-%d %H:%M:%S"),
@@ -287,7 +342,11 @@ def build_summary(national, margin_data, fund, unlock_source):
                  "cohort_ec_current": round(sum(cohort["indCur"][:2]), 2)},
         "unlock": {"date": unlock["cutoff"], "dec_total": unlock["dec_total"], "dec_cnt": unlock["dec_cnt"],
                    "total": unlock["total"], "hk_dec_total": unlock_hk["dec_total"], "events": unlock["events"],
-                   "history_n": 70}
+                   "history_n": 70},
+        "industry": {"date": industry["asof"], "stocks": sum(not x.get("recentIPO") for x in industry["stocks"]),
+                     "stocks_total": len(industry["stocks"]),
+                     "l1": sum(x["level"] == "L1" for x in industry["industries"]),
+                     "l2": sum(x["level"] == "L2" for x in industry["industries"]), "dimensions": 5}
     }
     write(ROOT / "data/summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     write(ROOT / "data/summary.js", "window.FY_SUMMARY = " + json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + ";\n")
@@ -300,6 +359,7 @@ def main():
     parser.add_argument("--margin-repo")
     parser.add_argument("--fund-source")
     parser.add_argument("--unlock-source")
+    parser.add_argument("--industry-source")
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
 
@@ -348,6 +408,19 @@ def main():
         unlock_source = read(ROOT / "sources/unlock_template.html")
     write(ROOT / "sources/unlock_template.html", unlock_source)
 
+    if args.industry_source:
+        industry_source = read(args.industry_source)
+        write(ROOT / "sources/industry_template.html", industry_source)
+        write(ROOT / "sources/industry_meta.json", json.dumps({"asof": industry_data(industry_source)["asof"], "filename": Path(args.industry_source).name}, ensure_ascii=False, indent=2) + "\n")
+    elif args.fetch:
+        try:
+            industry_source = fetch_industry_latest()
+        except Exception as exc:
+            print(f"[warn] 行业比较上游读取失败，使用最近缓存：{exc}")
+            industry_source = read(ROOT / "sources/industry_template.html")
+    else:
+        industry_source = read(ROOT / "sources/industry_template.html")
+
     # Keep a local template fallback for manual weekly-only rebuilds.
     write(ROOT / "sources/margin_template.html", margin_template)
     margin_data = read(ROOT / "data/margin.js")
@@ -357,6 +430,7 @@ def main():
     m_date = m_data["kpi"]["official_date"]
     f_date = fund_data["summary"]["latest_date"]
     u_date = json_after(unlock_source, "const D =")["cutoff"]
+    i_date = industry_data(industry_source)["asof"]
 
     write(ROOT / "national.html", build_national(national, "main", n_date))
     write(ROOT / "national-logic.html", build_national(national, "logic", n_date))
@@ -364,10 +438,11 @@ def main():
     write(ROOT / "margin-logic.html", build_margin(margin_template, national, "logic", m_date))
     write(ROOT / "fund.html", build_fund(fund_source, f_date))
     write(ROOT / "unlock.html", build_unlock(unlock_source, u_date))
-    summary = build_summary(national, margin_data, fund_data, unlock_source)
+    write(ROOT / "industry.html", build_industry(industry_source, i_date))
+    summary = build_summary(national, margin_data, fund_data, unlock_source, industry_source)
     print(json.dumps({"status": "ok", "national": summary["national"]["date"],
                       "margin": summary["margin"]["official_date"], "fund": summary["fund"]["date"],
-                      "unlock": summary["unlock"]["date"]}, ensure_ascii=False))
+                      "unlock": summary["unlock"]["date"], "industry": summary["industry"]["date"]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

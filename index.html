@@ -10,12 +10,12 @@
 <body>
 <header class="fy-header"><div class="fy-header-inner">
   <a class="fy-brand" href="index.html"><span class="fy-logo">FY</span><span class="fy-brand-text">FYWATCH<small>市场监控</small></span></a>
-  <nav class="fy-nav" aria-label="主导航"><a class="active" href="index.html">总览</a><a href="national.html">国家队</a><a href="margin.html">两融</a><a href="fund.html">公募基金</a><a href="unlock.html">解禁</a></nav>
+  <nav class="fy-nav" aria-label="主导航"><a class="active" href="index.html">总览</a><a href="national.html">国家队</a><a href="margin.html">两融</a><a href="fund.html">公募基金</a><a href="industry.html">行业比较</a><a href="unlock.html">解禁</a></nav>
   <div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
 </div></header>
 <main class="home-main">
   <section class="home-hero">
-    <div class="hero-copy"><div class="hero-kicker">FYWATCH / MARKET MONITOR</div><h1>市场监控</h1><div class="hero-tags"><span>国家队</span><span>两融</span><span>公募基金</span><span>解禁</span></div></div>
+    <div class="hero-copy"><div class="hero-kicker">FYWATCH / MARKET MONITOR</div><h1>市场监控</h1><div class="hero-tags"><span>国家队</span><span>两融</span><span>公募基金</span><span>行业比较</span><span>解禁</span></div></div>
     <div class="refresh-panel"><div class="refresh-title"><i class="fy-status-dot"></i>自动刷新</div><div class="refresh-row"><span>09:30</span><b>重点检查</b></div><div class="refresh-row"><span>两融盘中</span><b>15 秒</b></div><div class="refresh-row"><span>数据状态</span><b id="global-asof">读取中…</b></div></div>
   </section>
 
@@ -43,6 +43,12 @@
       <div class="primary-metric"><div class="value" id="unlock-dec">—</div><div class="label">2026 年 12 月双创解禁</div></div>
       <div class="metric-grid"><div class="metric-item"><div class="k">12 月事件</div><div class="v" id="unlock-count">—</div></div><div class="metric-item"><div class="k">14 个月双创合计</div><div class="v" id="unlock-total">—</div></div><div class="metric-item"><div class="k">港股 12 月</div><div class="v" id="unlock-hk">—</div></div><div class="metric-item"><div class="k">历史检验</div><div class="v" id="unlock-history">—</div></div></div>
       <div class="module-links"><a href="unlock.html">进入数据展示 →</a></div>
+    </article>
+
+    <article class="module-card"><div class="module-top"><div class="module-name"><span class="module-icon">05</span><div><h3>行业比较</h3><p>行业与个股评分</p></div></div><span class="module-date" id="industry-date">—</span></div>
+      <div class="primary-metric"><div class="value" id="industry-stocks">—</div><div class="label">默认 A 股个股样本</div></div>
+      <div class="metric-grid"><div class="metric-item"><div class="k">一级行业</div><div class="v" id="industry-l1">—</div></div><div class="metric-item"><div class="k">二级行业</div><div class="v" id="industry-l2">—</div></div><div class="metric-item"><div class="k">评分维度</div><div class="v" id="industry-dimensions">—</div></div><div class="metric-item"><div class="k">更新频率</div><div class="v">周频</div></div></div>
+      <div class="module-links"><a href="industry.html">进入数据展示 →</a></div>
     </article>
   </section>
 </main>

@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "national.html", "national-logic.html", "margin.html", "margin-logic.html", "fund.html", "unlock.html"]
+PAGES = ["index.html", "national.html", "national-logic.html", "margin.html", "margin-logic.html", "fund.html", "unlock.html", "industry.html"]
 errors = []
 
 
@@ -43,6 +43,7 @@ margin = (ROOT / "margin.html").read_text(encoding="utf-8")
 logic = (ROOT / "national-logic.html").read_text(encoding="utf-8")
 fund = (ROOT / "fund.html").read_text(encoding="utf-8")
 unlock = (ROOT / "unlock.html").read_text(encoding="utf-8")
+industry = (ROOT / "industry.html").read_text(encoding="utf-8")
 require('data-sec="4"' in national and 'data-sec="10"' in national, "national sections 4/10 missing")
 require('data-sec="8"' in logic and 'fy-logic-primer' in logic, "national logic content missing")
 for element in ["estVal", "offVal", "c_main", "t_recent", "chart2a", "chart2b", "chart2d"]:
@@ -51,6 +52,10 @@ require("第一部分｜行业仓位周报" in fund and "第二部分｜Q3末重
 for element in ["chart-month", "chart-dec", "chart-ind", "tbl-top", "unlock-event-chart"]:
     require(f'id="{element}"' in unlock, f"unlock element missing: {element}")
 require("70 起" in unlock and "+22.5%" in unlock and "-4.1%" in unlock, "unlock history study missing")
+for element in ["overview", "stocks", "crowding", "method", "stockBody", "indBody", "drawer"]:
+    require(f'id="{element}"' in industry, f"industry element missing: {element}")
+require("function openStock" in industry and "function openIndustry" in industry, "industry click interactions missing")
+require('<button data-page="dividends">' not in industry and '<button data-page="top50">' not in industry, "hidden industry tabs still present")
 
 margin_data = json_after((ROOT / "data/margin.js").read_text(encoding="utf-8"), "var DATA = ")
 series = margin_data["series"]
@@ -58,10 +63,11 @@ require(len(series["dates"]) == len(series["wb"]) == len(series["csi"]), "margin
 require(series["dates"][-1] == margin_data["kpi"]["official_date"], "margin official date mismatch")
 require(series["dates"][-1] == "2026-12-08" or series["dates"][-1] > "2026-12-08", "unexpected stale margin fixture")
 summary = json.loads((ROOT / "data/summary.json").read_text(encoding="utf-8"))
-for key in ["national", "margin", "fund", "unlock"]:
+for key in ["national", "margin", "fund", "unlock", "industry"]:
     require(key in summary, f"summary section missing: {key}")
 require(summary["national"]["date"] == json_after(national, "var NC = ")["dates"][-1], "national summary date mismatch")
 require(summary["unlock"]["date"] == json_after(unlock, "const D =")["cutoff"], "unlock summary date mismatch")
+require(f'"asof":"{summary["industry"]["date"]}"' in industry, "industry summary date mismatch")
 
 node = shutil.which("node")
 if node:
@@ -69,7 +75,7 @@ if node:
         scripts = []
         for name in PAGES:
             text = (ROOT / name).read_text(encoding="utf-8")
-            for i, code in enumerate(re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', text, re.S | re.I)):
+            for i, code in enumerate(re.findall(r'<script(?![^>]*\bsrc=)(?![^>]*type="application/json")[^>]*>(.*?)</script>', text, re.S | re.I)):
                 if code.strip():
                     scripts.append((f"{name}.{i}.js", code))
         scripts.extend((str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")) for p in
