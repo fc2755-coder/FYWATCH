@@ -4,6 +4,7 @@
   function num(v,d){return v===null||v===undefined?'—':Number(v).toFixed(d===undefined?2:d)}
   function sign(v,d){if(v===null||v===undefined)return '—';return (v>0?'+':'')+num(v,d)}
   function color(id,v){var e=document.getElementById(id);if(e)e.classList.add(v>=0?'fy-up':'fy-down')}
+  function ranking(id,rows){var e=document.getElementById(id);if(!e)return;e.innerHTML=(rows||[]).map(function(x){return '<div class="rank-line"><span>'+x.name+'</span><b>'+sign(x.value,2)+'</b></div>'}).join('')||'—'}
   function render(s){
     if(!s)return;summary=s;
     var n=s.national||{},m=s.margin||{},f=s.fund||{},u=s.unlock||{},i=s.industry||{};
@@ -17,9 +18,9 @@
     text('margin-estimate-static',num(m.estimate_wb,2)+'%');
     text('margin-estimate-date',m.estimate_at||'模型推算');text('margin-model-delta',sign(m.estimate_delta,2)+' pp');color('margin-model-delta',m.estimate_delta);
     text('fund-date',f.date||'—');text('fund-current',num(f.ec_current,2)+'%');
-    text('fund-week',sign(f.ec_week_total,2)+' pct');color('fund-week',f.ec_week_total);
     text('fund-active',sign(f.ec_week_active,2)+' pct');color('fund-active',f.ec_week_active);
     text('fund-cohort',num(f.cohort_ec_current,2)+'%');
+    ranking('fund-buy-top3',f.active_buy_top3);ranking('fund-sell-top3',f.active_sell_top3);
     text('unlock-date',u.date||'—');text('unlock-dec',u.dec_total?Number(u.dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
     text('unlock-count',u.dec_cnt?u.dec_cnt+' 笔':'—');text('unlock-total',u.total?Number(u.total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
     text('unlock-hk',u.hk_dec_total?Number(u.hk_dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿港元':'—');text('unlock-history',u.history_n?u.history_n+' 起案例':'—');

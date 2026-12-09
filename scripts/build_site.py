@@ -327,6 +327,10 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
     groups = json_after(national, "var HJ_GROUPS = ")
     margin = json_after(margin_data, "var DATA = ")
     cohort = fund["cohort"]
+    active_desc = sorted((x for x in fund["weekly"] if x.get("week_active") is not None and x["week_active"] > 0),
+                         key=lambda x: x["week_active"], reverse=True)
+    active_asc = sorted((x for x in fund["weekly"] if x.get("week_active") is not None and x["week_active"] < 0),
+                        key=lambda x: x["week_active"])
     unlock = json_after(unlock_source, "const D =")
     unlock_hk = json_after(unlock_source, "const HK =")
     industry = industry_data(industry_source)
@@ -343,7 +347,9 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
                    "estimate_delta": estimate.get("dwb_main"), "estimate_at": estimate.get("fetched_at")},
         "fund": {"date": fund["summary"]["latest_date"], "ec_current": fund["summary"]["ec_current"],
                  "ec_week_total": fund["summary"]["ec_week_total"], "ec_week_active": fund["summary"]["ec_week_active"],
-                 "cohort_ec_current": round(sum(cohort["indCur"][:2]), 2)},
+                 "cohort_ec_current": round(sum(cohort["indCur"][:2]), 2),
+                 "active_buy_top3": [{"name": x["name"], "value": x["week_active"]} for x in active_desc[:3]],
+                 "active_sell_top3": [{"name": x["name"], "value": x["week_active"]} for x in active_asc[:3]]},
         "unlock": {"date": unlock["cutoff"], "dec_total": unlock["dec_total"], "dec_cnt": unlock["dec_cnt"],
                    "total": unlock["total"], "hk_dec_total": unlock_hk["dec_total"], "events": unlock["events"],
                    "history_n": 70},
