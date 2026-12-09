@@ -1,0 +1,43 @@
+name: FYWATCH 数据同步与页面重建
+
+on:
+  schedule:
+    # 北京时间 09:00—19:45，每 15 分钟；09:30 为重点刷新时点。
+    # GitHub schedule 可能存在分钟级排队；两融盘中推算由页面端每 15 秒直连行情补足。
+    - cron: "*/15 1-11 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fywatch-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 更新两融官方值与行情快照
+        run: python3 scripts/update_margin.py
+
+      - name: 同步国家队上游并重建统一页面
+        run: python3 scripts/build_site.py --fetch
+
+      - name: 校验数据与页面
+        run: python3 scripts/validate_site.py
+
+      - name: 有变化则提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git add -A
+            git commit -m "data: FYWATCH 自动同步 $(TZ='Asia/Shanghai' date +'%F %H:%M')"
+            git push
+          else
+            echo "数据与页面无变化"
+          fi

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+ background:#f2f5fb;color:#24304a;font-size:14px;line-height:1.6}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px 40px}
+.header{background:linear-gradient(105deg,#22357f 0%,#3f56c4 55%,#6578dd 100%);color:#fff;
+ padding:20px 0 18px;box-shadow:0 2px 14px rgba(30,50,120,.18)}
+.header .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.header h1{font-size:22px;font-weight:700;letter-spacing:.3px}
+.header .sub{font-size:12px;opacity:.88;margin-top:5px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+ border-radius:20px;padding:5px 14px;font-size:12px;white-space:nowrap}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 14px rgba(35,55,110,.07);
+ padding:20px 22px;margin-top:16px}
+.card h3{font-size:15px;font-weight:700;color:#1d2a52;margin-bottom:2px}
+.card .hint{font-size:12px;color:#8792a8;margin-bottom:14px}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.big-num{font-size:52px;font-weight:800;color:#d92b2b;letter-spacing:-1.5px;line-height:1.15}
+.big-num small{font-size:22px;font-weight:700;margin-left:4px}
+.delta{font-size:14px;font-weight:700;margin-top:2px}
+.up{color:#d92b2b}.down{color:#0a9d58}.muted{color:#8792a8}
+.kv{width:100%;margin-top:14px;border-collapse:collapse}
+.kv td{padding:8px 0;border-bottom:1px dashed #e3e8f2;font-size:13px}
+.kv td:first-child{color:#7c879c}
+.kv td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:#eef2fd;color:#3f56c4;border-radius:5px;
+ padding:1px 7px;font-size:11px;font-weight:600}
+.tag.warn{background:#fff2e8;color:#c26a1a}
+.tag.ok{background:#e8f7ee;color:#0a8a50}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.mini{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(35,55,110,.06);padding:16px 18px}
+.mini .lab{font-size:12px;color:#8792a8}
+.mini .val{font-size:26px;font-weight:750;margin-top:4px;font-variant-numeric:tabular-nums}
+.mini .ext{font-size:11px;color:#9aa4b8;margin-top:2px}
+.tabs{display:flex;gap:8px;margin:22px 0 0;flex-wrap:wrap}
+.tabs button{border:0;background:#e6ebf8;color:#5b6785;border-radius:9px;padding:9px 20px;
+ font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.tabs button.on{background:#2f47a8;color:#fff;box-shadow:0 3px 10px rgba(47,71,168,.28)}
+.panel{display:none}.panel.on{display:block}
+.chart{width:100%;height:380px;margin-top:6px}
+.chart.tall{height:440px}.chart.short{height:300px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.ctrl button{border:1px solid #d8e0f0;background:#fff;color:#3f56c4;border-radius:7px;
+ padding:5px 12px;font-size:12px;cursor:pointer}
+.ctrl button.on{background:#2f47a8;color:#fff;border-color:#2f47a8}
+.ctrl label{font-size:12px;color:#6b7690;display:flex;align-items:center;gap:5px}
+.ctrl input[type=number],.ctrl input[type=text]{border:1px solid #d8e0f0;border-radius:7px;
+ padding:5px 10px;font-size:13px;width:130px;outline:none}
+.ctrl input:focus{border-color:#2f47a8}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.t th{background:#f5f7fd;color:#5a6680;font-weight:600;text-align:right;
+ padding:9px 10px;border-bottom:1px solid #e5eaf4;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:8px 10px;border-bottom:1px solid #eef1f8;text-align:right;
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t tr:hover td{background:#fafbff}
+table.t td.txt{text-align:left;white-space:normal;line-height:1.5}
+.scroll{max-height:640px;overflow:auto}
+.scroll table.t th{position:sticky;top:0;z-index:2}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.note{background:#f8faff;border-left:3px solid #3f56c4;border-radius:0 8px 8px 0;padding:12px 14px}
+.note b{display:block;color:#24366f;font-size:13px;margin-bottom:3px}
+.note span{font-size:12.5px;color:#4a5570;line-height:1.7}
+.note strong{color:#b3261e}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.est{background:linear-gradient(135deg,#fff6f4,#fff);border:1px solid #f6ddd6}
+.footer{margin-top:22px;padding:16px 0 30px;color:#98a2b6;font-size:12px;text-align:center}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;text-align:left}
+.foot-grid div{background:#fff;border-radius:10px;padding:12px 14px;color:#5b6785}
+.foot-grid b{color:#24366f;display:block;margin-bottom:3px}
+.srcline{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed #e6ebf5;font-size:13px}
+.srcline b{width:130px;flex:none;color:#24366f}
+.srcline span{color:#525e78;line-height:1.65}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700}
+.pill.lo{background:#e8f7ee;color:#0a8a50}.pill.hi{background:#fdeceb;color:#c02b20}
+@media(max-width:900px){.big2,.two,.notes,.grid4,.foot-grid{grid-template-columns:1fr}
+ .grid4{grid-template-columns:1fr 1fr}.big-num{font-size:42px}}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/modules.css"><title>两融｜阈值信号与前瞻检验｜FYWATCH</title>
+</head>
+<body class="fy-source-page fy-margin-logic"><header class="fy-header"><div class="fy-header-inner">
+<a class="fy-brand" href="index.html"><span class="fy-logo">FY</span><span class="fy-brand-text">FYWATCH<small>市场监控</small></span></a>
+<nav class="fy-nav" aria-label="主导航"><a href="index.html">总览</a><a href="national.html">国家队</a><a class="active" href="margin.html">两融</a><a href="fund.html">公募基金</a></nav>
+<div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
+</div></header>
+<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / CAPITAL FLOW</div><h1>两融｜阈值信号与前瞻检验</h1><p>集中呈现阈值事件、五分位前瞻收益、显著性与资金面联动，主展示只保留高频读数和明细。</p><div class="fy-chip-row"><span class="fy-chip live">230% 底部观察</span><span class="fy-chip">290% 过热观察</span><span class="fy-chip">20 / 60 日前瞻检验</span></div></div><div class="fy-module-actions"><a class="fy-btn primary" href="margin.html">返回数据展示 →</a></div></section><div class="fy-auto-note"><span><i></i>统计快照与日频增量分开披露；研究结论请同时查看样本区间和显著性。</span></div><div class="fy-logic-primer"><div class="primer-card"><b>极值信号｜230 / 290</b><span>230% 附近用于观察系统性风险出清，290% 附近用于观察情绪过热；必须结合首次触及事件与后续收益检验。</span></div><div class="primer-card"><b>前瞻检验｜分组与稳健性</b><span>不仅看极值，还按五分位检验未来 20/60 日收益、胜率、相关性和分阶段单调性。</span></div><div class="primer-card"><b>资金行为｜与国家队反向</b><span>两融更接近跌深被动去杠杆、企稳后主动回补；国家队则偏逆周期买入，两者可互为对手盘验证。</span></div></div>
+<div class="header fy-original-header"><div class="wrap">
+  <div><h1>两融维保比例与市场走势：监测看板（模型实时更新）</h1>
+  <div class="sub" id="hdrSub"></div></div>
+  <div class="badge" id="hdrBadge"></div>
+</div></div>
+<div class="wrap">
+
+<div class="big2">
+  <div class="card est">
+    <h3>全市场两融维保比例 <span class="tag warn"><span class="tag warn" style="color:#d93025;font-size:15px;font-weight:700;padding:2px 10px">模型实时推算</span></span></h3>
+    <div class="hint" id="estHint"></div>
+    <div class="big-num"><span id="estVal">—</span><small>%</small></div>
+    <div class="delta" id="estDelta"></div>
+    <table class="kv" id="estKv"></table>
+    <div class="ctrl" style="margin-top:14px">
+      <label>中证全指点位</label><input id="csiInput" step="0.01" type="number">
+      <button onclick="recalc()">重新推算</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>全市场两融维保比例 <span class="tag" style="font-size:15px;font-weight:700;padding:2px 10px">官方公布值</span></h3>
+    <div class="hint" id="offHint"></div>
+    <div class="big-num"><span id="offVal">—</span><small>%</small></div>
+    <div class="delta" id="offDelta"></div>
+    <table class="kv" id="offKv"></table>
+    <div class="grid4" id="mini4" style="grid-template-columns:1fr 1fr;margin-top:30px"></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="panel on" id="p0">
+  <div class="card">
+    <h3>全市场两融维保比例与中证全指走势对比</h3>
+    <div class="hint">红线＝全市场两融维保比例；蓝线＝中证全指 000985.CSI。阴影为 290/230 阈值区，可缩放。</div>
+    <div class="ctrl" id="rangeCtrl"></div>
+    <div class="chart tall" id="c_main"></div>
+  </div>
+
+  <div class="card"><h3>最近 60 个交易日明细</h3>
+    <div class="ctrl"><input id="search" oninput="filterRows()" placeholder="搜索日期，如 2026-11" type="text">
+      <span class="muted">正数为红、负数为绿；分位＝全样本横截面分位。</span></div>
+    <div class="scroll" id="t_recent"></div></div>
+
+  <div class="card"><h3>口径与来源</h3><div id="sources"></div></div>
+  <div class="card"><h3>数据状态与缺口披露</h3><div id="gaps"></div></div>
+  <div class="card"><h3>每日更新</h3>
+    <div class="srcline"><b>更新频率</b><span>本页数据随交易日自动更新；官方维保比例数据为 T+1 发布，T 指交易日。</span></div>
+  </div>
+  </div>
+
+<div class="panel" id="p1">
+  <div class="card"><h3>阈值事件：首次触及后 20 / 60 日中证全指收益</h3>
+    <div class="hint">每根柱为一个非重叠事件簇（间隔 &gt;30 自然日）；<b>橙红＝过热 (&gt;290)、蓝色＝底部 (&lt;230)</b>；深色＝首触后 20 日、浅色＝60 日；柱向上＝正收益、向下＝负收益。</div>
+    <div class="chart tall" id="c_events"></div></div>
+  <div class="two">
+    <div class="card"><h3>阈值汇总</h3><div class="hint">首触后均值 / 中位数 / 胜率。</div><div id="t_evsum"></div></div>
+    <div class="card"><h3>阈值区间在走势上的位置</h3><div class="hint">高亮为每个事件簇的持续区间。</div>
+      <div class="chart short" id="c_thresh"></div></div>
+  </div>
+  <div class="card"><h3>14 个事件簇明细</h3>
+    <div class="hint">「回落耗时」＝首次触及后回到 250%（底部）／280%（过热）所需交易日数。</div>
+    <div class="scroll" id="t_events"></div></div>
+</div>
+
+<div class="panel" id="p2">
+  <div class="card"><h3>五分位分组 → 未来 20 / 60 日收益</h3>
+    <div class="hint">按维保比例全样本横截面分 5 组；柱＝平均收益（左轴），折线＝胜率（右轴）。</div>
+    <div class="chart tall" id="c_quant"></div></div>
+  <div class="two">
+    <div class="card"><h3>分组明细</h3><div id="t_quant"></div></div>
+    <div class="card"><h3>相关性与显著性</h3><div class="hint">pearson / spearman，双尾 p 值。</div><div id="t_tests"></div></div>
+  </div>
+  <div class="card"><h3>稳健性：分阶段 Q1→Q5</h3>
+    <div class="hint">用户口径要求：分组单调性、稳健性检验、以及信号何时有效／无效的条件边界。</div>
+    <div id="t_robust"></div>
+    <div class="note" style="margin-top:14px"><b>条件边界</b><span id="boundary"></span></div>
+  </div>
+</div>
+
+<div class="panel" id="p3">
+  <div class="card"><h3>两融维保比例 VS 全市场融资融券余额</h3>
+    <div class="hint">左轴维保比例，右轴融资融券余额（亿元）。两者水平相关度不高，说明维保主要由指数涨跌驱动、而非杠杆规模。</div>
+    <div class="chart tall" id="c_bal"></div></div>
+  <div class="card"><h3>维保比例 × 市场宽度 / 成交集中度</h3>
+    <div class="hint">市场宽度＝站上 30 日均线个股占比；集中度＝前 5% 成交额个股占比（均来自主看板长周期序列）。</div>
+    <div class="chart tall" id="c_width"></div></div>
+  <div class="card"><h3>当前杠杆环境</h3><div class="note" id="envNote"></div></div>
+</div>
+
+</div>
+
+<script src="assets/echarts.min.js"></script>
+<script src="data/margin.js"></script>
+<script>if(typeof echarts==='undefined'){window.echarts={init:function(){return{setOption:function(){},resize:function(){},dispose:function(){},on:function(){}};}};}
+var K = DATA.kpi, E = DATA.estimate, M = DATA.model, S = DATA.series;
+var RED='#d92b2b', BLUE='#2b4a9b', GREEN='#0a9d58', ORANGE='#e08a1e', GREY='#8792a8';
+var charts = {};
+/* 统一的缩放条样式：带缩略数据背景，避免出现一条"空的蓝条" */
+function dz(extra){ var o={type:'slider',height:16,bottom:10,borderColor:'#e3e8f2',
+  backgroundColor:'#f6f8fd',fillerColor:'rgba(43,74,155,.10)',showDetail:false,
+  handleStyle:{color:'#2b4a9b'},moveHandleStyle:{color:'#2b4a9b'},
+  dataBackground:{lineStyle:{color:'#a7b6d4'},areaStyle:{color:'#dde5f3'}},
+  selectedDataBackground:{lineStyle:{color:'#2b4a9b'},areaStyle:{color:'#c3d0e8'}}};
+  if(extra) for(var k in extra) o[k]=extra[k]; return o; }
+function fmt(v,d,sgn){ if(v===null||v===undefined) return '—';
+  var x=(sgn&&v>0?'+':'')+Number(v).toFixed(d===undefined?2:d); return x; }
+function cls(v){ return v>0?'up':(v<0?'down':'muted'); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function bold(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'); }
+function pval(p){ if(p===0) return '&lt;1e-300';
+  return p<1e-6 ? p.toExponential(1) : p.toFixed(4); }
+function tbl(cols, rows, opt){ opt=opt||{}; var h='<table class="t"><thead><tr>';
+  cols.forEach(function(c){h+='<th>'+c+'</th>';}); h+='</tr></thead><tbody>';
+  rows.forEach(function(r){ h+='<tr'+(opt.rowid?' id="'+opt.rowid(r)+'"':'')+'>';
+    r.forEach(function(c,i){ h+='<td class="'+(opt.left&&opt.left.indexOf(i)>=0?'txt':'')+'">'+c+'</td>'; }); h+='</tr>'; });
+  return h+'</tbody></table>'; }
+function C(id){ var el=document.getElementById(id); if(!el) return null;
+  if(!charts[id]) charts[id]=echarts.init(el); return charts[id]; }
+function baseGrid(){ return {left:58,right:58,top:38,bottom:52}; }
+function axisDate(){ return {type:'category',data:S.dates,boundaryGap:false,
+  axisLabel:{color:GREY,fontSize:11},axisLine:{lineStyle:{color:'#d8e0f0'}},
+  axisTick:{show:false},splitLine:{show:false}}; }
+
+/* ---------- header / KPI ---------- */
+function fd(d){var p=d.split('-');return +p[0]+'/'+(+p[1])+'/'+(+p[2]);}
+document.getElementById('hdrSub').textContent =
+ '数据区间：'+fd(K.first_date)+'-'+fd(E?E.date:K.official_date)+'，累计'+K.n_days+'个交易日';
+document.getElementById('hdrBadge').textContent = '更新日期 '+meta_generated();
+function meta_generated(){ return DATA.meta.generated_at.slice(0,10); }
+document.getElementById('offHint').textContent = '官方公布值 · 收盘值 · 非实时';
+document.getElementById('offVal').textContent = K.wb.toFixed(2);
+document.getElementById('offDelta').innerHTML = '<span class="'+cls(K.dwb)+'">'+K.official_date+' 收盘 · 官方公布值 · 较前一交易日 '+fmt(K.dwb,2,true)+' pp</span>';
+document.getElementById('offKv').innerHTML =
+ kv('中证全指（收盘 '+K.official_date+'）',K.csi.toFixed(2))+
+ kv('中证全指当日涨跌幅', '<span class="'+cls(K.ret)+'">'+fmt(K.ret,2,true)+'%</span>')+
+ kv('历史分位数（2015年以来）', K.pct_all.toFixed(1)+'%');
+function kv(a,b){ return '<tr><td>'+a+'</td><td>'+b+'</td></tr>'; }
+document.getElementById('mini4').innerHTML = [
+ ['期间均值',K.mean_all.toFixed(2)+'%','2015/7/29至最新收盘日'],
+ ['期间最高值',K.max.toFixed(2)+'%',K.max_date],
+ ['期间最低值',K.min.toFixed(2)+'%',K.min_date],
+ ['日变化相关性',K.corr_change.toFixed(4),'中证全指日收益率']
+].map(function(x,i){return '<div class="mini" style="border:1px solid #eef1f8;box-shadow:none"><div class="lab" style="display:inline-block;background:#2f47a8;color:#fff;font-size:13px;font-weight:600;padding:3px 12px;border-radius:8px">'+x[0]+'</div><div class="val" '+
+  (i===1?'style="color:#d92b2b"':(i===2?'style="color:#0a9d58"':''))+'>'+x[1]+'</div><div class="ext">'+x[2]+'</div></div>';}).join('');
+
+/* ---------- 实时推算（可交互情景假设） ---------- */
+function recalc(){
+ if(!E) return;
+ var v=parseFloat(document.getElementById('csiInput').value);
+ if(!isFinite(v)||v<=0){ return; }
+ var r=(v/E.csi_prev_close-1)*100;
+ var dw=M.alpha_250+M.beta_250*r, wb=E.base_wb+dw;
+ document.getElementById('estVal').textContent=wb.toFixed(2);
+ document.getElementById('estDelta').innerHTML='<span class="'+cls(dw)+'">较昨日收盘推算 '+fmt(dw,2,true)+' pp</span>';
+ document.getElementById('estKv').innerHTML=
+   kv('中证全指（情景输入）',v.toFixed(2))+
+   kv('中证全指较昨收涨跌幅','<span class="'+cls(r)+'">'+fmt(r,2,true)+'%</span>')+
+   kv('前一交易日两融维持担保比例',E.base_wb.toFixed(2)+'%');
+}
+if(E){
+ document.getElementById('estHint').textContent='实时推算 · 官方值待 T+1 发布';
+ document.getElementById('csiInput').value=E.csi_close.toFixed(2);
+ recalc();
+}else{
+ document.getElementById('estHint').textContent='无最新盘后行情，未提供推算值';
+}
+
+/* ---------- tabs ---------- */
+var TABS=['总览','阈值信号','前瞻检验','资金面联动'];
+document.getElementById('tabs').innerHTML=TABS.map(function(t,i){
+ return '<button class="'+(i===0?'on':'')+'" onclick="switchTab('+i+')">'+t+'</button>'; }).join('');
+function switchTab(i){
+ document.querySelectorAll('.tabs button').forEach(function(b,j){b.className=(j===i?'on':'');});
+ document.querySelectorAll('.panel').forEach(function(p,j){p.className=(j===i?'panel on':'panel');});
+ setTimeout(function(){ document.querySelectorAll('#p'+i+' .chart').forEach(function(el){
+   if(charts[el.id]) charts[el.id].resize(); }); },30);
+}
+
+/* ---------- 图1 主双轴 ---------- */
+var RANGE=0, showTh=true;
+document.getElementById('rangeCtrl').innerHTML=
+ '<button data-n="250" onclick="setRange(250,this)">近1年</button>'+
+ '<button data-n="750" onclick="setRange(750,this)">近3年</button>'+
+ '<button data-n="1250" onclick="setRange(1250,this)">近5年</button>'+
+ '<button data-n="0" class="on" onclick="setRange(0,this)">全部</button>'+
+ '<label><input type="checkbox" id="thChk" checked onchange="showTh=this.checked;drawMain()"> 显示阈值线</label>';
+function setRange(n,btn){ RANGE=n; document.querySelectorAll('#rangeCtrl button').forEach(function(b){b.className='';});
+ btn.className='on'; drawMain(); }
+function drawMain(){
+ var c=C('c_main'); if(!c) return;
+ var ml=showTh?[{yAxis:290,label:{formatter:'290 过热',color:ORANGE},lineStyle:{color:ORANGE,type:'dashed'}},
+                {yAxis:230,label:{formatter:'230 底部',color:'#087a44'},lineStyle:{color:'#087a44',type:'dashed'}}]:[];
+ var areas=showTh?[[{yAxis:290,itemStyle:{color:'rgba(224,138,30,.07)'}},{yAxis:310}],
+                   [{yAxis:210},{yAxis:230,itemStyle:{color:'rgba(8,122,68,.12)'}}]]:[];
+ c.setOption({
+  backgroundColor:'#fff', animation:false,
+  tooltip:{trigger:'axis',axisPointer:{type:'cross'},formatter:function(ps){
+    var s='<b>'+ps[0].axisValue+'</b>';ps.forEach(function(p){
+      s+='<br/>'+p.marker+p.seriesName+' '+(p.value===null?'—':Number(p.value).toFixed(2));});return s;}},
+  legend:{data:['维持担保比例','中证全指'],top:4,textStyle:{color:'#5b6785'}},
+  grid:baseGrid(),
+  xAxis:axisDate(),
+  yAxis:[{type:'value',name:'维保比例 %',min:205,max:315,axisLabel:{color:GREY,formatter:'{value}'},
+          splitLine:{lineStyle:{color:'#eef1f8'}}},
+         {type:'value',name:'中证全指',min:2500,max:7000,axisLabel:{color:GREY},
+          splitLine:{show:false}}],
+  dataZoom:[{type:'inside',start: RANGE?Math.max(0,(1-RANGE/S.dates.length)*100):0,end:100},
+            dz({height:18,bottom:12,start:RANGE?Math.max(0,(1-RANGE/S.dates.length)*100):0,end:100})],
+  series:[
+   {name:'维持担保比例',type:'line',data:S.wb,yAxisIndex:0,showSymbol:false,sampling:'lttb',
+    lineStyle:{color:'#b91c1c',width:1.8},itemStyle:{color:'#b91c1c'},
+    markLine:{silent:true,symbol:'none',data:ml},
+    markArea:{silent:true,data:areas}},
+   {name:'中证全指',type:'line',data:S.csi,yAxisIndex:1,showSymbol:false,sampling:'lttb',
+    lineStyle:{color:BLUE,width:1.4},itemStyle:{color:BLUE}}
+  ]},true);
+}
+
+
+
+
+/* ---------- 图5 阈值事件 ---------- */
+function drawEvents(){
+ var c=C('c_events'); if(!c) return; var ev=DATA.events;
+ var labs=ev.map(function(e){return e.start;});
+ c.setOption({backgroundColor:'#fff',animation:false,
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(ps){
+    var e=ev[ps[0].dataIndex];return '<b>'+e.start+'</b> '+e.kind+'<br/>极值 '+e.extreme.toFixed(2)+
+     '% @'+e.extreme_date+'<br/>持续 '+e.days+' 日<br/>首触后20日 '+(e.fwd20===null?'—':e.fwd20.toFixed(2)+'%')+
+     '<br/>首触后60日 '+(e.fwd60===null?'—':e.fwd60.toFixed(2)+'%');}},
+  legend:{show:false},
+  grid:{left:52,right:20,top:36,bottom:72},
+  xAxis:{type:'category',data:labs,axisLabel:{color:GREY,fontSize:10,rotate:45},
+    axisLine:{lineStyle:{color:'#d8e0f0'}},axisTick:{show:false}},
+  yAxis:{type:'value',name:'中证全指收益 %',axisLabel:{color:GREY},splitLine:{lineStyle:{color:'#eef1f8'}}},
+  series:[{name:'未来20日',type:'bar',data:ev.map(function(e){return {value:e.fwd20,
+      itemStyle:{color:e.is_lo?'#2563eb':'#d9741a'}};})},
+    {name:'未来60日',type:'bar',data:ev.map(function(e){return {value:e.fwd60,
+      itemStyle:{color:e.is_lo?'rgba(37,99,235,.45)':'rgba(217,116,26,.45)'}};})}]});
+}
+
+/* ---------- 图6 阈值区间 ---------- */
+function drawThresh(){
+ var c=C('c_thresh'); if(!c) return;
+ var areas=DATA.events.map(function(e){return [{xAxis:e.start,itemStyle:{color:e.is_lo?'rgba(10,157,88,.13)':'rgba(224,138,30,.13)'}},
+                                              {xAxis:e.end}];});
+ c.setOption({backgroundColor:'#fff',animation:false,
+  tooltip:{trigger:'axis'},grid:{left:52,right:20,top:24,bottom:48},
+  xAxis:axisDate(),yAxis:{type:'value',min:210,max:312,axisLabel:{color:GREY},
+    splitLine:{lineStyle:{color:'#eef1f8'}}},
+  series:[{type:'line',data:S.wb,showSymbol:false,sampling:'lttb',lineStyle:{color:RED,width:1.3},
+   markArea:{silent:true,data:areas},
+   markLine:{silent:true,symbol:'none',label:{show:false},
+     data:[{yAxis:290,lineStyle:{color:ORANGE,type:'dashed'}},
+           {yAxis:230,lineStyle:{color:GREEN,type:'dashed'}}]}}]});
+}
+
+/* ---------- 图7 五分位 ---------- */
+function drawQuant(){
+ var c=C('c_quant'); if(!c) return; var q=DATA.quantiles;
+ c.setOption({backgroundColor:'#fff',animation:false,
+  tooltip:{trigger:'axis'},legend:{data:['未来20日','未来60日','60日胜率'],top:4,textStyle:{color:'#5b6785'}},
+  grid:{left:52,right:56,top:36,bottom:44},
+  xAxis:{type:'category',data:q.map(function(x){return x.q+' ('+x.wb_mean.toFixed(1)+'%)';}),
+    axisLabel:{color:GREY,fontSize:11},axisTick:{show:false}},
+  yAxis:[{type:'value',name:'收益 %',axisLabel:{color:GREY},splitLine:{lineStyle:{color:'#eef1f8'}}},
+         {type:'value',name:'胜率 %',min:20,max:80,axisLabel:{color:GREY},splitLine:{show:false}}],
+  series:[{name:'未来20日',type:'bar',data:q.map(function(x){return {value:x.fwd20,itemStyle:{color:x.fwd20>=0?RED:GREEN}};})},
+   {name:'未来60日',type:'bar',data:q.map(function(x){return {value:x.fwd60,itemStyle:{color:x.fwd60>=0?'rgba(217,43,43,.45)':'rgba(10,157,88,.45)'}};})},
+   {name:'60日胜率',type:'line',yAxisIndex:1,data:q.map(function(x){return x.fwd60_win;}),
+    lineStyle:{color:BLUE,width:2},itemStyle:{color:BLUE},symbolSize:7}]});
+}
+
+/* ---------- 图8 融资余额 ---------- */
+function drawBal(){
+ var c=C('c_bal'); if(!c) return;
+ c.setOption({backgroundColor:'#fff',animation:false,
+  tooltip:{trigger:'axis'},legend:{data:['维持担保比例','融资融券余额'],top:4,textStyle:{color:'#5b6785'}},
+  grid:baseGrid(),xAxis:axisDate(),
+  yAxis:[{type:'value',name:'维保 %',min:210,max:312,axisLabel:{color:GREY},splitLine:{lineStyle:{color:'#eef1f8'}}},
+         {type:'value',name:'融资融券余额 亿',axisLabel:{color:GREY},splitLine:{show:false}}],
+  dataZoom:[{type:'inside'},dz()],
+  series:[{name:'维持担保比例',type:'line',data:S.wb,showSymbol:false,sampling:'lttb',lineStyle:{color:RED,width:1.4}},
+   {name:'融资融券余额',type:'line',data:S.bal_yi,yAxisIndex:1,showSymbol:false,sampling:'lttb',
+    lineStyle:{color:BLUE,width:1.4},areaStyle:{color:'rgba(43,74,155,.08)'}}]});
+}
+
+/* ---------- 图9 宽度 / 集中度 ---------- */
+function drawWidth(){
+ var c=C('c_width'); if(!c) return;
+ c.setOption({backgroundColor:'#fff',animation:false,
+  tooltip:{trigger:'axis'},legend:{data:['维持担保比例','市场宽度','成交集中度'],top:4,textStyle:{color:'#5b6785'}},
+  grid:baseGrid(),xAxis:axisDate(),
+  yAxis:[{type:'value',name:'维保 %',min:210,max:312,axisLabel:{color:GREY},splitLine:{lineStyle:{color:'#eef1f8'}}},
+         {type:'value',name:'%',min:0,max:100,axisLabel:{color:GREY},splitLine:{show:false}}],
+  dataZoom:[{type:'inside'},dz()],
+  series:[{name:'维持担保比例',type:'line',data:S.wb,showSymbol:false,sampling:'lttb',lineStyle:{color:RED,width:1.4}},
+   {name:'市场宽度',type:'line',data:S.width,yAxisIndex:1,showSymbol:false,sampling:'lttb',
+    lineStyle:{color:BLUE,width:1.1,opacity:.75}},
+   {name:'成交集中度',type:'line',data:S.conc,yAxisIndex:1,showSymbol:false,sampling:'lttb',
+    lineStyle:{color:ORANGE,width:1.1,opacity:.75}}]});
+}
+
+/* ---------- 表格 ---------- */
+
+document.getElementById('t_evsum').innerHTML=tbl(
+ ['信号','簇数','天数','20日均值','20日中位','20日胜率','60日均值','60日中位','60日胜率'],
+ DATA.ev_sum.map(function(e){return [e.kind,e.clusters,e.days,
+  '<span class="'+cls(e.fwd20_mean)+'">'+fmt(e.fwd20_mean,2,true)+'%</span>',fmt(e.fwd20_med,2,true)+'%',
+  e.fwd20_win.toFixed(0)+'%',
+  '<span class="'+cls(e.fwd60_mean)+'">'+fmt(e.fwd60_mean,2,true)+'%</span>',fmt(e.fwd60_med,2,true)+'%',
+  e.fwd60_win.toFixed(0)+'%'];}));
+
+document.getElementById('t_events').innerHTML=tbl(
+ ['信号','首次触及','结束','持续(日)','极值','极值日','首触维保','20日后','60日后','回落至','耗时(日)'],
+ DATA.events.map(function(e){return [
+  '<span class="pill '+(e.is_lo?'lo':'hi')+'">'+e.kind+'</span>',e.start,e.end,e.days,
+  e.extreme.toFixed(2),e.extreme_date,e.wb_start.toFixed(2),
+  '<span class="'+cls(e.fwd20)+'">'+fmt(e.fwd20,2,true)+'%</span>',
+  '<span class="'+cls(e.fwd60)+'">'+fmt(e.fwd60,2,true)+'%</span>',
+  e.back?e.back.date:'—',e.back?e.back.days:'—'];}));
+
+document.getElementById('t_quant').innerHTML=tbl(
+ ['分组','n','维保均值','20日均值','20日中位','20日胜率','60日均值','60日胜率'],
+ DATA.quantiles.map(function(q){return [q.q,q.n,q.wb_mean.toFixed(2),
+  '<span class="'+cls(q.fwd20)+'">'+fmt(q.fwd20,2,true)+'%</span>',fmt(q.fwd20_med,2,true)+'%',q.fwd20_win.toFixed(1)+'%',
+  '<span class="'+cls(q.fwd60)+'">'+fmt(q.fwd60,2,true)+'%</span>',q.fwd60_win.toFixed(1)+'%'];}));
+
+document.getElementById('t_tests').innerHTML=tbl(
+ ['检验','n','pearson','p 值','spearman','p 值'],
+ DATA.tests.map(function(t){return [t.label,t.n,t.pearson.toFixed(4),
+  pval(t.p),t.spearman.toFixed(4),pval(t.p_spearman)];}),{left:[0]});
+
+document.getElementById('t_robust').innerHTML=tbl(
+ ['区间','样本','Q1→Q5 20日','20日单调','Q1→Q5 60日','60日单调','20日价差','60日价差'],
+ DATA.robust.map(function(r){return [r.label,r.n,
+  r.q1_fwd20.toFixed(2)+'% → '+r.q5_fwd20.toFixed(2)+'%',r.mono20?'是':'否',
+  r.q1_fwd60.toFixed(2)+'% → '+r.q5_fwd60.toFixed(2)+'%',r.mono60?'是':'否',
+  r.spread20.toFixed(2)+'pct',r.spread60.toFixed(2)+'pct'];}));
+document.getElementById('boundary').innerHTML=bold(DATA.notes[4].s);
+
+document.getElementById('t_recent').innerHTML=tbl(
+ ['交易日','比例(%)','较前一日(pp)','中证全指','涨跌幅(%)','融资融券余额(亿)','分位数','状态'],
+ DATA.recent.map(function(r){return [r.date,
+  '<span style="color:#d92b2b;font-weight:600">'+r.wb.toFixed(2)+'</span>',
+  '<span class="'+cls(r.dwb)+'">'+fmt(r.dwb,2,true)+'</span>',r.csi.toFixed(2),
+  '<span class="'+cls(r.ret)+'">'+fmt(r.ret,2,true)+'</span>',
+  r.bal_yi===null?'—':Number(r.bal_yi).toFixed(0),r.pct.toFixed(1)+'%',
+  r.flag?'<span class="pill '+(r.flag==='底部'?'lo':'hi')+'">'+r.flag+'</span>':'<span class="muted">未触发</span>'];}),
+ {rowid:function(r){return 'rw_'+r[0];}});
+function filterRows(){ var q=document.getElementById('search').value.trim();
+ document.querySelectorAll('#t_recent tbody tr').forEach(function(tr){
+   tr.style.display=(!q||tr.id.indexOf(q)>=0)?'':'none'; }); }
+
+document.getElementById('envNote').innerHTML='<b>杠杆水位</b><span>'+bold(DATA.notes[6].s)+'</span>';
+document.getElementById('sources').innerHTML=DATA.sources.map(function(s){
+ return '<div class="srcline"><b>'+s.k+'</b><span>'+esc(s.v)+'</span></div>';}).join('');
+document.getElementById('gaps').innerHTML=
+ '<div class="srcline"><b>官方值</b><span>由中证数据网站 T+1 日发布，T 指交易日。</span></div>'+
+ '<div class="srcline"><b>实时推算</b><span>当日盘中两融维保比例系模型实时推算，非官方发布值，仅供参考。</span></div>'+
+ '<div class="srcline"><b>已知局限</b><span>前瞻收益为收盘价口径，未计分红与交易成本。</span></div>';
+
+/* ---------- 初始化全部图表 ---------- */
+drawMain();drawEvents();drawThresh();drawQuant();drawBal();drawWidth();
+window.addEventListener('resize',function(){Object.keys(charts).forEach(function(k){charts[k].resize();});});
+</script>
+
+<script>
+/* ===== 盘中实时推算 · 官方缺口自动衔接 · 数据源 腾讯行情 qt.gtimg.cn（script 标签直连） ===== */
+(function(){
+  var M = DATA.model, S = DATA.series, K = DATA.kpi;
+  var N = S.dates.length;
+  var baseWb = S.wb[N-1], baseDate = S.dates[N-1];
+
+  function bjt(){ var d = new Date();
+    return new Date(d.getTime() + (d.getTimezoneOffset() + 480) * 60000); }
+  function tradingNow(){ var d = bjt(), t = d.getHours()*60 + d.getMinutes();
+    return d.getDay() >= 1 && d.getDay() <= 5 && t >= 9*60+15 && t <= 15*60+10; }
+
+  function setStat(){}
+
+  /* 官方基准缺口衔接：
+     - 昨收 == 内嵌序列最新收盘 → 官方基准即昨收（T+1 已对齐），无缺口；
+     - 否则昨收是 baseDate 之后某交易日的收盘：用「昨收/基准日收盘」的指数涨幅
+       做一次模型衔接；缺口 >1 个交易日（服务端多日未更新）时合并衔接。 */
+  function chainBase(prev, qdate){
+    var tol = 0.02;
+    if (S.csi[N-1] && Math.abs(prev - S.csi[N-1]) < tol)
+      return { wb: baseWb, gap: 0, note: '无缺口（官方基准即昨收）' };
+    var rAll = (prev / S.csi[N-1] - 1) * 100;
+    var dAll = M.alpha_250 + M.beta_250 * rAll;
+    var dd = Math.round((new Date(qdate) - new Date(baseDate)) / 86400000);
+    if (dd <= 4)  /* 常态：官方 T+1 未发布，缺 1 个交易日 */
+      return { wb: baseWb + dAll, gap: 1,
+               note: '缺口 ' + baseDate + ' → 昨收，已按模型衔接（Δ ' + fmt(dAll,2,true) + ' pp）' };
+    return { wb: baseWb + dAll, gap: dd,
+             note: '服务端数据滞后 ' + dd + ' 天，多日合并衔接' };
+  }
+
+  function render(q){
+    var r = (q.csi / q.prev - 1) * 100;
+    var cb = chainBase(q.prev, q.date);
+    var dw = M.alpha_250 + M.beta_250 * r, wb = cb.wb + dw;
+    var inT = tradingNow();
+    document.getElementById('estVal').textContent = wb.toFixed(2);
+    document.getElementById('estDelta').innerHTML =
+      '<span class="' + cls(dw) + '">较昨日收盘推算 ' + fmt(dw,2,true) + ' pp</span>';
+    document.getElementById('estKv').innerHTML =
+      kv('中证全指（实时 ' + q.t + '）', q.csi.toFixed(2)) +
+      kv('中证全指实时涨跌幅', '<span class="' + cls(r) + '">' + fmt(r,2,true) + '%</span>') +
+      kv('前一交易日两融维持担保比例', baseWb.toFixed(2) + '%') +
+      kv('实时维保比例较2015年以来历史均值', '<span class="' + cls(wb - K.mean_all) + '">' + fmt(wb - K.mean_all, 2, true) + ' pp</span>') +
+      kv('<span style="color:#d93025;font-weight:700">距290%市场过热线</span>', '<span style="color:#d93025;font-weight:700">低' + (290-wb).toFixed(2) + '个百分点</span>') +
+      kv('<span style="color:#d93025;font-weight:700">距230%市场底部线</span>', '<span style="color:#d93025;font-weight:700">高' + (wb-230).toFixed(2) + '个百分点</span>') +
+      kv('推算模型', 'Δ市场两融平均维持担保比例(%) = ' + M.alpha_250.toFixed(4) + ' + ' + M.beta_250.toFixed(4) + ' × 中证全指日涨跌幅(%)') +
+      kv('数据来源', '中证数据 · 同花顺 · 腾讯行情 https://qt.gtimg.cn/q=sh000985,sh000001');
+    var h = document.getElementById('estHint');
+    if (h) h.textContent = (inT ? '盘中实时推算' : '实时行情推算') +
+      ' · 官方值待 T+1 发布' + (cb.gap > 1 ? ' · 官方数据滞后' : '');
+    function fd(d){var p=d.split('-');return +p[0]+'/'+(+p[1])+'/'+(+p[2]);}
+    document.getElementById('hdrSub').textContent =
+      '数据区间：' + fd(S.dates[0]) + '-' + fd(q.date) + '，累计' + N + '个交易日';
+    setStat();
+  }
+
+  function live(){
+    var s = document.createElement('script');
+    s.src = 'https://qt.gtimg.cn/q=sh000001,sh000985&r=' + Math.random();
+    s.onload = function(){
+      try {
+        var csi = window.v_sh000985, sh = window.v_sh000001;
+        if (!csi) throw new Error('no data');
+        var fc = csi.split('~'), fs = sh ? sh.split('~') : null;
+        var t = fc[30];
+        if (!t || t.length < 14) throw new Error('bad ts');
+        render({ csi: parseFloat(fc[3]), prev: parseFloat(fc[4]),
+                 t: t.slice(8,10) + ':' + t.slice(10,12) + ':' + t.slice(12,14),
+                 date: t.slice(0,4) + '-' + t.slice(4,6) + '-' + t.slice(6,8),
+                 sh: fs ? parseFloat(fs[3]) : NaN });
+      } catch(e){ setStat('行情解析失败，将自动重试', false); }
+      document.head.removeChild(s);
+    };
+    s.onerror = function(){ setStat('行情连接失败，将自动重试', false);
+      if (s.parentNode) s.parentNode.removeChild(s); };
+    document.head.appendChild(s);
+  }
+
+  live();
+  setInterval(function(){ if (tradingNow()) live(); }, 15000);
+  setInterval(live, 60000);  /* 非盘中降频轮询，显示最新收盘快照 */
+})();
+</script>
+
+<footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer><script src="assets/site.js"></script>
+</body></html>

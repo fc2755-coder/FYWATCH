@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Build FYWATCH static pages from the three upstream report formats.
+
+Local initial build:
+  python scripts/build_site.py --national-source <index.html> --margin-repo <dir> --fund-source <weekly.html>
+Scheduled build:
+  python scripts/build_site.py --fetch
+Only Python standard library is required.
+"""
+import argparse
+import html
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+from datetime import datetime, timedelta, timezone
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+NATIONAL_URL = "https://raw.githubusercontent.com/fc2755-coder/SWSMULiquidityWatch/main/index.html"
+MARGIN_URL = "https://raw.githubusercontent.com/fc2755-coder/liangrongweibao/main/index.html"
+ECHARTS_URL = "https://raw.githubusercontent.com/fc2755-coder/liangrongweibao/main/echarts.min.js"
+BJT = timezone(timedelta(hours=8))
+DISCLAIMER = '<footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer>'
+
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8")
+
+
+def write(path, text):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def fetch(url):
+    last_error = None
+    for _ in range(3):
+        try:
+            req = Request(url + ("&" if "?" in url else "?") + "t=" + str(int(datetime.now().timestamp())),
+                          headers={"User-Agent": "FYWATCH-Build/2.0"})
+            with urlopen(req, timeout=45) as response:
+                return response.read()
+        except Exception as exc:
+            last_error = exc
+    raise last_error
+
+
+def json_after(text, marker):
+    start = text.index(marker) + len(marker)
+    return json.JSONDecoder().raw_decode(text[start:])[0]
+
+
+def header(active, title, description, chips, actions=""):
+    items = [("home", "index.html", "总览"), ("national", "national.html", "国家队"),
+             ("margin", "margin.html", "两融"), ("fund", "fund.html", "公募基金")]
+    nav = "".join('<a%s href="%s">%s</a>' % (' class="active"' if key == active else "", url, label)
+                  for key, url, label in items)
+    chip_html = "".join('<span class="fy-chip%s">%s</span>' % (" live" if i == 0 else "", html.escape(x))
+                        for i, x in enumerate(chips))
+    return f'''<header class="fy-header"><div class="fy-header-inner">
+<a class="fy-brand" href="index.html"><span class="fy-logo">FY</span><span class="fy-brand-text">FYWATCH<small>市场监控</small></span></a>
+<nav class="fy-nav" aria-label="主导航">{nav}</nav>
+<div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
+</div></header>
+<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / CAPITAL FLOW</div><h1>{title}</h1><p>{description}</p><div class="fy-chip-row">{chip_html}</div></div><div class="fy-module-actions">{actions}</div></section>'''
+
+
+def assets_and_refresh(title):
+    return ('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
+            '<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/modules.css">'
+            '<title>' + html.escape(title) + '</title>')
+
+
+def finish_page(body, title):
+    body = re.sub(r"<title>.*?</title>", "", body, count=1, flags=re.S)
+    body = body.replace("</head>", assets_and_refresh(title) + "\n</head>", 1)
+    body = body.replace("</body>", DISCLAIMER + '<script src="assets/site.js"></script>\n</body>', 1)
+    return body
+
+
+def tag_sections(text):
+    count = 0
+    def repl(match):
+        nonlocal count
+        count += 1
+        return '<div class="section" data-sec="%d">' % count
+    return re.sub(r'<div class="section">', repl, text)
+
+
+def tag_national_logic(text):
+    text = text.replace('<div class="panel-title" style="margin-top:16px;">行为分组：',
+                        '<div class="panel-title fy-logic-only" style="margin-top:16px;">行为分组：', 1)
+    text = text.replace('<div class="panel-title" style="margin-top:16px;">交叉验证：',
+                        '<div class="panel-title fy-logic-only" style="margin-top:16px;">交叉验证：', 1)
+    text = re.sub(r'(<div class="panel-title fy-logic-only"[^>]*>(?:行为分组|交叉验证)：.*?</div>\s*)<table>',
+                  r'\1<table class="fy-logic-only">', text, flags=re.S)
+    text = text.replace('<div class="note"><b>结论</b>', '<div class="note fy-logic-only"><b>结论</b>', 1)
+    return text
+
+
+def national_date(text):
+    match = re.search(r"数据截至\s*(\d{4}-\d{2}-\d{2})", text)
+    if match:
+        return match.group(1)
+    nc = json_after(text, "var NC = ")
+    return nc["dates"][-1]
+
+
+def build_national(source, mode, date):
+    text = tag_national_logic(tag_sections(source))
+    text = text.replace('<div class="header">', '<div class="header fy-original-header">', 1)
+    text = text.replace('<div class="kpi">\n      <div class="label">④ 宽基ETF',
+                        '<div class="kpi fy-kpi-etf">\n      <div class="label">④ 宽基ETF', 1)
+    text = re.sub(r'<script src="https://cdn\.jsdelivr\.net/npm/echarts@5/dist/echarts\.min\.js"></script>',
+                  '<script src="assets/echarts.min.js"></script>', text)
+    if mode == "main":
+        body_class = "fy-source-page fy-national-main"
+        title = "国家队｜ETF 动向与持仓成本"
+        desc = "展示宽基 ETF、汇金系 23 只品种与日频持仓成本；历史轮回、行为分组与识别边界放入核心逻辑。"
+        actions = '<a class="fy-btn primary" href="national-logic.html">进入核心逻辑 →</a>'
+        chips = [date + " 收盘", "ETF 日频", "23 只汇金系品种"]
+        primer = ""
+    else:
+        body_class = "fy-source-page fy-national-logic"
+        title = "国家队｜核心逻辑与历史检验"
+        desc = "用历史轮次、浮盈亏分组和事件研究解释国家队行为；避免把回本线机械理解为单日赎回开关。"
+        actions = '<a class="fy-btn primary" href="national.html">返回数据展示 →</a>'
+        chips = ["逻辑框架", "历史检验", "识别边界"]
+        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>条件一｜内部流动性</b><span>观察两融维保、成交与各类资金仓位，判断 A 股负循环是否缓解。</span></div><div class="primer-card"><b>条件二｜外部冲击</b><span>观察美股、油价等输入性风险，不能用 ETF 流数据替代外部判断。</span></div><div class="primer-card"><b>条件三｜持仓成本</b><span>浮亏越深越买、回本后赎回倾向上升；连续浮盈水平比 r=0 的单日离散阈值更有解释力。</span></div></div>'''
+    intro = header("national", title, desc, chips, actions)
+    auto = '<div class="fy-auto-note"><span><i></i>每 60 秒检查页面版本；上游日频数据发布后自动刷新，时点以图表标注为准。</span></div>'
+    text = re.sub(r'<body>', '<body class="' + body_class + '">' + intro + auto + primer, text, count=1)
+    return finish_page(text, title + "｜FYWATCH")
+
+
+def margin_primer():
+    return '''<div class="fy-logic-primer"><div class="primer-card"><b>极值信号｜230 / 290</b><span>230% 附近用于观察系统性风险出清，290% 附近用于观察情绪过热；必须结合首次触及事件与后续收益检验。</span></div><div class="primer-card"><b>前瞻检验｜分组与稳健性</b><span>不仅看极值，还按五分位检验未来 20/60 日收益、胜率、相关性和分阶段单调性。</span></div><div class="primer-card"><b>资金行为｜与国家队反向</b><span>两融更接近跌深被动去杠杆、企稳后主动回补；国家队则偏逆周期买入，两者可互为对手盘验证。</span></div></div>'''
+
+
+def transform_margin_common(source, mode, date):
+    text = source.replace('<div class="header">', '<div class="header fy-original-header">', 1)
+    text = text.replace('<script src="echarts.min.js"></script>', '<script src="assets/echarts.min.js"></script>', 1)
+    text = text.replace('<script src="data.js"></script>', '<script src="data/margin.js"></script>', 1)
+    # The live card must measure threshold distances from the live estimate, not the official prior close.
+    text = text.replace("' + K.to_290.toFixed(2) + '", "' + (290-wb).toFixed(2) + '")
+    text = text.replace("' + K.to_230.toFixed(2) + '", "' + (wb-230).toFixed(2) + '")
+    if mode == "logic":
+        title = "两融｜阈值信号与前瞻检验"
+        desc = "集中呈现阈值事件、五分位前瞻收益、显著性与资金面联动，主展示只保留高频读数和明细。"
+        actions = '<a class="fy-btn primary" href="margin.html">返回数据展示 →</a>'
+        chips = ["230% 底部观察", "290% 过热观察", "20 / 60 日前瞻检验"]
+        intro = header("margin", title, desc, chips, actions)
+        auto = '<div class="fy-auto-note"><span><i></i>统计快照与日频增量分开披露；研究结论请同时查看样本区间和显著性。</span></div>'
+        text = re.sub(r'<body>', '<body class="fy-source-page fy-margin-logic">' + intro + auto + margin_primer(), text, count=1)
+    else:
+        title = "两融｜杠杆风险与资金行为"
+        desc = "主展示保留模型推算、官方 T+1、维保走势和 60 日明细，并并入余额、融资净买入与行业维度。"
+        actions = '<a class="fy-btn primary" href="margin-logic.html">进入核心逻辑 →</a>'
+        chips = [date + " 官方值", "盘中 15 秒推算", "红涨绿跌"]
+        intro = header("margin", title, desc, chips, actions)
+        auto = '<div class="fy-auto-note"><span><i></i>实时值由行情驱动模型推算；官方值 T+1 发布，二者不可混为同一口径。</span></div>'
+        text = re.sub(r'<body>', '<body class="fy-source-page fy-margin-main">' + intro + auto, text, count=1)
+    return text, title
+
+
+def national_margin_fragment(national):
+    start = national.index('<div class="wrap">')
+    script_start = national.index('<script>\nvar CONC_DATES')
+    fragment = national[start:script_start]
+    script = national[script_start:national.index('</script>', script_start) + 9]
+    fragment = tag_sections(fragment)
+    fragment = fragment.replace('<div class="wrap">', '<div class="wrap fy-national-fragment">', 1)
+    fragment = fragment.replace('<div class="header">', '<div class="header fy-original-header">', 1)
+    fragment = fragment.replace('<div class="panel-title">两融维保比例 × 中证全指',
+                                '<div class="panel-title fy-duplicate-ratio">两融维保比例 × 中证全指', 1)
+    fragment = fragment.replace('<div id="chart2c" class="chart"', '<div id="chart2c" class="chart fy-duplicate-ratio"', 1)
+    note = '<div class="fy-auto-note" style="margin-top:24px"><span><i></i>以下为杠杆资金补充图：余额、融资净买入、个股与行业维度；维保走势统一采用上方两融页面。</span></div>'
+    return note + fragment + script
+
+
+def build_margin(source, national, mode, date):
+    text, title = transform_margin_common(source, mode, date)
+    if mode == "main":
+        text = text.replace('</body></html>', national_margin_fragment(national) + '\n</body></html>', 1)
+    return finish_page(text, title + "｜FYWATCH")
+
+
+def build_fund(source, date):
+    text = re.sub(r'<script[^>]*src="/page/page_comm/inject\.js"></script>', '', source, count=1)
+    text = re.sub(r'<script[^>]*>\s*/\*\s*\n\s*\*\s*Licensed to the Apache Software Foundation.*?</script>',
+                  '<script src="assets/echarts.min.js"></script>', text, count=1, flags=re.S)
+    text = re.sub(r'\s*data-page-node-id="[^"]*"', '', text)
+    text = re.sub(r'\s*data-pnid-children="[^"]*"', '', text)
+    text = re.sub(r'<!--pnid:[^>]*-->', '', text)
+    title = "公募基金｜行业仓位与科技重仓基金"
+    desc = "每周更新两部分：整体行业仓位变化，以及 Q3 末仍重仓科技的基金样本。被动重估与主动调仓分列展示。"
+    intro = header("fund", title, desc, [date + " 周报", "31 个申万一级行业", "Q3 科技重仓样本"],
+                   '<a class="fy-btn" href="index.html">返回总览 →</a>')
+    auto = '<div class="fy-auto-note"><span><i></i>本模块按周报更新；模型估算不等于披露持仓，也不把小幅仓位变化直接解释为主动交易。</span></div>'
+    text = re.sub(r'<body[^>]*>', '<body class="fy-source-page fy-fund-page">' + intro + auto, text, count=1)
+    return finish_page(text, title + "｜FYWATCH")
+
+
+def build_summary(national, margin_data, fund):
+    nc = json_after(national, "var NC = ")
+    groups = json_after(national, "var HJ_GROUPS = ")
+    margin = json_after(margin_data, "var DATA = ")
+    cohort = fund["cohort"]
+    estimate = margin.get("estimate") or {}
+    summary = {
+        "generated_at": datetime.now(BJT).strftime("%Y-%m-%d %H:%M:%S"),
+        "national": {"date": nc["dates"][-1], "pnl_yi": nc["cum_pnl"][-1], "return_pct": nc["r"][-1],
+                     "daily_net": nc["daily_net"][-1], "week_net": round(sum(g["week"] for g in groups), 2)},
+        "margin": {"official_date": margin["kpi"]["official_date"], "official_wb": margin["kpi"]["wb"],
+                   "balance_yi": margin["kpi"].get("bal_yi"), "estimate_wb": estimate.get("wb_main"),
+                   "estimate_delta": estimate.get("dwb_main"), "estimate_at": estimate.get("fetched_at")},
+        "fund": {"date": fund["summary"]["latest_date"], "ec_current": fund["summary"]["ec_current"],
+                 "ec_week_total": fund["summary"]["ec_week_total"], "ec_week_active": fund["summary"]["ec_week_active"],
+                 "cohort_ec_current": round(sum(cohort["indCur"][:2]), 2)}
+    }
+    write(ROOT / "data/summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    write(ROOT / "data/summary.js", "window.FY_SUMMARY = " + json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--national-source")
+    parser.add_argument("--margin-repo")
+    parser.add_argument("--fund-source")
+    parser.add_argument("--fetch", action="store_true")
+    args = parser.parse_args()
+
+    if args.fetch or not args.national_source:
+        try:
+            national = fetch(NATIONAL_URL).decode("utf-8").replace("\r\n", "\n")
+        except Exception as exc:
+            print(f"[warn] 国家队上游读取失败，使用最近缓存：{exc}")
+            national = read(ROOT / "sources/national_template.html")
+    else:
+        national = read(args.national_source)
+    write(ROOT / "sources/national_template.html", national)
+
+    margin_repo = Path(args.margin_repo) if args.margin_repo else None
+    if margin_repo:
+        margin_template = read(margin_repo / "index.html")
+        shutil.copyfile(margin_repo / "data.js", ROOT / "data/margin.js")
+        shutil.copyfile(margin_repo / "echarts.min.js", ROOT / "assets/echarts.min.js")
+    else:
+        if args.fetch:
+            try:
+                margin_template = fetch(MARGIN_URL).decode("utf-8").replace("\r\n", "\n")
+            except Exception as exc:
+                print(f"[warn] 两融模板读取失败，使用最近缓存：{exc}")
+                margin_template = read(ROOT / "sources/margin_template.html")
+        else:
+            margin_template = read(ROOT / "sources/margin_template.html")
+    if not (ROOT / "assets/echarts.min.js").exists():
+        write(ROOT / "assets/echarts.min.js", fetch(ECHARTS_URL).decode("utf-8"))
+
+    fund_path = Path(args.fund_source) if args.fund_source else ROOT / "sources/fund_weekly.html"
+    if fund_path.resolve() != (ROOT / "sources/fund_weekly.html").resolve():
+        shutil.copyfile(fund_path, ROOT / "sources/fund_weekly.html")
+        fund_path = ROOT / "sources/fund_weekly.html"
+    fund_source = read(fund_path)
+
+    # Keep a local template fallback for manual weekly-only rebuilds.
+    write(ROOT / "sources/margin_template.html", margin_template)
+    margin_data = read(ROOT / "data/margin.js")
+    fund_data = json_after(fund_source, "const D=")
+    n_date = national_date(national)
+    m_data = json_after(margin_data, "var DATA = ")
+    m_date = m_data["kpi"]["official_date"]
+    f_date = fund_data["summary"]["latest_date"]
+
+    write(ROOT / "national.html", build_national(national, "main", n_date))
+    write(ROOT / "national-logic.html", build_national(national, "logic", n_date))
+    write(ROOT / "margin.html", build_margin(margin_template, national, "main", m_date))
+    write(ROOT / "margin-logic.html", build_margin(margin_template, national, "logic", m_date))
+    write(ROOT / "fund.html", build_fund(fund_source, f_date))
+    summary = build_summary(national, margin_data, fund_data)
+    print(json.dumps({"status": "ok", "national": summary["national"]["date"],
+                      "margin": summary["margin"]["official_date"], "fund": summary["fund"]["date"]}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
