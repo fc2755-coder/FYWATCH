@@ -5,6 +5,7 @@
   function sign(v,d){if(v===null||v===undefined)return '—';return (v>0?'+':'')+num(v,d)}
   function color(id,v){var e=document.getElementById(id);if(e)e.classList.add(v>=0?'fy-up':'fy-down')}
   function ranking(id,rows){var e=document.getElementById(id);if(!e)return;e.innerHTML=(rows||[]).map(function(x){return '<div class="rank-line"><span>'+x.name+'</span><b>'+sign(x.value,2)+'</b></div>'}).join('')||'—'}
+  function scoreRanking(id,rows){var e=document.getElementById(id);if(!e)return;e.innerHTML=(rows||[]).map(function(x){return '<div class="rank-line"><span>'+x.name+'</span><b>'+num(x.value,1)+'</b></div>'}).join('')||'—'}
   function render(s){
     if(!s)return;summary=s;
     var n=s.national||{},m=s.margin||{},f=s.fund||{},u=s.unlock||{},i=s.industry||{};
@@ -28,8 +29,9 @@
     text('unlock-total',u.total?Number(u.total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
     text('unlock-hk',u.hk_dec_total?Number(u.hk_dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿港元':'—');
     text('unlock-hk-total',u.hk_total?Number(u.hk_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿港元':'—');
-    text('industry-date',i.date||'—');text('industry-stocks',i.stocks?Number(i.stocks).toLocaleString('zh-CN')+' 只':'—');
-    text('industry-l1',i.l1?i.l1+' 个':'—');text('industry-l2',i.l2?i.l2+' 个':'—');text('industry-dimensions',i.dimensions?i.dimensions+' 维':'—');
+    text('industry-date',i.date||'—');text('industry-leader',i.leader_name||'—');
+    text('industry-leader-score','一级行业得分第一 · '+num(i.leader_score,1)+' 分');
+    scoreRanking('industry-top5',i.recommend_top5);scoreRanking('industry-bottom5',i.avoid_top5);
     text('global-asof','已载入');
   }
   render(summary);

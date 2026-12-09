@@ -337,6 +337,8 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
     next_unlock = next((x for x in sorted(unlock["top"], key=lambda r: r[0])
                         if x[0] >= unlock["cutoff"] and x[7] >= 100), None)
     industry = industry_data(industry_source)
+    l1_ranked = sorted((x for x in industry["industries"] if x["level"] == "L1"),
+                       key=lambda x: x["totalScore"], reverse=True)
     estimate = margin.get("estimate") or {}
     summary = {
         "generated_at": datetime.now(BJT).strftime("%Y-%m-%d %H:%M:%S"),
@@ -363,7 +365,10 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
         "industry": {"date": industry["asof"], "stocks": sum(not x.get("recentIPO") for x in industry["stocks"]),
                      "stocks_total": len(industry["stocks"]),
                      "l1": sum(x["level"] == "L1" for x in industry["industries"]),
-                     "l2": sum(x["level"] == "L2" for x in industry["industries"]), "dimensions": 5}
+                     "l2": sum(x["level"] == "L2" for x in industry["industries"]), "dimensions": 5,
+                     "leader_name": l1_ranked[0]["name"], "leader_score": l1_ranked[0]["totalScore"],
+                     "recommend_top5": [{"name": x["name"], "value": x["totalScore"]} for x in l1_ranked[:5]],
+                     "avoid_top5": [{"name": x["name"], "value": x["totalScore"]} for x in reversed(l1_ranked[-5:])]}
     }
     write(ROOT / "data/summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     write(ROOT / "data/summary.js", "window.FY_SUMMARY = " + json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + ";\n")
