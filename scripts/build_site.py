@@ -203,6 +203,7 @@ def build_fund(source, date):
     text = re.sub(r'\s*data-page-node-id="[^"]*"', '', text)
     text = re.sub(r'\s*data-pnid-children="[^"]*"', '', text)
     text = re.sub(r'<!--pnid:[^>]*-->', '', text)
+    text = text.replace("color:v<0?'#c0392b':'#1e8449'", "color:v<0?'#1e8449':'#c0392b'", 1)
     title = "公募基金｜行业仓位与科技重仓基金"
     desc = "每周更新两部分：整体行业仓位变化，以及 Q3 末仍重仓科技的基金样本。被动重估与主动调仓分列展示。"
     intro = header("fund", title, desc, [date + " 周报", "31 个申万一级行业", "Q3 科技重仓样本"],
@@ -371,7 +372,13 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
                      "avoid_top5": [{"name": x["name"], "value": x["totalScore"]} for x in reversed(l1_ranked[-5:])]}
     }
     write(ROOT / "data/summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-    write(ROOT / "data/summary.js", "window.FY_SUMMARY = " + json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    summary_js = "window.FY_SUMMARY = " + json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + ";"
+    write(ROOT / "data/summary.js", summary_js + "\n")
+    index_path = ROOT / "index.html"
+    index_text = read(index_path)
+    index_text = re.sub(r'<script id="summaryData">.*?</script>',
+                        '<script id="summaryData">' + summary_js + '</script>', index_text, count=1, flags=re.S)
+    write(index_path, index_text)
     return summary
 
 

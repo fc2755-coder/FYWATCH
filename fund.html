@@ -73,7 +73,7 @@ tooltip:{trigger:'axis'},legend:{top:28,data:['电子/通信等权指数','组�
 xAxis:{type:'category',data:CO.evCats,axisLabel:{rotate:45,fontSize:10}},
 yAxis:{type:'value',axisLabel:{formatter:'{value}%'}},
 series:[
-{name:'电子/通信等权指数',type:'bar',data:CO.evIdx.map(function(v){return {value:v,itemStyle:{color:v<0?'#c0392b':'#1e8449'}}})},
+{name:'电子/通信等权指数',type:'bar',data:CO.evIdx.map(function(v){return {value:v,itemStyle:{color:v<0?'#1e8449':'#c0392b'}}})},
 {name:'组合实际',type:'scatter',symbolSize:9,data:CO.evCoh,itemStyle:{color:'#2c3e50'}},
 {name:'组合-指数(pct)',type:'line',data:CO.evDiff,lineStyle:{color:'#e6a817',type:'dashed'},showSymbol:false}],
 grid:{left:60,right:30,top:70,bottom:70}});

@@ -3,7 +3,7 @@
   function text(id,value){var e=document.getElementById(id);if(e)e.textContent=value}
   function num(v,d){return v===null||v===undefined?'—':Number(v).toFixed(d===undefined?2:d)}
   function sign(v,d){if(v===null||v===undefined)return '—';return (v>0?'+':'')+num(v,d)}
-  function color(id,v){var e=document.getElementById(id);if(e)e.classList.add(v>=0?'fy-up':'fy-down')}
+  function color(id,v){var e=document.getElementById(id);if(!e)return;e.classList.remove('fy-up','fy-down');if(typeof v==='number'&&isFinite(v))e.classList.add(v>=0?'fy-up':'fy-down')}
   function ranking(id,rows){var e=document.getElementById(id);if(!e)return;e.innerHTML=(rows||[]).map(function(x){return '<div class="rank-line"><span>'+x.name+'</span><b>'+sign(x.value,2)+'</b></div>'}).join('')||'—'}
   function scoreRanking(id,rows){var e=document.getElementById(id);if(!e)return;e.innerHTML=(rows||[]).map(function(x){return '<div class="rank-line"><span>'+x.name+'</span><b>'+num(x.value,1)+'</b></div>'}).join('')||'—'}
   function render(s){
@@ -13,9 +13,12 @@
     text('national-week',sign(n.week_net,1)+' 亿');color('national-week',n.week_net);
     text('national-return',sign(n.return_pct,2)+'%');color('national-return',n.return_pct);
     text('national-hs300',sign(n.hs300_return_pct,2)+'%');color('national-hs300',n.hs300_return_pct);
-    text('national-growth',sign(n.star50_return_pct,2)+'% / '+sign(n.chinext_return_pct,2)+'%');
+    text('national-star50',sign(n.star50_return_pct,2)+'%');color('national-star50',n.star50_return_pct);
+    text('national-chinext',sign(n.chinext_return_pct,2)+'%');color('national-chinext',n.chinext_return_pct);
     text('margin-date','官方 '+(m.official_date||'—'));
     text('margin-balance',m.balance_yi?num(m.balance_yi/10000,3)+' 万亿':'—');
+    text('margin-to-290',typeof m.estimate_wb==='number'?num(290-m.estimate_wb,2)+' pp':'—');color('margin-to-290',290-m.estimate_wb);
+    text('margin-to-230',typeof m.estimate_wb==='number'?num(m.estimate_wb-230,2)+' pp':'—');color('margin-to-230',m.estimate_wb-230);
     text('margin-net-buy-label',(m.net_buy_date||'最近交易日')+' 两融净买入');text('margin-net-buy',sign(m.net_buy_yi,1)+' 亿');color('margin-net-buy',m.net_buy_yi);
     text('margin-estimate-static',num(m.estimate_wb,2)+'%');
     text('margin-estimate-date',m.estimate_at||'模型推算');text('margin-model-delta',sign(m.estimate_delta,2)+' pp');color('margin-model-delta',m.estimate_delta);
@@ -36,6 +39,7 @@
   }
   render(summary);
   function refreshSummary(){if(location.protocol.indexOf('http')!==0)return;fetch('data/summary.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(render).catch(function(){})}
+  refreshSummary();
   setInterval(refreshSummary,60000);
 
   var margin=window.FY_MARGIN||null;
@@ -51,7 +55,8 @@
         var ret=(price/prev-1)*100,dw=M.alpha_250+M.beta_250*ret,wb=baseLive+dw;
         text('margin-estimate-static',num(wb,2)+'%');text('margin-model-delta',sign(dw,2)+' pp');color('margin-model-delta',dw);
         text('margin-estimate-date','行情 '+ts.slice(8,10)+':'+ts.slice(10,12)+':'+ts.slice(12,14)+' · 模型推算');
-        text('margin-to-290',num(290-wb,2)+' pp');text('margin-to-230',num(wb-230,2)+' pp');
+        text('margin-to-290',num(290-wb,2)+' pp');color('margin-to-290',290-wb);
+        text('margin-to-230',num(wb-230,2)+' pp');color('margin-to-230',wb-230);
       }catch(e){text('margin-estimate-date','行情连接待重试 · 显示最近快照')}
       if(s.parentNode)s.parentNode.removeChild(s);
     };s.onerror=function(){if(s.parentNode)s.parentNode.removeChild(s)};document.head.appendChild(s);
