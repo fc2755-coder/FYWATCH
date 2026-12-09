@@ -334,6 +334,8 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
                         key=lambda x: x["week_active"])
     unlock = json_after(unlock_source, "const D =")
     unlock_hk = json_after(unlock_source, "const HK =")
+    next_unlock = next((x for x in sorted(unlock["top"], key=lambda r: r[0])
+                        if x[0] >= unlock["cutoff"] and x[7] >= 100), None)
     industry = industry_data(industry_source)
     estimate = margin.get("estimate") or {}
     summary = {
@@ -353,8 +355,11 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
                  "active_buy_top3": [{"name": x["name"], "value": x["week_active"]} for x in active_desc[:3]],
                  "active_sell_top3": [{"name": x["name"], "value": x["week_active"]} for x in active_asc[:3]]},
         "unlock": {"date": unlock["cutoff"], "dec_total": unlock["dec_total"], "dec_cnt": unlock["dec_cnt"],
-                   "total": unlock["total"], "hk_dec_total": unlock_hk["dec_total"], "events": unlock["events"],
-                   "history_n": 70},
+                   "total": unlock["total"], "hk_dec_total": unlock_hk["dec_total"], "hk_total": unlock_hk["total"],
+                   "events": unlock["events"], "history_n": 70,
+                   "next_name": next_unlock[5] if next_unlock else None,
+                   "next_amount": next_unlock[7] if next_unlock else None,
+                   "next_date": next_unlock[0] if next_unlock else None},
         "industry": {"date": industry["asof"], "stocks": sum(not x.get("recentIPO") for x in industry["stocks"]),
                      "stocks_total": len(industry["stocks"]),
                      "l1": sum(x["level"] == "L1" for x in industry["industries"]),

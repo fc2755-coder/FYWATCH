@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 21:15:02",
+  "generated_at": "2026-12-09 21:19:11",
   "national": {
     "date": "2026-12-08",
     "pnl_yi": -256.23,
@@ -61,8 +61,12 @@
     "dec_cnt": 65,
     "total": 28183.79,
     "hk_dec_total": 902.1,
+    "hk_total": 9251.7,
     "events": 410,
-    "history_n": 70
+    "history_n": 70,
+    "next_name": "百奥赛图",
+    "next_amount": 145.7256,
+    "next_date": "2026-12-10"
   },
   "industry": {
     "date": "2026-12-04",

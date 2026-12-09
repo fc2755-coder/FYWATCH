@@ -22,9 +22,12 @@
     text('fund-active',sign(f.ec_week_active,2)+' pct');color('fund-active',f.ec_week_active);
     text('fund-cohort',num(f.cohort_ec_current,2)+'%');
     ranking('fund-buy-top3',f.active_buy_top3);ranking('fund-sell-top3',f.active_sell_top3);
-    text('unlock-date',u.date||'—');text('unlock-dec',u.dec_total?Number(u.dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
-    text('unlock-count',u.dec_cnt?u.dec_cnt+' 笔':'—');text('unlock-total',u.total?Number(u.total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
-    text('unlock-hk',u.hk_dec_total?Number(u.hk_dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿港元':'—');text('unlock-history',u.history_n?u.history_n+' 起案例':'—');
+    text('unlock-date',u.date||'—');text('unlock-next-name',u.next_name||'—');
+    text('unlock-next-detail',u.next_amount?num(u.next_amount,1)+' 亿 · '+u.next_date+' 解禁':'最近一笔 ≥100 亿元解禁');
+    text('unlock-dec',u.dec_total?Number(u.dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
+    text('unlock-total',u.total?Number(u.total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
+    text('unlock-hk',u.hk_dec_total?Number(u.hk_dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿港元':'—');
+    text('unlock-hk-total',u.hk_total?Number(u.hk_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿港元':'—');
     text('industry-date',i.date||'—');text('industry-stocks',i.stocks?Number(i.stocks).toLocaleString('zh-CN')+' 只':'—');
     text('industry-l1',i.l1?i.l1+' 个':'—');text('industry-l2',i.l2?i.l2+' 个':'—');text('industry-dimensions',i.dimensions?i.dimensions+' 维':'—');
     text('global-asof','已载入');
