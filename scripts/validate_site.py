@@ -120,6 +120,11 @@ for name in ["sources/national_template.html", "sources/margin_template.html", "
             f"cached source is not protected: {name}")
 require((ROOT / "robots.txt").exists() and "Disallow: /" in (ROOT / "robots.txt").read_text(encoding="utf-8"),
         "robots.txt disallow rule missing")
+protect_text = (ROOT / "assets/protect.js").read_text(encoding="utf-8")
+require("fy-protect-watermark" not in protect_text and "refreshWatermark" not in protect_text,
+        "visitor watermark must be removed")
+require("fy-protect-mask" in protect_text and "copy" in protect_text,
+        "content mask and copy protection must remain")
 margin_source_text = (ROOT / "data/margin.js").read_text(encoding="utf-8")
 require(not INSTITUTION_PATTERN.search(margin_source_text), "institution name remains in margin data sources")
 require("三大宽基ETF净流入" in national and "汇金系ETF净流入" in national,

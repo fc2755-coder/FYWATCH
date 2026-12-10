@@ -7,7 +7,6 @@
 
   var OWNER_HASH = '796668c680cf1b4fad5014f24239559e9b5c627dcf5e3872d798a2954a168a19';
   var OWNER_KEY = 'fy_owner_v1';
-  var VISITOR_KEY = 'fy_visitor_v1';
   var root = document.documentElement;
   root.classList.add('fy-protected');
 
@@ -16,8 +15,6 @@
     'html.fy-protected,html.fy-protected body{user-select:none!important;-webkit-user-select:none!important}',
     'html.fy-protected *{-webkit-touch-callout:none!important}',
     'html.fy-protected img,html.fy-protected canvas,html.fy-protected svg{-webkit-user-drag:none!important}',
-    '#fy-protect-watermark{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden}',
-    '#fy-protect-watermark span{position:absolute;transform:rotate(-18deg);transform-origin:center;white-space:nowrap;font:500 14px/1 "Microsoft YaHei","PingFang SC",sans-serif;color:rgba(31,78,121,.16)}',
     '#fy-protect-mask{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;background:#f4f7fc;color:#14365e;text-align:center;font-family:"Microsoft YaHei","PingFang SC",sans-serif}',
     'html.fy-masked #fy-protect-mask{display:flex}',
     '#fy-protect-mask b{display:block;font-size:24px;font-weight:500;margin-bottom:10px}',
@@ -55,22 +52,6 @@
       url.searchParams.delete('fy_owner');
       window.history.replaceState({}, document.title, url.toString());
     } catch (error) { /* ignore */ }
-  }
-
-  function visitorId() {
-    var id = storageGet(VISITOR_KEY);
-    if (!id) {
-      id = Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-      storageSet(VISITOR_KEY, id);
-    }
-    return id;
-  }
-
-  function nowText() {
-    var date = new Date();
-    function pad(value) { return ('0' + value).slice(-2); }
-    return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + ' ' +
-      pad(date.getHours()) + ':' + pad(date.getMinutes());
   }
 
   function whenReady(callback) {
@@ -161,31 +142,10 @@
     window.print = function () { mask(true, '打印已禁用'); };
 
     whenReady(function () {
-      var watermark = document.createElement('div');
-      watermark.id = 'fy-protect-watermark';
-      var spans = [];
-      for (var row = 0; row < 9; row += 1) {
-        for (var column = 0; column < 5; column += 1) {
-          var span = document.createElement('span');
-          span.style.left = (-4 + column * 24) + '%';
-          span.style.top = (-4 + row * 14) + '%';
-          spans.push(span);
-          watermark.appendChild(span);
-        }
-      }
-      document.body.appendChild(watermark);
-
       var maskNode = document.createElement('div');
       maskNode.id = 'fy-protect-mask';
       maskNode.innerHTML = '<div><b>内容已隐藏</b><span id="fy-protect-reason">检测到受限操作</span></div>';
       document.body.appendChild(maskNode);
-
-      function refreshWatermark() {
-        var text = 'FYWATCH · 访客 ' + visitorId() + ' · ' + nowText();
-        spans.forEach(function (span) { span.textContent = text; });
-      }
-      refreshWatermark();
-      window.setInterval(refreshWatermark, 60000);
     });
   }
 
