@@ -43,6 +43,7 @@
   setInterval(refreshSummary,60000);
 
   var margin=window.FY_MARGIN||null;
+  var nationalLive=window.FY_NATIONAL_LIVE||null;
   function tradingNow(){var d=new Date(),b=new Date(d.getTime()+(d.getTimezoneOffset()+480)*60000),t=b.getHours()*60+b.getMinutes();return b.getDay()>=1&&b.getDay()<=5&&t>=555&&t<=910}
   function live(){
     if(!margin||location.protocol.indexOf('http')!==0)return;
@@ -63,4 +64,44 @@
     };s.onerror=function(){if(s.parentNode)s.parentNode.removeChild(s)};document.head.appendChild(s);
   }
   live();setInterval(function(){if(tradingNow())live()},15000);setInterval(live,60000);
+
+  function liveNational(){
+    if(!nationalLive||location.protocol.indexOf('http')!==0)return;
+    nationalLive.funds.forEach(function(f){window['v_'+f.symbol]=undefined});
+    var symbols=nationalLive.funds.map(function(f){return f.symbol}).join(',');
+    var s=document.createElement('script');s.src='https://qt.gtimg.cn/q='+symbols+'&r='+Math.random();
+    s.onload=function(){
+      try{
+        var now={},prev={},ts='',valid=0;
+        nationalLive.funds.forEach(function(f){
+          var q=window['v_'+f.symbol];if(!q)return;
+          var p=q.split('~'),price=parseFloat(p[3]),last=parseFloat(p[4]);
+          if(!isFinite(last)||last<=0)return;
+          if(!isFinite(price)||price<=0)price=last;
+          now[f.group]=(now[f.group]||0)+f.shares*price;
+          prev[f.group]=(prev[f.group]||0)+f.shares*last;
+          if(!ts&&p[30])ts=p[30];
+          valid+=1;
+        });
+        if(valid<nationalLive.funds.length)throw new Error('incomplete quotes');
+        var totalValue=0,totalNet=0,returns={};
+        Object.keys(nationalLive.groups).forEach(function(group){
+          var g=nationalLive.groups[group],ratio=prev[group]>0?now[group]/prev[group]:1;
+          var value=g.value*ratio;returns[group]=(value/g.net-1)*100;
+          totalValue+=value;totalNet+=g.net;
+        });
+        var total=(totalValue/totalNet-1)*100;
+        text('national-return',sign(total,2)+'%');color('national-return',total);
+        text('national-hs300',sign(returns['沪深300系'],2)+'%');color('national-hs300',returns['沪深300系']);
+        text('national-star50',sign(returns['科创50系'],2)+'%');color('national-star50',returns['科创50系']);
+        text('national-chinext',sign(returns['创业板系'],2)+'%');color('national-chinext',returns['创业板系']);
+        if(ts)text('national-date','行情 '+ts.slice(8,10)+':'+ts.slice(10,12)+' · 份额 '+nationalLive.asof.slice(5));
+        text('national-live-note','盘中估算 · 基于 '+nationalLive.asof+' 收盘份额与实时价格');
+      }catch(e){text('national-live-note','行情连接待重试 · 显示最近快照')}
+      if(s.parentNode)s.parentNode.removeChild(s);
+    };
+    s.onerror=function(){text('national-live-note','行情连接待重试 · 显示最近快照');if(s.parentNode)s.parentNode.removeChild(s)};
+    document.head.appendChild(s);
+  }
+  liveNational();setInterval(function(){if(tradingNow())liveNational()},15000);setInterval(liveNational,60000);
 })();

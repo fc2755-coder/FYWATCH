@@ -92,6 +92,18 @@ industry_logic = (ROOT / "industry-logic.html").read_text(encoding="utf-8")
 home_page = (ROOT / "index.html").read_text(encoding="utf-8")
 home_script = (ROOT / "assets/home.js").read_text(encoding="utf-8")
 require('id="summaryData"' in home_page, "inline summary data missing")
+require("hero-tags" not in home_page, "overview hero module tags must be removed")
+require("国家队盘中收益率" in home_page and "两融盘中平均维保比例" in home_page,
+        "overview refresh rows must include national returns and full margin label")
+require("data/national_live.js" in home_page and "national-live-note" in home_page,
+        "overview national live-return module missing")
+require("function liveNational" in home_script and "setInterval(function(){if(tradingNow())liveNational()},15000)" in home_script,
+        "overview national live returns must refresh every 15 seconds")
+national_live = json.loads((ROOT / "data/national_live.js").read_text(encoding="utf-8").split("=", 1)[1].rsplit(";", 1)[0])
+require(len(national_live["funds"]) == 23 and len(national_live["groups"]) == 7,
+        "national live-return snapshot must contain 23 funds and 7 groups")
+require(abs(sum(group["net"] for group in national_live["groups"].values()) - 8261.8) < 0.1,
+        "national live-return net investment mismatch")
 require('refreshSummary();' in home_script, "immediate summary refresh missing")
 require('id="national-star50"' in home_page and 'id="national-chinext"' in home_page, "independent growth colors missing")
 modules_css = (ROOT / "assets/modules.css").read_text(encoding="utf-8")
@@ -109,7 +121,8 @@ require((ROOT / "robots.txt").exists() and "Disallow: /" in (ROOT / "robots.txt"
         "robots.txt disallow rule missing")
 margin_source_text = (ROOT / "data/margin.js").read_text(encoding="utf-8")
 require(not INSTITUTION_PATTERN.search(margin_source_text), "institution name remains in margin data sources")
-require('<div class="label">① 宽基ETF' in national, "national standalone KPI number not reset")
+require("三大宽基ETF净流入" in national and "汇金系ETF净流入" in national,
+        "national ETF summary must use the two-column structure")
 require([section_number(national, section) for section in (4, 8)] == ["1", "2"],
         "national display sections must be numbered 1-2")
 require('.fy-national-main .section[data-sec="4"],.fy-national-main .section[data-sec="8"]' in modules_css,
@@ -137,6 +150,12 @@ for prefix in ("EF", "HJ"):
             f"national {prefix} cumulative series must be recalculated from 07-01")
 require("单日净流入与7月以来累计" in national and "7月以来累计净流入" in national,
         "national cumulative chart titles and note must use the July base")
+require("三大宽基ETF净流入" in national and "汇金系ETF净流入" in national,
+        "national ETF summary must use the two-column structure")
+require("当日（2026-12-09）" in national and "本周（2026-12-07~2026-12-09）" in national,
+        "national ETF summary must label daily and weekly periods")
+require("国家队主信号" not in national and national.count('class="fy-etf-block"') == 10,
+        "national ETF summary must remove the signal label and show 3 broad plus 7 Huijin blocks")
 require('id="chart6b" class="chart" style="height:460px;"' in national and "top: 72, bottom: 30" in national,
         "national structure chart needs more top space")
 require('.fy-national-main .section[data-sec="10"]' not in modules_css,
@@ -224,7 +243,7 @@ if node:
                     scripts.append((f"{name}.{i}.js", code))
         scripts.extend((str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")) for p in
                        [ROOT / "assets/home.js", ROOT / "assets/site.js", ROOT / "assets/protect.js",
-                        ROOT / "data/summary.js", ROOT / "data/margin.js"])
+                        ROOT / "data/summary.js", ROOT / "data/margin.js", ROOT / "data/national_live.js"])
         for i, (name, code) in enumerate(scripts):
             target = Path(tmp) / f"check_{i}.js"
             target.write_text(code, encoding="utf-8")

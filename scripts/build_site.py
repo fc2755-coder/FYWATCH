@@ -316,6 +316,67 @@ def simplify_national_history(text):
     return text
 
 
+def signed_value(value, digits=1):
+    return ("+" if value > 0 else "") + format(value, ".%df" % digits)
+
+
+def value_class(value):
+    return "up" if value > 0 else ("down" if value < 0 else "")
+
+
+def build_national_summary_card(text):
+    broad = json.loads(read(ROOT / "data/national_broad.json"))
+    funds = json_after(text, "var HJ_FUNDS = ")
+    group_order = ["沪深300系", "上证50/180系", "中证500系", "中证1000系", "创业板系", "科创50系", "其他宽基"]
+    group_daily = {name: 0.0 for name in group_order}
+    group_weekly = {name: 0.0 for name in group_order}
+    for fund in funds:
+        group = fund.get("group")
+        if group in group_daily:
+            group_daily[group] += fund.get("last1", 0.0)
+            group_weekly[group] += fund.get("week", 0.0)
+
+    broad_order = ["沪深300", "中证500", "中证1000"]
+    broad_daily_total = sum(broad["daily"].values())
+    broad_weekly_total = sum(broad["weekly"].values())
+    huijin_daily_total = sum(group_daily.values())
+    huijin_weekly_total = sum(group_weekly.values())
+
+    def block(name, daily, weekly):
+        return ('<div class="fy-etf-block"><b>%s</b>'
+                '<span>当日 <em class="%s">%s</em></span>'
+                '<span>本周 <em class="%s">%s</em></span></div>') % (
+                    html.escape(name), value_class(daily), signed_value(daily), value_class(weekly), signed_value(weekly))
+
+    broad_blocks = "".join(block(name, broad["daily"][name], broad["weekly"][name]) for name in broad_order)
+    huijin_blocks = "".join(block(name, group_daily[name], group_weekly[name]) for name in group_order)
+    card = (
+        '<div class="kpi fy-kpi-etf fy-etf-summary">'
+        '<div class="fy-etf-side">'
+        '<div class="fy-etf-title"><b>三大宽基ETF净流入</b><span>单位：亿元</span></div>'
+        '<div class="fy-etf-headline">'
+        '<div><small>当日（%s）</small><strong class="%s">%s</strong></div>'
+        '<div><small>本周（%s~%s）</small><strong class="%s">%s</strong></div>'
+        '</div><div class="fy-etf-blocks">%s</div></div>'
+        '<div class="fy-etf-side">'
+        '<div class="fy-etf-title"><b>汇金系ETF净流入</b><span>23只 · 单位：亿元</span></div>'
+        '<div class="fy-etf-headline">'
+        '<div><small>当日（%s）</small><strong class="%s">%s</strong></div>'
+        '<div><small>本周（%s~%s）</small><strong class="%s">%s</strong></div>'
+        '</div><div class="fy-etf-blocks fy-etf-groups">%s</div></div>'
+        '</div>'
+    ) % (
+        broad["asof"], value_class(broad_daily_total), signed_value(broad_daily_total),
+        broad["week_start"], broad["asof"], value_class(broad_weekly_total), signed_value(broad_weekly_total),
+        broad_blocks,
+        broad["asof"], value_class(huijin_daily_total), signed_value(huijin_daily_total),
+        broad["week_start"], broad["asof"], value_class(huijin_weekly_total), signed_value(huijin_weekly_total),
+        huijin_blocks,
+    )
+    start, end = div_span(text, '<div class="kpi fy-kpi-etf">')
+    return text[:start] + card + text[end:]
+
+
 def rebase_national_cumulative(text):
     totals = {}
     for prefix in ("EF", "HJ"):
@@ -401,6 +462,7 @@ def build_national(source, mode, date):
         chips = [date + " 收盘", "ETF 日频", "23 只汇金系品种"]
         primer = ""
         text = rebase_national_cumulative(text)
+        text = build_national_summary_card(text)
         text = simplify_national_history(text)
         text = set_section_number(text, 4, 1)
         text = set_section_number(text, 8, 2)
