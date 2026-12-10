@@ -103,6 +103,15 @@ def sanitize_sources(text, sanitize_scripts=True):
     return "".join(parts)
 
 
+def protect_cached_source(text):
+    if 'assets/protect.js' in text:
+        return text
+    return text.replace(
+        '</head>',
+        '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">'
+        '<script src="../assets/protect.js"></script></head>', 1)
+
+
 def read(path):
     return Path(path).read_text(encoding="utf-8")
 
@@ -150,12 +159,15 @@ def header(active, title, description, chips, actions=""):
 
 
 def assets_and_refresh(title):
-    return ('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
+    return ('<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">'
+            '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
             '<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/modules.css">'
+            '<script src="assets/protect.js"></script>'
             '<title>' + html.escape(title) + '</title>')
 
 
 def finish_page(body, title):
+    body = body.replace('<script src="../assets/protect.js"></script>', '', 1)
     body = re.sub(r"<title>.*?</title>", "", body, count=1, flags=re.S)
     body = body.replace("</head>", assets_and_refresh(title) + "\n</head>", 1)
     body = body.replace("</body>", DISCLAIMER + '<script src="assets/site.js"></script>\n</body>', 1)
@@ -702,6 +714,11 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
     index_text = read(index_path)
     index_text = re.sub(r'<script id="summaryData">.*?</script>',
                         '<script id="summaryData">' + summary_js + '</script>', index_text, count=1, flags=re.S)
+    if 'assets/protect.js' not in index_text:
+        index_text = index_text.replace(
+            '</head>',
+            '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">'
+            '<script src="assets/protect.js"></script></head>', 1)
     write(index_path, index_text)
     return summary
 
@@ -725,7 +742,7 @@ def main():
     else:
         national = read(args.national_source)
     national = sanitize_sources(national)
-    write(ROOT / "sources/national_template.html", national)
+    write(ROOT / "sources/national_template.html", protect_cached_source(national))
 
     margin_repo = Path(args.margin_repo) if args.margin_repo else None
     if margin_repo:
@@ -750,7 +767,7 @@ def main():
         shutil.copyfile(fund_path, ROOT / "sources/fund_weekly.html")
         fund_path = ROOT / "sources/fund_weekly.html"
     fund_source = sanitize_sources(read(fund_path))
-    write(ROOT / "sources/fund_weekly.html", fund_source)
+    write(ROOT / "sources/fund_weekly.html", protect_cached_source(fund_source))
 
     if args.unlock_source:
         unlock_source = read(args.unlock_source)
@@ -763,7 +780,7 @@ def main():
     else:
         unlock_source = read(ROOT / "sources/unlock_template.html")
     unlock_source = sanitize_sources(unlock_source)
-    write(ROOT / "sources/unlock_template.html", unlock_source)
+    write(ROOT / "sources/unlock_template.html", protect_cached_source(unlock_source))
 
     if args.industry_source:
         industry_source = read(args.industry_source)
@@ -774,7 +791,7 @@ def main():
                 source_name = json.loads(read(meta_path)).get("filename") or source_name
             except (ValueError, TypeError):
                 pass
-        write(ROOT / "sources/industry_template.html", industry_source)
+        write(ROOT / "sources/industry_template.html", protect_cached_source(industry_source))
         write(meta_path, json.dumps({"asof": industry_data(industry_source)["asof"], "filename": source_name}, ensure_ascii=False, indent=2) + "\n")
     elif args.fetch:
         try:
@@ -785,10 +802,10 @@ def main():
     else:
         industry_source = read(ROOT / "sources/industry_template.html")
     industry_source = sanitize_sources(industry_source)
-    write(ROOT / "sources/industry_template.html", industry_source)
+    write(ROOT / "sources/industry_template.html", protect_cached_source(industry_source))
 
     # Keep a local template fallback for manual weekly-only rebuilds.
-    write(ROOT / "sources/margin_template.html", margin_template)
+    write(ROOT / "sources/margin_template.html", protect_cached_source(margin_template))
     margin_data = sanitize_source_text(read(ROOT / "data/margin.js"))
     margin_data = replace_json_value(margin_data, '"sources":', [
         {"k": "官方值", "v": "T+1 发布，日频。"},

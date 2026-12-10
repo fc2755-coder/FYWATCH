@@ -70,6 +70,8 @@ for name in PAGES:
     text = path.read_text(encoding="utf-8")
     require('/page/page_comm/inject.js' not in text, f"host injection remains in {name}")
     require('assets/site.js' in text, f"refresh script missing in {name}")
+    require('assets/protect.js' in text, f"content protection script missing in {name}")
+    require('name="robots"' in text and 'noindex' in text, f"noindex metadata missing in {name}")
     for ref in re.findall(r'(?:src|href)="([^"]+)"', text):
         if ref.startswith(("http://", "https://", "#", "mailto:", "javascript:")):
             continue
@@ -98,8 +100,13 @@ for name in PAGES:
     require(not hits, f"institution name remains in data-source text of {name}: {sorted(set(hits))}")
 for name in ["sources/national_template.html", "sources/margin_template.html", "sources/fund_weekly.html",
              "sources/unlock_template.html", "sources/industry_template.html"]:
-    hits = source_attribution_hits((ROOT / name).read_text(encoding="utf-8"))
+    source_text = (ROOT / name).read_text(encoding="utf-8")
+    hits = source_attribution_hits(source_text)
     require(not hits, f"institution name remains in cached source text of {name}: {sorted(set(hits))}")
+    require('../assets/protect.js' in source_text and 'noindex' in source_text,
+            f"cached source is not protected: {name}")
+require((ROOT / "robots.txt").exists() and "Disallow: /" in (ROOT / "robots.txt").read_text(encoding="utf-8"),
+        "robots.txt disallow rule missing")
 margin_source_text = (ROOT / "data/margin.js").read_text(encoding="utf-8")
 require(not INSTITUTION_PATTERN.search(margin_source_text), "institution name remains in margin data sources")
 require('<div class="label">① 宽基ETF' in national, "national standalone KPI number not reset")
@@ -204,7 +211,8 @@ if node:
                 if code.strip():
                     scripts.append((f"{name}.{i}.js", code))
         scripts.extend((str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")) for p in
-                       [ROOT / "assets/home.js", ROOT / "assets/site.js", ROOT / "data/summary.js", ROOT / "data/margin.js"])
+                       [ROOT / "assets/home.js", ROOT / "assets/site.js", ROOT / "assets/protect.js",
+                        ROOT / "data/summary.js", ROOT / "data/margin.js"])
         for i, (name, code) in enumerate(scripts):
             target = Path(tmp) / f"check_{i}.js"
             target.write_text(code, encoding="utf-8")
