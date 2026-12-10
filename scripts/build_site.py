@@ -98,6 +98,40 @@ def tag_sections(text):
     return re.sub(r'<div class="section">', repl, text)
 
 
+def set_section_number(text, old, new):
+    pattern = re.compile(
+        r'(<div class="section" data-sec="%d">.*?<span class="no")([^>]*)>(%d)</span>' % (old, old),
+        re.S,
+    )
+    return pattern.sub(lambda match: match.group(1) + ">" + str(new) + "</span>", text, count=1)
+
+
+def set_section_title(text, old, title):
+    pattern = re.compile(
+        r'(<div class="section" data-sec="%d">.*?<div class="sec-title">.*?<h2>).*?(</h2>)' % old,
+        re.S,
+    )
+    return pattern.sub(lambda match: match.group(1) + html.escape(title) + match.group(2), text, count=1)
+
+
+def section_span(text, section):
+    start = text.index('<div class="section" data-sec="%d">' % section)
+    depth = 0
+    for match in re.finditer(r"<div\b|</div>", text[start:]):
+        depth += 1 if match.group(0).startswith("<div") else -1
+        if depth == 0:
+            return start, start + match.end()
+    raise ValueError("unclosed section: %d" % section)
+
+
+def move_section_before(text, moving, target):
+    start, end = section_span(text, moving)
+    block = text[start:end]
+    remaining = text[:start].rstrip() + "\n\n  " + text[end:].lstrip()
+    target_start, _ = section_span(remaining, target)
+    return remaining[:target_start].rstrip() + "\n\n  " + block + "\n\n  " + remaining[target_start:].lstrip()
+
+
 def tag_national_logic(text):
     text = text.replace('<div class="panel-title" style="margin-top:16px;">行为分组：',
                         '<div class="panel-title fy-logic-only" style="margin-top:16px;">行为分组：', 1)
@@ -121,23 +155,40 @@ def build_national(source, mode, date):
     text = tag_national_logic(tag_sections(source))
     text = text.replace('<div class="header">', '<div class="header fy-original-header">', 1)
     text = text.replace('<div class="kpi">\n      <div class="label">④ 宽基ETF',
-                        '<div class="kpi fy-kpi-etf">\n      <div class="label">④ 宽基ETF', 1)
+                        '<div class="kpi fy-kpi-etf">\n      <div class="label">① 宽基ETF', 1)
     text = re.sub(r'<script src="https://cdn\.jsdelivr\.net/npm/echarts@5/dist/echarts\.min\.js"></script>',
                   '<script src="assets/echarts.min.js"></script>', text)
     if mode == "main":
         body_class = "fy-source-page fy-national-main"
-        title = "国家队｜ETF 动向与持仓成本"
-        desc = "展示宽基 ETF、汇金系 23 只品种与日频持仓成本；历史轮回、行为分组与识别边界放入核心逻辑。"
+        title = "国家队｜ETF 动向与轮次结构"
+        desc = "展示宽基 ETF、汇金系 23 只品种及本轮与参照轮的结构差异；持仓成本、赎回条件与历史检验放入核心逻辑。"
         actions = '<a class="fy-btn primary" href="national-logic.html">进入核心逻辑 →</a>'
         chips = [date + " 收盘", "ETF 日频", "23 只汇金系品种"]
         primer = ""
+        text = set_section_number(text, 4, 1)
+        text = set_section_number(text, 7, 2)
     else:
         body_class = "fy-source-page fy-national-logic"
         title = "国家队｜核心逻辑与历史检验"
-        desc = "用历史轮次、浮盈亏分组和事件研究解释国家队行为；避免把回本线机械理解为单日赎回开关。"
+        desc = "先解释护住流动性的逆周期买入，再看持仓成本与赎回条件；历史轮次和事件研究用于检验，不把回本线机械理解为单日开关。"
         actions = '<a class="fy-btn primary" href="national.html">返回数据展示 →</a>'
-        chips = ["逻辑框架", "历史检验", "识别边界"]
-        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>条件一｜内部流动性</b><span>观察两融维保、成交与各类资金仓位，判断 A 股负循环是否缓解。</span></div><div class="primer-card"><b>条件二｜外部冲击</b><span>观察美股、油价等输入性风险，不能用 ETF 流数据替代外部判断。</span></div><div class="primer-card"><b>条件三｜持仓成本</b><span>浮亏越深越买、回本后赎回倾向上升；连续浮盈水平比 r=0 的单日离散阈值更有解释力。</span></div></div>'''
+        chips = ["买入逻辑", "赎回条件", "历史检验"]
+        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>买入逻辑一｜护住流动性</b><span>两融净卖出时汇金系逆势净买入，日度高度镜像；国家队更像流动性对手盘，而非长线方向性资金。</span></div><div class="primer-card"><b>买入逻辑二｜持仓成本</b><span>浮亏越深越买，回本后净赎回倾向上升；连续浮盈水平比 r=0 的单日阈值更有解释力。</span></div><div class="primer-card"><b>历史检验｜轮次与事件</b><span>比较历史轮次量级与买入后表现；汇金主要收敛尾部风险，不负责给板块定价。</span></div></div>'''
+        text = move_section_before(text, 10, 8)
+        text = set_section_number(text, 6, 1)
+        text = set_section_title(text, 6, "买入逻辑一｜护住流动性：国家队与两融高度镜像")
+        text = set_section_number(text, 10, 2)
+        text = set_section_title(text, 10, "买入逻辑二｜持仓成本与赎回条件")
+        text = set_section_number(text, 8, 3)
+        text = set_section_title(text, 8, "历史检验｜汇金系轮次量级对比")
+        text = set_section_number(text, 9, 4)
+        text = set_section_title(text, 9, "历史检验｜汇金救市的事件效应")
+        text = text.replace("与§9事件口径一致", "与本页事件效应口径一致", 1)
+        text = text.replace("与 §8 的 MCP 双向轧差口径差约 5-8%", "与本页历史轮次的 MCP 双向轧差口径差约 5-8%", 1)
+        text = text.replace("与 §4/§7/§8 资金流口径同源", "与数据展示页的宽基 ETF、轮次结构资金流口径同源", 1)
+        text = text.replace("①②须结合 §1/§3/§4 与外围市场判断", "①②须结合市场宽度、两融、宽基 ETF 与外围市场判断", 1)
+        text = text.replace("两融维保（§3，当前 252.8）与成交量（§2 集中度同源面板）",
+                            "两融维保（当前 252.8）与成交量（集中度同源面板）", 1)
     intro = header("national", title, desc, chips, actions)
     auto = '<div class="fy-auto-note"><span><i></i>每 60 秒检查页面版本；上游日频数据发布后自动刷新，时点以图表标注为准。</span></div>'
     text = re.sub(r'<body>', '<body class="' + body_class + '">' + intro + auto + primer, text, count=1)
@@ -180,6 +231,7 @@ def national_margin_fragment(national):
     fragment = national[start:script_start]
     script = national[script_start:national.index('</script>', script_start) + 9]
     fragment = tag_sections(fragment)
+    fragment = set_section_number(fragment, 3, 1)
     fragment = fragment.replace('<div class="wrap">', '<div class="wrap fy-national-fragment">', 1)
     fragment = fragment.replace('<div class="header">', '<div class="header fy-original-header">', 1)
     fragment = fragment.replace('<div class="panel-title">两融维保比例 × 中证全指',

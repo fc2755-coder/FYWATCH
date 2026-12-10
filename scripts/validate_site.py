@@ -23,6 +23,24 @@ def json_after(text, marker):
     return json.JSONDecoder().raw_decode(text[start:].lstrip())[0]
 
 
+def section_number(text, section):
+    match = re.search(
+        r'<div class="section" data-sec="%d">.*?<span class="no"[^>]*>(.*?)</span>' % section,
+        text,
+        re.S,
+    )
+    return match.group(1).strip() if match else None
+
+
+def section_title(text, section):
+    match = re.search(
+        r'<div class="section" data-sec="%d">.*?<div class="sec-title">.*?<h2>(.*?)</h2>' % section,
+        text,
+        re.S,
+    )
+    return re.sub(r"<.*?>", "", match.group(1)).strip() if match else None
+
+
 for name in PAGES:
     path = ROOT / name
     require(path.exists() and path.stat().st_size > 1000, f"missing or empty page: {name}")
@@ -49,8 +67,27 @@ home_script = (ROOT / "assets/home.js").read_text(encoding="utf-8")
 require('id="summaryData"' in home_page, "inline summary data missing")
 require('refreshSummary();' in home_script, "immediate summary refresh missing")
 require('id="national-star50"' in home_page and 'id="national-chinext"' in home_page, "independent growth colors missing")
-require('data-sec="4"' in national and 'data-sec="10"' in national, "national sections 4/10 missing")
-require('data-sec="8"' in logic and 'fy-logic-primer' in logic, "national logic content missing")
+modules_css = (ROOT / "assets/modules.css").read_text(encoding="utf-8")
+require('<div class="label">① 宽基ETF' in national, "national standalone KPI number not reset")
+require(section_number(national, 4) == "1" and section_number(national, 7) == "2",
+        "national display sections must be numbered 1/2")
+require('.fy-national-main .section[data-sec="4"],.fy-national-main .section[data-sec="7"]' in modules_css,
+        "national display section ownership mismatch")
+require('.fy-national-main .section[data-sec="10"]' not in modules_css,
+        "national holding-cost section must not remain in display page")
+require([section_number(logic, section) for section in (6, 10, 8, 9)] == ["1", "2", "3", "4"],
+        "national logic sections must be numbered 1-4")
+require(logic.index('data-sec="6"') < logic.index('data-sec="10"') < logic.index('data-sec="8"') < logic.index('data-sec="9"'),
+        "national logic section order must be liquidity, holding cost, history")
+require(section_title(logic, 6) == "买入逻辑一｜护住流动性：国家队与两融高度镜像",
+        "national liquidity logic title missing")
+require(section_title(logic, 10) == "买入逻辑二｜持仓成本与赎回条件",
+        "national holding-cost logic title missing")
+require('.fy-national-logic .section[data-sec="7"]' not in modules_css,
+        "national two-round comparison must not remain in logic page")
+require('.fy-national-logic .section[data-sec="10"]>*' not in modules_css,
+        "national holding-cost content must be fully visible in logic page")
+require(section_number(margin, 3) == "1", "margin supplementary section must be numbered 1")
 for element in ["estVal", "offVal", "c_main", "t_recent", "chart2a", "chart2b", "chart2d"]:
     require(f'id="{element}"' in margin, f"margin element missing: {element}")
 require("第一部分｜行业仓位周报" in fund and "第二部分｜Q3末重仓科技" in fund, "fund report sections missing")
