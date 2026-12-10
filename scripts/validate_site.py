@@ -99,6 +99,7 @@ require("data/national_live.js" in home_page and "national-live-note" in home_pa
         "overview national live-return module missing")
 require("function liveNational" in home_script and "setInterval(function(){if(tradingNow())liveNational()},15000)" in home_script,
         "overview national live returns must refresh every 15 seconds")
+require("nationalLiveReady" in home_script, "live national returns must not be overwritten by summary refresh")
 national_live = json.loads((ROOT / "data/national_live.js").read_text(encoding="utf-8").split("=", 1)[1].rsplit(";", 1)[0])
 require(len(national_live["funds"]) == 23 and len(national_live["groups"]) == 7,
         "national live-return snapshot must contain 23 funds and 7 groups")

@@ -1,5 +1,6 @@
 (function(){
   var summary=window.FY_SUMMARY||{};
+  var nationalLiveReady=false;
   function text(id,value){var e=document.getElementById(id);if(e)e.textContent=value}
   function num(v,d){return v===null||v===undefined?'—':Number(v).toFixed(d===undefined?2:d)}
   function sign(v,d){if(v===null||v===undefined)return '—';return (v>0?'+':'')+num(v,d)}
@@ -9,12 +10,15 @@
   function render(s){
     if(!s)return;summary=s;
     var n=s.national||{},m=s.margin||{},f=s.fund||{},u=s.unlock||{},i=s.industry||{};
-    text('national-date',n.date||'—');text('national-daily',sign(n.daily_net,1)+' 亿');color('national-daily',n.daily_net);
+    if(!nationalLiveReady)text('national-date',n.date||'—');
+    text('national-daily',sign(n.daily_net,1)+' 亿');color('national-daily',n.daily_net);
     text('national-week',sign(n.week_net,1)+' 亿');color('national-week',n.week_net);
-    text('national-return',sign(n.return_pct,2)+'%');color('national-return',n.return_pct);
-    text('national-hs300',sign(n.hs300_return_pct,2)+'%');color('national-hs300',n.hs300_return_pct);
-    text('national-star50',sign(n.star50_return_pct,2)+'%');color('national-star50',n.star50_return_pct);
-    text('national-chinext',sign(n.chinext_return_pct,2)+'%');color('national-chinext',n.chinext_return_pct);
+    if(!nationalLiveReady){
+      text('national-return',sign(n.return_pct,2)+'%');color('national-return',n.return_pct);
+      text('national-hs300',sign(n.hs300_return_pct,2)+'%');color('national-hs300',n.hs300_return_pct);
+      text('national-star50',sign(n.star50_return_pct,2)+'%');color('national-star50',n.star50_return_pct);
+      text('national-chinext',sign(n.chinext_return_pct,2)+'%');color('national-chinext',n.chinext_return_pct);
+    }
     text('margin-date','推算 '+((m.estimate_at||'').slice(0,10)||'—'));
     text('margin-balance',m.balance_yi?num(m.balance_yi/10000,3)+' 万亿':'—');
     text('margin-to-290',typeof m.estimate_wb==='number'?num(290-m.estimate_wb,2)+' pp':'—');color('margin-to-290',290-m.estimate_wb);
@@ -91,6 +95,7 @@
           totalValue+=value;totalNet+=g.net;
         });
         var total=(totalValue/totalNet-1)*100;
+        nationalLiveReady=true;
         text('national-return',sign(total,2)+'%');color('national-return',total);
         text('national-hs300',sign(returns['沪深300系'],2)+'%');color('national-hs300',returns['沪深300系']);
         text('national-star50',sign(returns['科创50系'],2)+'%');color('national-star50',returns['科创50系']);
