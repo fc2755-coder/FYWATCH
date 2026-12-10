@@ -9,7 +9,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "national.html", "national-logic.html", "margin.html", "margin-logic.html", "fund.html", "unlock.html", "industry.html"]
+PAGES = ["index.html", "national.html", "national-logic.html", "margin.html", "margin-logic.html",
+         "fund.html", "fund-logic.html", "unlock.html", "unlock-logic.html", "industry.html", "industry-logic.html"]
 errors = []
 
 
@@ -58,10 +59,14 @@ for name in PAGES:
 
 national = (ROOT / "national.html").read_text(encoding="utf-8")
 margin = (ROOT / "margin.html").read_text(encoding="utf-8")
+margin_logic = (ROOT / "margin-logic.html").read_text(encoding="utf-8")
 logic = (ROOT / "national-logic.html").read_text(encoding="utf-8")
 fund = (ROOT / "fund.html").read_text(encoding="utf-8")
+fund_logic = (ROOT / "fund-logic.html").read_text(encoding="utf-8")
 unlock = (ROOT / "unlock.html").read_text(encoding="utf-8")
+unlock_logic = (ROOT / "unlock-logic.html").read_text(encoding="utf-8")
 industry = (ROOT / "industry.html").read_text(encoding="utf-8")
+industry_logic = (ROOT / "industry-logic.html").read_text(encoding="utf-8")
 home_page = (ROOT / "index.html").read_text(encoding="utf-8")
 home_script = (ROOT / "assets/home.js").read_text(encoding="utf-8")
 require('id="summaryData"' in home_page, "inline summary data missing")
@@ -69,35 +74,48 @@ require('refreshSummary();' in home_script, "immediate summary refresh missing")
 require('id="national-star50"' in home_page and 'id="national-chinext"' in home_page, "independent growth colors missing")
 modules_css = (ROOT / "assets/modules.css").read_text(encoding="utf-8")
 require('<div class="label">① 宽基ETF' in national, "national standalone KPI number not reset")
-require(section_number(national, 4) == "1" and section_number(national, 7) == "2",
-        "national display sections must be numbered 1/2")
-require('.fy-national-main .section[data-sec="4"],.fy-national-main .section[data-sec="7"]' in modules_css,
+require([section_number(national, section) for section in (4, 7, 8)] == ["1", "2", "3"],
+        "national display sections must be numbered 1-3")
+require('.fy-national-main .section[data-sec="4"],.fy-national-main .section[data-sec="7"],.fy-national-main .section[data-sec="8"]' in modules_css,
         "national display section ownership mismatch")
 require('.fy-national-main .section[data-sec="10"]' not in modules_css,
         "national holding-cost section must not remain in display page")
-require([section_number(logic, section) for section in (6, 10, 8, 9)] == ["1", "2", "3", "4"],
-        "national logic sections must be numbered 1-4")
-require(logic.index('data-sec="6"') < logic.index('data-sec="10"') < logic.index('data-sec="8"') < logic.index('data-sec="9"'),
-        "national logic section order must be liquidity, holding cost, history")
+require([section_number(logic, section) for section in (6, 10, 9)] == ["1", "2", "3"],
+        "national logic sections must be numbered 1-3")
+require(logic.index('data-sec="6"') < logic.index('data-sec="10"') < logic.index('data-sec="9"'),
+        "national logic section order must be liquidity, holding cost, event study")
 require(section_title(logic, 6) == "买入逻辑一｜护住流动性：国家队与两融高度镜像",
         "national liquidity logic title missing")
 require(section_title(logic, 10) == "买入逻辑二｜持仓成本与赎回条件",
         "national holding-cost logic title missing")
-require('.fy-national-logic .section[data-sec="7"]' not in modules_css,
-        "national two-round comparison must not remain in logic page")
+require('.fy-national-logic .section[data-sec="7"]' not in modules_css and '.fy-national-logic .section[data-sec="8"]' not in modules_css,
+        "national descriptive sections must not remain in logic page")
 require('.fy-national-logic .section[data-sec="10"]>*' not in modules_css,
         "national holding-cost content must be fully visible in logic page")
 require(section_number(margin, 3) == "1", "margin supplementary section must be numbered 1")
 for element in ["estVal", "offVal", "c_main", "t_recent", "chart2a", "chart2b", "chart2d"]:
     require(f'id="{element}"' in margin, f"margin element missing: {element}")
+require('.fy-margin-main #tabs' in modules_css and '.fy-margin-main #p1' in modules_css,
+        "margin logic tabs must be hidden from display page")
+require('fy-margin-logic-only' in margin_logic and 'fy-margin-display-only' in margin_logic,
+        "margin display/logic ownership markers missing")
 require("第一部分｜行业仓位周报" in fund and "第二部分｜Q3末重仓科技" in fund, "fund report sections missing")
-for element in ["chart-month", "chart-dec", "chart-ind", "tbl-top", "unlock-event-chart"]:
+require('data-fund-sec="4"' in fund_logic and 'data-fund-sec="6"' in fund_logic, "fund logic sections missing")
+require("模型 R² 较低" in fund_logic and "事件日" in fund_logic, "fund methodology and event study missing")
+for element in ["chart-month", "chart-dec", "chart-ind", "tbl-top"]:
     require(f'id="{element}"' in unlock, f"unlock element missing: {element}")
-require("70 起" in unlock and "+22.5%" in unlock and "-4.1%" in unlock, "unlock history study missing")
-for element in ["overview", "stocks", "crowding", "method", "stockBody", "indBody", "drawer"]:
+require("70 起" not in unlock and "unlock-event-chart" not in unlock,
+        "unlock history study must not remain in display page")
+require("70 起" in unlock_logic and "+22.5%" in unlock_logic and "-4.1%" in unlock_logic,
+        "unlock history study missing from logic page")
+for element in ["overview", "stocks", "crowding", "stockBody", "indBody", "drawer"]:
     require(f'id="{element}"' in industry, f"industry element missing: {element}")
 require("function openStock" in industry and "function openIndustry" in industry, "industry click interactions missing")
-require('<button data-page="dividends">' not in industry and '<button data-page="top50">' not in industry, "hidden industry tabs still present")
+require('<button data-page="dividends">' not in industry and '<button data-page="top50">' not in industry,
+        "hidden industry tabs still present")
+require('<button data-page="method">' not in industry, "industry method tab must be moved to logic page")
+require('id="method" class="page active"' in industry_logic and "综合分＝盈利动能10%" in industry_logic,
+        "industry scoring methodology missing from logic page")
 
 margin_data = json_after((ROOT / "data/margin.js").read_text(encoding="utf-8"), "var DATA = ")
 series = margin_data["series"]

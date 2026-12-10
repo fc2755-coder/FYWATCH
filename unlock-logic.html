@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --line:#e4e7ec; --txt:#1f2329; --sub:#6b7280;
+  --blue:#2f5b94; --orange:#e8752a; --red:#c0392b; --gold:#b7791f;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 60px;}
+h1{font-size:22px;font-weight:700;}
+.meta{color:var(--sub);font-size:12.5px;margin-top:6px;line-height:1.7;}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:18px 0 8px;}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;}
+.kpi .lab{color:var(--sub);font-size:12.5px;}
+.kpi .val{font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums;}
+.kpi .val small{font-size:13px;font-weight:400;color:var(--sub);}
+.kpi .note{font-size:12px;color:var(--sub);margin-top:3px;}
+.kpi.dec{border-color:#f0b27a;background:#fffaf4;}
+.kpi.dec .val{color:var(--orange);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:16px;}
+.card h2{font-size:16px;font-weight:700;margin-bottom:4px;}
+.card .sub{color:var(--sub);font-size:12.5px;margin-bottom:8px;}
+.chart{width:100%;height:420px;}
+.chart-sm{width:100%;height:300px;}
+.summary{background:#f0f4fa;border:1px solid #d5e0ef;border-radius:10px;padding:14px 18px;margin-top:16px;font-size:13.5px;line-height:2;}
+.summary b{color:var(--blue);}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;}
+th{background:#f2f4f7;color:#444;font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line);text-align:center;white-space:nowrap;position:sticky;top:0;}
+td{padding:7px 10px;border-bottom:1px solid #f0f1f3;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;}
+td.l{text-align:left;}
+tr:hover td{background:#f8fafc;}
+tr.g-super td{background:#fdf3e0;color:#8a4b08;font-weight:600;}
+tr.g-big td{background:#fdf8ec;}
+.lv{display:inline-block;padding:1px 8px;border-radius:3px;font-size:12px;}
+.lv-super{background:#c0392b;color:#fff;}
+.lv-big{background:#e8752a;color:#fff;}
+.lv-mid{background:#e6a23c;color:#fff;}
+.lv-normal{background:#d8dce2;color:#555;}
+.tbl-wrap{max-height:760px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:6px;}
+.foot{color:var(--sub);font-size:12px;line-height:1.9;margin-top:18px;border-top:1px solid var(--line);padding-top:12px;}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr);}.two-col{grid-template-columns:1fr;}}
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/modules.css"><title>解禁｜历史检验与口径｜FYWATCH</title>
+</head>
+<body class="fy-source-page fy-unlock-page fy-unlock-logic"><header class="fy-header"><div class="fy-header-inner">
+<a class="fy-brand" href="index.html"><span class="fy-logo">FY</span><span class="fy-brand-text">FYWATCH<small>市场监控</small></span></a>
+<nav class="fy-nav" aria-label="主导航"><a href="index.html">总览</a><a href="national.html">国家队</a><a href="margin.html">两融</a><a href="fund.html">公募基金</a><a href="industry.html">行业比较</a><a class="active" href="unlock.html">解禁</a></nav>
+<div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
+</div></header>
+<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET MONITOR</div><h1>解禁｜历史检验与口径</h1><p>用 70 起历史案例检验解禁前后收益与强弱市差异，并集中说明样本口径、重估方法、数据来源和识别边界。</p><div class="fy-chip-row"><span class="fy-chip live">70 起案例</span><span class="fy-chip">强弱市分组</span><span class="fy-chip">口径边界</span></div></div><div class="fy-module-actions"><a class="fy-btn primary" href="unlock.html">返回数据展示 →</a></div></section><div class="fy-auto-note"><span><i></i>历史研究快照与未来解禁日历分开呈现，不混算样本与金额。</span></div><div class="fy-logic-primer"><div class="primer-card"><b>样本口径｜解禁比例＞50%</b><span>2021 年以来 70 起案例，按日历日观察解禁前后收益，不与未来日历金额混算。</span></div><div class="primer-card"><b>核心结论｜事前抢跑</b><span>解禁前 28 日平均收益为负、胜率偏低；解禁后利空落地，收益与胜率改善。</span></div><div class="primer-card"><b>条件边界｜弱市放大</b><span>弱市且解禁前上涨的样本，解禁后表现最弱；强市与事前下跌环境的冲击明显更小。</span></div></div>
+<div class="wrap">
+  <h1 class="fy-original-header">创业板 / 科创板 / 港股解禁压力全景（2026-11 ~ 2027-12）</h1>
+  <div class="meta fy-original-header">
+    A股解禁事件 <b id="m-events"></b> 笔（亿元）＋ 港股 <b id="m-hk-events"></b> 笔（亿港元）｜ 两地市值均按 <b>2026-12-09 收盘价</b>重估（行情源：腾讯行情接口，每日收盘后自动更新）｜ A 股底稿为 2026-09 Wind 导出版，已用最新解禁日历（截至 2026-11-27）增补 53 笔新事件、剔除 16 笔改期重复；港股底稿为 Wind《港股解禁统计_20261130》
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lab">双创解禁总市值（A股）</div><div class="val" id="k-total"></div><div class="note" id="k-total-note"></div></div>
+    <div class="kpi"><div class="lab">创业板合计</div><div class="val" style="color:var(--blue)" id="k-cb"></div><div class="note" id="k-cb-note"></div></div>
+    <div class="kpi"><div class="lab">科创板合计</div><div class="val" style="color:var(--orange)" id="k-kc"></div><div class="note" id="k-kc-note"></div></div>
+    <div class="kpi" style="border-color:#7fa88f;background:#f4faf6;"><div class="lab">港股解禁总市值</div><div class="val" style="color:#2e8b57" id="k-hk"></div><div class="note" id="k-hk-note"></div></div>
+    <div class="kpi dec"><div class="lab">2026年12月（最近压力窗口）</div><div class="val" id="k-dec"></div><div class="note" id="k-dec-note"></div></div>
+  </div>
+
+  <div class="summary" id="summary"></div>
+<div class="card unlock-history">
+  <div class="unlock-history-head"><h2>历史检验</h2><span>2021 年以来 · 解禁比例 &gt;50% · 70 起 · 日历日</span></div>
+  <div class="unlock-history-kpis"><div><b class="down">-2.0%</b><span>前 28 日 · 胜率 36%</span></div><div><b class="up">+2.9%</b><span>后 28 日 · 胜率 58%</span></div><div><b class="down">-4.1%</b><span>弱市 × 前涨 · 后 28 日</span></div></div>
+  <div class="unlock-history-grid"><div id="unlock-event-chart" class="unlock-event-chart"></div><div class="unlock-group-wrap"><table class="unlock-group-table"><thead><tr><th>分组</th><th>样本</th><th>后 28 日均值</th><th>胜率</th></tr></thead><tbody>
+  <tr><td>强市（25—26）× 前涨</td><td>10</td><td class="up">+22.5%</td><td>70%</td></tr>
+  <tr><td>强市 × 前跌</td><td>26</td><td class="up">+3.2%</td><td>62%</td></tr>
+  <tr><td>弱市（21—24）× 前涨</td><td>16</td><td class="down">-4.1%</td><td>50%</td></tr>
+  <tr><td>弱市 × 前跌</td><td>18</td><td class="down">-2.3%</td><td>33%</td></tr>
+  </tbody></table><div class="unlock-weak-years">弱市后 28 日：2022 <b>-7.8%</b> · 2023 <b>-2.1%</b> · 2024 <b>-6.3%</b></div></div></div>
+  <div class="unlock-history-note">事前抢跑，事后落地；弱市放大冲击。历史研究快照与未来解禁日历分开呈现。</div>
+</div>
+
+
+  <div class="card">
+    <h2>分月度解禁金额（双创：亿元 ｜ 港股：亿港元）</h2>
+    <div class="sub">创业板 / 科创板 / 港股 ｜ 橙色虚线框 = 2026年12月压力窗口 ｜ 2027-07 为长鑫科技单笔 <span id="m-cx"></span> 亿所推高；港股 2027-01 高峰由智谱（<span id="m-zp"></span> 亿港元）领衔</div>
+    <div id="chart-month" class="chart"></div>
+  </div>
+
+  <div class="card" style="border-color:#f0b27a;">
+    <h2 style="color:var(--orange);">2026年12月解禁专项</h2>
+    <div class="sub">双创当月合计 <b id="m-dec-total"></b> 亿元 / <b id="m-dec-cnt"></b> 笔；<b style="color:#2e8b57">港股同月另有 <span id="m-hk-dec"></span> 亿港元 / <span id="m-hk-dec-cnt"></span> 笔（<span id="m-hk-dec-top1"></span> 最大）</b>；上排：双创当日规模分布 + 双创当月 Top10；下排：港股当日规模分布 + 港股当月 Top10（列结构与双创一致）</div>
+    <div class="two-col">
+      <div><div id="chart-dec" class="chart-sm"></div></div>
+      <div style="overflow:auto;">
+        <table id="tbl-dec" style="margin-top:0;"></table>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;">
+      <div><div style="font-size:12px;font-weight:600;color:#2e8b57;margin-bottom:2px;">港股 2026-12 按解禁日分布（亿港元）</div><div id="chart-dec-hk" class="chart-sm"></div></div>
+      <div style="overflow:auto;">
+        <table id="tbl-hkdec" style="margin-top:0;"></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#c0392b;">
+    <h2 style="color:#c0392b;">2027年1月解禁专项（港股区间最高峰）</h2>
+    <div class="sub">双创当月合计 <b id="m-jan-total"></b> 亿元 / <b id="m-jan-cnt"></b> 笔（<span id="m-jan-top1"></span> 最大）；<b style="color:#2e8b57">港股当月 <span id="m-hk-jan"></span> 亿港元 / <span id="m-hk-jan-cnt"></span> 笔，为港股区间最高峰</b>（<span id="m-hk-jan-top1"></span>）；图和表与 12 月同口径</div>
+    <div class="two-col">
+      <div><div style="font-size:12px;font-weight:600;margin-bottom:2px;">双创 2027-01 按解禁日分布（亿元）</div><div id="chart-dec-jan" class="chart-sm"></div></div>
+      <div style="overflow:auto;">
+        <table id="tbl-dec-jan" style="margin-top:0;"></table>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;">
+      <div><div style="font-size:12px;font-weight:600;color:#2e8b57;margin-bottom:2px;">港股 2027-01 按解禁日分布（亿港元）</div><div id="chart-dec-hk-jan" class="chart-sm"></div></div>
+      <div style="overflow:auto;">
+        <table id="tbl-hkdec-jan" style="margin-top:0;"></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#7fa88f;">
+    <h2 style="color:#2e8b57;">港股解禁结构（2026-11-30 ~ 2027-12-31，亿港元）</h2>
+    <div class="sub">来源：Wind 限售股解禁底稿（截至 2026-11-30）｜ 港股规则：基石投资者锁定 6 个月、控股股东 6~12 个月，无减持比例上限、无涨跌停，解禁后释放节奏快于 A 股</div>
+    <div class="two-col">
+      <div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px;">港股分行业解禁（区间合计，前10行业）</div>
+        <div id="chart-hk" class="chart-sm"></div>
+      </div>
+      <div style="font-size:13px;line-height:1.95;color:#444;">
+        <b>结构要点：</b><br>
+        ① <b>科技主导</b>：软件服务 <b id="hk-ind1"></b> + 硬件设备 <b id="hk-ind2"></b> + 半导体 <b id="hk-ind3"></b> = <b id="hk-tech"></b> 亿港元，占全区间的 <b id="hk-tech-pct"></b>；<br>
+        ② <b>节奏前高后低</b>：<span id="hk-rhythm"></span>；<br>
+        ③ <b>百亿级事件 <span id="hk-bigcnt"></span> 笔</b>，已并入下方大额排行总表（市值按港元口径单独标注）；<br>
+        ④ 港股 12 月解禁 <b><span id="hk-dec2"></span> 亿 / <span id="hk-dec2cnt"></span> 笔</b>与 A 股双创 <span id="hk-dec-cmp"></span> 亿共振，但 12 月港股解禁以「上市满一周年」股东为主（京东工业/迅策/五一视界），2027-01 起转为 2026 下半年 IPO 的基石 6 个月到期潮。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>解禁行业分布（区间合计，亿元）</h2>
+    <div class="sub">Wind 行业口径</div>
+    <div id="chart-ind" class="chart-sm"></div>
+  </div>
+
+  <div class="card">
+    <h2>大额解禁事件排行（创业板 / 科创板 / 港股，按解禁市值降序）</h2>
+    <div class="sub">筛选：双创 ≥100 亿元、港股 ≥100 亿港元（共 21 笔并入）｜ 港股市值为<b>亿港元</b>口径，与人民币按近似汇率 0.92 折算后混合排序，仅供参考 ｜ 关注级别：≥1000 亿 超大额 ｜ ≥500 亿 特别关注 ｜ ≥100 亿 重点关注</div>
+    <div class="tbl-wrap">
+      <table id="tbl-top">
+        <thead><tr>
+          <th>排名</th><th>关注级别</th><th>解禁日期</th><th>月份</th><th>板块</th><th>代码</th>
+          <th>简称</th><th>Wind行业</th><th>解禁市值 (亿元)</th><th>占区间总额</th><th>解禁/流通股比例</th><th>解禁市值÷20日均额</th><th>解禁股份类型</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>口径与数据说明</b><br>
+    1. 解禁事件底稿：原《创业板科创板解禁统计_截至20271231》（2026-09 Wind 导出，区间内 373 笔）；本次用最新解禁日历增补 53 笔新事件（新上市/新增定增解禁），并剔除 16 笔与新增记录构成同一事件改期的重复项（主要为 2027-02-12 → 2027-02-15 节假日顺延），最终 <span id="m-ev2"></span> 笔。<br>
+    2. 解禁市值 = 解禁数量 × 2026-12-09 收盘价（行情源：腾讯行情接口），统一重估，与原表 9 月价格口径不可直接对比。<br>
+    3. 原表中有 67 笔小额解禁在新日历中未单列（多为已合并到同股票其他解禁日或零星碎条），已保留并按最新价重估。<br>
+    4. 2027-07 解禁 9,636 亿元，其中长鑫科技一笔 9,111 亿元（占全区间 32.3%），单月数据对单一事件高度敏感；2027-12 合计约 1,610 亿元，大普微-UW 为 786 亿元。<br>
+    5. 解禁/流通股比例 = 解禁股数 ÷ 当前流通股本（A 股流通股本取自行情快照，港股取自底稿「变动前流通股」）；÷日均成交额 = 解禁市值 ÷ 该股日均成交额（A 股、港股均为近 20 个交易日，截至 2026-12-09），即解禁抛压相当于多少天的正常成交量，倍数越高冲击越大——港股次新股（如希音-W、京东工业）流通盘小、成交稀薄，倍数可达数千倍，属真实流动性风险。数据生成时间：2026-12-09 16:11。<br>
+    6. <b>港股口径</b>：来自用户提供的 Wind 限售股解禁底稿《港股解禁统计_20261130_截至20271231》，统计区间 2026-11-30 ~ 2027-12-31；解禁数量与流通股为底稿口径，市值已统一按 2026-12-09 收盘价重估（行情源：进门 pricePerformance + 港股数据库）。港股币种为港元，与 A 股人民币口径不同，图表中已分别标注，混合排序按 1 港元 ≈ 0.92 人民币近似折算。<br>    7. <b>同花顺交叉核对（2026-12-09）</b>：摩尔线程-U（688795.SH）、百奥赛图（688796.SH）、国际复材（301526.SZ）的解禁日期、数量、股份类型及收盘价均一致；长鑫科技（688825.SH）2027-07 事件暂未获同花顺事件库返回，沿用 Wind 底稿。
+  </div>
+</div>
+
+<script src="assets/echarts.min.js"></script>
+<script>
+const D = {"cutoff": "2026-12-09", "gen_time": "2026-12-09 16:11", "events": 410, "months": ["2026-11", "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06", "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12"], "cb": [["2026-11", 213.39, 16], ["2026-12", 1272.17, 38], ["2027-01", 390.96, 20], ["2027-02", 610.97, 23], ["2027-03", 756.52, 21], ["2027-04", 314.29, 10], ["2027-05", 705.23, 8], ["2027-06", 88.22, 7], ["2027-07", 324.16, 8], ["2027-08", 478.22, 8], ["2027-09", 457.45, 15], ["2027-10", 1836.23, 12], ["2027-11", 94.73, 6], ["2027-12", 988.98, 19]], "kc": [["2026-11", 307.73, 15], ["2026-12", 1282.0, 27], ["2027-01", 1017.86, 23], ["2027-02", 369.08, 17], ["2027-03", 1025.45, 17], ["2027-04", 1413.69, 13], ["2027-05", 247.7, 8], ["2027-06", 913.35, 12], ["2027-07", 9312.1, 8], ["2027-08", 2028.34, 14], ["2027-09", 948.24, 7], ["2027-10", 68.04, 8], ["2027-11", 97.71, 8], ["2027-12", 621.0, 22]], "total": 28183.79, "cb_total": 8531.51, "kc_total": 19652.28, "top": [["2027-07-27", "2027-07", "超大额", "科创板", "688825.SH", "长鑫科技", "信息技术", 9111.3116, 32.32819388217146, 494.7, 72.3, "首发原股东限售股份,首发战略配售股份", 9111.31], ["2027-08-19", "2027-08", "超大额", "科创板", "688836.SH", "宇树科技-W", "工业", 1638.5698, 5.813872306142061, 760.3, 44.2, "首发原股东限售股份,首发战略配售股份", 1638.57], ["2027-10-18", "2027-10", "超大额", "创业板", "300999.SZ", "金龙鱼", "日常消费", 1209.9782, 4.293170024258728, 899.1, 735.7, "首发原股东限售股份", 1209.98], ["2027-04-21", "2027-04", "超大额", "科创板", "688820.SH", "盛合晶微", "信息技术", 1019.1106, 3.6159453776310406, 351.9, 29.2, "首发原股东限售股份,首发战略配售股份", 1019.11], ["2027-09-13", "2027-09", "特别关注", "科创板", "688801.SH", "燧原科技", "信息技术", 814.198, 2.888887128223804, 1044.7, 52.4, "首发战略配售股份 等 2 类", 814.2], ["2027-12-31", "2027-12", "特别关注", "创业板", "301666.SZ", "大普微-UW", "信息技术", 785.5738, 2.787324507171304, 763.1, 54.6, "首发原股东限售股份,首发战略配售股份", 785.57], ["2027-06-23", "2027-06", "特别关注", "科创板", "688981.SH", "中芯国际", "信息技术", 714.0726, 2.5336283591427455, 27.4, 10.1, "定向增发机构配售股份", 714.07], ["2027-01-27", "2027-01", "特别关注", "科创板", "688825.SH", "长鑫科技", "信息技术", 622.1699, 2.2075448670695477, 33.8, 4.9, "首发机构配售股份", 622.17], ["2026-12-07", "2026-12", "特别关注", "科创板", "688795.SH", "摩尔线程-U", "信息技术", 609.773, 2.163558951064009, 76.9, 23.4, "首发原股东限售股份,首发战略配售股份", 609.77], ["2027-05-24", "2027-05", "特别关注", "创业板", "301377.SZ", "鼎泰高科", "工业", 546.1221, 1.937716753330951, 315.0, 49.3, "首发原股东限售股份", 546.12], ["2027-03-15", "2027-03", "重点关注", "科创板", "688702.SH", "盛科通信-U", "信息技术", 492.9782, 1.749154844982351, 96.1, 17.5, "首发原股东限售股份", 492.98], ["2026-12-28", "2026-12", "重点关注", "创业板", "301526.SZ", "国际复材", "材料", 435.4333, 1.5449775798638834, 168.5, 23.4, "首发原股东限售股份", 435.43], ["2027-03-25", "2027-03", "重点关注", "科创板", "688781.SH", "视涯科技-UW", "信息技术", 312.076, 1.1072888160221126, 1547.0, 118.3, "首发原股东限售股份,首发战略配售股份", 312.08], ["2027-10-13", "2027-10", "重点关注", "创业板", "301660.SZ", "粤芯半导体", "信息技术", 286.026, 1.0148598126467294, 395.8, 13.9, "首发原股东限售股份", 286.03], ["2027-04-26", "2027-04", "重点关注", "科创板", "688808.SH", "联讯仪器", "信息技术", 243.5111, 0.8640110665582814, 112.5, 7.9, "首发原股东限售股份,首发战略配售股份", 243.51], ["2027-12-27", "2027-12", "重点关注", "科创板", "688795.SH", "摩尔线程-U", "信息技术", 226.4532, 0.8034872778182836, 28.5, 8.7, "首发原股东限售股份", 226.45], ["2027-12-31", "2027-12", "重点关注", "科创板", "688820.SH", "盛合晶微", "信息技术", 224.2484, 0.7956643424385506, 77.4, 6.4, "首发原股东限售股份", 224.25], ["2027-08-16", "2027-08", "重点关注", "创业板", "301611.SZ", "珂玛科技", "信息技术", 205.9494, 0.73073695922296, 197.4, 31.6, "首发原股东限售股份", 205.95], ["2027-03-29", "2027-03", "重点关注", "创业板", "301536.SZ", "星宸科技", "信息技术", 202.4154, 0.718197838381171, 124.7, 14.8, "首发原股东限售股份", 202.42], ["2027-04-16", "2027-04", "重点关注", "创业板", "301666.SZ", "大普微-UW", "信息技术", 163.551, 0.5803015712494152, 158.9, 11.4, "首发原股东限售股份,首发战略配售股份", 163.55], ["2026-12-30", "2026-12", "重点关注", "科创板", "688809.SH", "强一股份", "信息技术", 161.5008, 0.5730271780547815, 143.4, 23.4, "首发原股东限售股份,首发战略配售股份", 161.5], ["2027-03-15", "2027-03", "重点关注", "创业板", "301550.SZ", "斯菱智驱", "可选消费", 158.8697, 0.5636916713069515, 61.3, 13.3, "首发原股东限售股份", 158.87], ["2027-05-28", "2027-05", "重点关注", "科创板", "688538.SH", "和辉光电-U", "信息技术", 149.864, 0.5317382019903417, 140.1, 143.6, "首发原股东限售股份", 149.86], ["2026-12-10", "2026-12", "重点关注", "科创板", "688796.SH", "百奥赛图", "医疗保健", 145.7256, 0.5170545863447108, 84.0, 81.5, "首发原股东限售股份,首发战略配售股份", 145.73], ["2027-01-19", "2027-01", "重点关注", "科创板", "688563.SH", "航材股份", "工业", 137.8834, 0.48922937596964633, 230.0, 161.3, "首发原股东限售股份", 137.88], ["2027-10-25", "2027-10", "重点关注", "创业板", "301626.SZ", "苏州天脉", "信息技术", 128.0138, 0.45421066995376613, 119.8, 30.9, "首发原股东限售股份", 128.01], ["2027-07-26", "2027-07", "重点关注", "创业板", "301606.SZ", "绿联科技", "信息技术", 127.5267, 0.4524823717754879, 118.7, 39.9, "首发原股东限售股份", 127.53], ["2027-02-17", "2027-02", "重点关注", "创业板", "301511.SZ", "德福科技", "信息技术", 122.3549, 0.43413210998443963, 61.8, 6.3, "首发原股东限售股份", 122.35], ["2027-07-19", "2027-07", "重点关注", "科创板", "688563.SH", "航材股份", "工业", 119.8633, 0.42529156853299604, 199.9, 140.2, "首发原股东限售股份", 119.86], ["2027-08-11", "2027-08", "重点关注", "科创板", "688828.SH", "国仪公司-U", "信息技术", 119.2761, 0.42320810170835016, 692.2, 48.7, "首发原股东限售股份,首发战略配售股份", 119.28], ["2026-12-28", "2026-12", "重点关注", "创业板", "301301.SZ", "川宁生物", "医疗保健", 116.7169, 0.414127706106113, 260.0, 69.3, "首发原股东限售股份", 116.72], ["2027-02-15", "2027-02", "重点关注", "科创板", "688818.SH", "电科蓝天", "工业", 101.6524, 0.3606767763038689, 188.7, 22.4, "首发战略配售股份 等 2 类", 101.65], ["2027-02-15", "2027-02", "一般", "科创板", "688709.SH", "成都华微", "信息技术", 99.8075, 0.3541308159074296, 187.2, 63.1, "首发原股东限售股份", 99.81], ["2027-09-09", "2027-09", "一般", "创业板", "301699.SZ", "洛轴股份", "工业", 96.3915, 0.3420103753880319, 513.4, 27.9, "首发战略配售股份 等 2 类", 96.39], ["2027-02-15", "2027-02", "一般", "创业板", "301589.SZ", "诺瓦星云", "信息技术", 93.9788, 0.33344978205045855, 168.2, 112.5, "首发原股东限售股份", 93.98], ["2027-06-24", "2027-06", "一般", "科创板", "688797.SH", "臻宝科技", "信息技术", 91.3752, 0.3242118491065758, 177.0, 16.9, "首发原股东限售股份,首发战略配售股份", 91.38], ["2027-02-01", "2027-02", "一般", "创业板", "301371.SZ", "敷尔佳", "日常消费", 89.2999, 0.31684839763997563, 563.0, 214.4, "首发原股东限售股份", 89.3], ["2027-08-09", "2027-08", "一般", "创业板", "301707.SZ", "展芯股份", "信息技术", 85.1548, 0.3021410094675649, 620.9, 61.2, "首发原股东限售股份,首发战略配售股份", 85.15], ["2027-08-11", "2027-08", "一般", "创业板", "301717.SZ", "超纯应材", "信息技术", 83.0707, 0.29474633438370174, 170.7, 10.4, "首发原股东限售股份,首发战略配售股份", 83.07], ["2026-11-10", "2026-11", "一般", "科创板", "688469.SH", "芯联集成-U", "信息技术", 81.4464, 0.28898309330183475, 16.4, 10.4, "首发原股东限售股份", 81.45], ["2027-09-21", "2027-09", "一般", "创业板", "301345.SZ", "涛涛车业", "可选消费", 80.262, 0.28478067826928954, 209.1, 45.0, "首发原股东限售股份", 80.26], ["2027-03-11", "2027-03", "一般", "创业板", "301529.SZ", "福赛科技", "可选消费", 80.2467, 0.28472639175291165, 69.8, 9.6, "首发原股东限售股份", 80.25], ["2027-08-25", "2027-08", "一般", "科创板", "688835.SH", "高凯技术", "工业", 79.9097, 0.2835306691372685, 156.1, 13.9, "首发原股东限售股份,首发战略配售股份", 79.91], ["2027-10-15", "2027-10", "一般", "创业板", "301569.SZ", "联亚药业", "医疗保健", 79.3323, 0.28148197406821107, 464.7, 21.1, "首发战略配售股份 等 2 类", 79.33], ["2027-12-06", "2027-12", "一般", "科创板", "688708.SH", "佳驰科技", "工业", 77.634, 0.2754561707502681, 177.4, 154.3, "首发原股东限售股份", 77.63], ["2026-11-18", "2026-11", "一般", "创业板", "301638.SZ", "南网数字", "信息技术", 74.9189, 0.2658226203831088, 162.0, 36.4, "首发原股东限售股份", 74.92], ["2027-07-12", "2027-07", "一般", "创业板", "301603.SZ", "乔锋智能", "工业", 74.8742, 0.2656640185999656, 220.0, 35.5, "首发原股东限售股份", 74.87], ["2026-12-21", "2026-12", "一般", "科创板", "688807.SH", "优迅股份", "信息技术", 73.0119, 0.25905632059666517, 293.2, 23.8, "首发原股东限售股份,首发战略配售股份", 73.01], ["2026-12-16", "2026-12", "一般", "创业板", "301225.SZ", "恒勃股份", "可选消费", 72.8621, 0.25852480947552764, 217.0, 26.3, "首发原股东限售股份", 72.86], ["2027-03-22", "2027-03", "一般", "创业板", "301500.SZ", "飞南资源", "工业", 70.1314, 0.24883590815049278, 288.8, 74.2, "首发原股东限售股份", 70.13], ["2027-11-29", "2027-11", "一般", "科创板", "688449.SH", "联芸科技", "信息技术", 68.0161, 0.24133053115087863, 54.8, 21.4, "首发原股东限售股份", 68.02], ["2027-06-14", "2027-06", "一般", "科创板", "688692.SH", "达梦数据", "信息技术", 67.9949, 0.2412553106183812, 52.7, 29.6, "首发原股东限售股份,首发战略配售股份", 67.99], ["2027-03-10", "2027-03", "一般", "科创板", "688347.SH", "华虹宏力", "信息技术", 67.3976, 0.2391360075966493, 7.5, 1.0, "定向增发机构配售股份", 67.4], ["2027-12-06", "2027-12", "一般", "创业板", "301392.SZ", "汇成真空", "工业", 66.4236, 0.23568012086775783, 124.7, 10.4, "首发原股东限售股份", 66.42], ["2027-01-07", "2027-01", "一般", "创业板", "301486.SZ", "致尚科技", "信息技术", 65.2811, 0.23162637283104479, 68.3, 6.0, "首发原股东限售股份", 65.28], ["2027-02-04", "2027-02", "一般", "创业板", "301362.SZ", "民爆光电", "工业", 64.26, 0.22800336878702931, 256.4, 29.2, "首发原股东限售股份", 64.26], ["2026-11-18", "2026-11", "一般", "科创板", "688727.SH", "恒坤新材", "信息技术", 63.1854, 0.22419053934260752, 82.4, 20.9, "首发原股东限售股份,首发战略配售股份", 63.19], ["2027-08-09", "2027-08", "一般", "科创板", "688584.SH", "上海合晶", "信息技术", 62.5504, 0.22193747150600993, 93.1, 38.4, "首发原股东限售股份", 62.55], ["2027-02-15", "2027-02", "一般", "科创板", "688712.SH", "北芯生命", "医疗保健", 61.7524, 0.21910605712238013, 576.8, 181.2, "首发战略配售股份 等 2 类", 61.75], ["2027-02-16", "2027-02", "一般", "创业板", "301498.SZ", "乖宝宠物", "日常消费", 61.1301, 0.21689805064251444, 96.3, 61.3, "首发原股东限售股份", 61.13]], "dec_total": 2554.16, "dec_cnt": 65, "dec_cb": 1272.17, "dec_kc": 1282.0, "dec_top": [["12-07", "科创板", "688795.SH", "摩尔线程-U", "信息技术", 609.773, 76.9, 23.4, "首发原股东限售股份,首发战略配售股份", 609.77], ["12-28", "创业板", "301526.SZ", "国际复材", "材料", 435.4333, 168.5, 23.4, "首发原股东限售股份", 435.43], ["12-30", "科创板", "688809.SH", "强一股份", "信息技术", 161.5008, 143.4, 23.4, "首发原股东限售股份,首发战略配售股份", 161.5], ["12-10", "科创板", "688796.SH", "百奥赛图", "医疗保健", 145.7256, 84.0, 81.5, "首发原股东限售股份,首发战略配售股份", 145.73], ["12-28", "创业板", "301301.SZ", "川宁生物", "医疗保健", 116.7169, 260.0, 69.3, "首发原股东限售股份", 116.72], ["12-21", "科创板", "688807.SH", "优迅股份", "信息技术", 73.0119, 293.2, 23.8, "首发原股东限售股份,首发战略配售股份", 73.01], ["12-16", "创业板", "301225.SZ", "恒勃股份", "可选消费", 72.8621, 217.0, 26.3, "首发原股东限售股份", 72.86], ["12-21", "创业板", "301262.SZ", "海看股份", "通讯服务", 56.2421, 241.6, 13.0, "首发原股东限售股份", 56.24], ["12-30", "创业板", "301291.SZ", "明阳电气", "工业", 50.2715, 82.6, 30.1, "首发原股东限售股份", 50.27], ["12-21", "创业板", "301413.SZ", "安培龙", "信息技术", 49.6249, 67.5, 4.0, "首发原股东限售股份", 49.62]], "dec_daily": [["12-01", 40.24, "中机认检"], ["12-02", 36.85, "鑫宏业"], ["12-07", 697.02, "摩尔线程-U"], ["12-08", 60.08, "双元科技"], ["12-09", 16.9, "天键股份"], ["12-10", 145.73, "百奥赛图"], ["12-11", 1.93, "依米康"], ["12-14", 57.62, "丰茂股份"], ["12-15", 31.76, "飞沃科技"], ["12-16", 108.6, "恒勃股份"], ["12-17", 69.29, "沐曦股份-U"], ["12-18", 1.38, "中微公司"], ["12-21", 275.25, "优迅股份"], ["12-22", 10.76, "奥比中光-W"], ["12-23", 48.42, "江丰电子"], ["12-24", 16.26, "健信超导"], ["12-25", 15.75, "视涯科技-UW"], ["12-28", 636.43, "国际复材"], ["12-29", 10.09, "聆达股份"], ["12-30", 239.96, "强一股份"], ["12-31", 33.87, "金杨精密"]], "jan_total": 1408.82, "jan_cnt": 43, "jan_cb": 390.96, "jan_kc": 1017.86, "jan_top": [["01-27", "科创板", "688825.SH", "长鑫科技", "信息技术", 622.1699, 33.8, 4.9, "首发机构配售股份", 622.17], ["01-19", "科创板", "688563.SH", "航材股份", "工业", 137.8834, 230.0, 161.3, "首发原股东限售股份", 137.88], ["01-07", "创业板", "301486.SZ", "致尚科技", "信息技术", 65.2811, 68.3, 6.0, "首发原股东限售股份", 65.28], ["01-07", "创业板", "301292.SZ", "海科新源", "材料", 50.7875, 160.3, 23.3, "首发原股东限售股份", 50.79], ["01-04", "科创板", "688072.SH", "拓荆科技", "信息技术", 49.6729, 2.8, 1.4, "定向增发机构配售股份", 49.67], ["01-07", "创业板", "301175.SZ", "中科环保", "工业", 46.24, 136.7, 68.6, "首发原股东限售股份", 46.24], ["01-26", "科创板", "688612.SH", "威迈斯", "可选消费", 41.9216, 63.5, 54.0, "首发原股东限售股份", 41.92], ["01-28", "科创板", "688785.SH", "恒运昌", "信息技术", 41.5765, 119.7, 18.0, "首发原股东限售股份,首发战略配售股份", 41.58], ["01-04", "科创板", "688515.SH", "裕太微-U", "信息技术", 32.6101, 60.6, 12.7, "首发原股东限售股份", 32.61], ["01-25", "创业板", "301446.SZ", "福事特", "工业", 31.029, 220.7, 57.2, "首发原股东限售股份", 31.03]], "jan_daily": [["01-04", 122.75, "拓荆科技"], ["01-05", 2.35, "中控技术"], ["01-07", 162.31, "致尚科技"], ["01-08", 0.3, "三未信安"], ["01-11", 16.04, "当升科技"], ["01-12", 37.39, "昊帆生物"], ["01-14", 14.57, "盘古智能"], ["01-15", 12.38, "路维光电"], ["01-18", 29.61, "信音电子"], ["01-19", 184.84, "航材股份"], ["01-21", 2.17, "泰诺麦博-U"], ["01-22", 2.6, "兴福电子"], ["01-25", 78.77, "福事特"], ["01-26", 54.05, "威迈斯"], ["01-27", 632.71, "长鑫科技"], ["01-28", 55.98, "恒运昌"]], "ind": [["信息技术", 20019.58], ["工业", 4316.94], ["日常消费", 1360.43], ["材料", 883.45], ["可选消费", 753.16], ["医疗保健", 743.31], ["通讯服务", 106.93]]};
+const HK = {"cutoff": "2026-12-09", "total": 9251.7, "events": 229, "stocks": 177, "big_cnt": 21, "tech_total": 6591.8, "months": ["2026-11", "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06", "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12"], "mvals": [1.7, 902.1, 2522.0, 210.7, 1146.6, 1191.7, 532.0, 836.4, 314.2, 126.8, 496.8, 158.1, 775.8, 37.0], "mtech": [0.0, 472.2, 1784.3, 159.2, 923.7, 1182.3, 328.5, 489.4, 308.5, 7.2, 334.0, 124.0, 466.3, 12.1], "mcnt": [1, 49, 35, 11, 31, 13, 19, 23, 9, 6, 9, 8, 11, 4], "inds": [["软件服务", 3549.8], ["硬件设备", 1664.6], ["半导体", 1377.4], ["可选消费零售", 947.1], ["医药生物", 506.1], ["机械", 284.7], ["食品饮料", 154.3], ["医疗设备与服务", 143.8], ["汽车与零配件", 125.0], ["电气设备", 118.2], ["家电Ⅱ", 84.3], ["化工", 47.6], ["家庭用品", 43.7], ["房地产Ⅱ", 32.2], ["企业服务", 28.7], ["非银金融", 26.4], ["耐用消费品", 24.8], ["传媒", 23.0], ["交通运输", 21.2], ["消费者服务", 16.3], ["日常消费零售", 13.4], ["有色金属", 9.3], ["建筑", 7.2], ["造纸与包装", 2.6], ["环保Ⅱ", 0.1], ["石油石化", 0.0]], "big": [["2027-04-29", "6810.HK", "商米科技-W", "软件服务", 732.0, null, null, "", 840.4, 964.9], ["2027-01-08", "2513.HK", "智谱", "软件服务", 679.6, null, null, "", 210.3, 15.6], ["2027-01-28", "1768.HK", "鸣鸣很忙", "可选消费零售", 594.6, null, null, "", 1110.4, 636.3], ["2027-03-01", "0625.HK", "希音-W", "软件服务", 523.6, null, null, "", 1506.1, 1260.9], ["2027-01-08", "9903.HK", "天数智芯", "半导体", 343.0, null, null, "", 545.2, 29.1], ["2027-01-08", "6880.HK", "MOMENTA-W", "软件服务", 276.4, null, null, "", 1910.1, 716.8], ["2026-12-11", "7618.HK", "京东工业", "可选消费零售", 256.8, null, null, "", 299.2, 1717.8], ["2027-04-16", "6656.HK", "思格新能", "硬件设备", 216.9, null, null, "", 808.2, 367.0], ["2027-11-12", "2681.HK", "宏芯宇", "半导体", 215.5, null, null, "", 3825.0, 957.2], ["2027-06-26", "2272.HK", "科拓股份", "硬件设备", 208.6, null, null, "", 871.7, 150.5], ["2027-09-22", "9856.HK", "纳真科技", "硬件设备", 163.8, null, null, "", 889.8, 314.7], ["2027-01-02", "6082.HK", "壁仞科技", "半导体", 154.9, null, null, "", 141.1, 12.7], ["2027-01-30", "3308.HK", "中际旭创", "硬件设备", 131.5, null, null, "", 76.9, 5.8], ["2027-03-23", "3355.HK", "飞速创新", "硬件设备", 123.7, null, null, "", 788.2, 1040.8], ["2027-05-27", "0901.HK", "华曦达", "硬件设备", 121.0, null, null, "", 990.2, 597.8], ["2026-12-30", "3317.HK", "迅策", "软件服务", 117.2, null, null, "", 792.9, 130.8], ["2027-07-09", "3752.HK", "珞石机器人", "软件服务", 110.0, null, null, "", 1177.8, 1646.6], ["2027-10-09", "1256.HK", "奕斯伟计算", "半导体", 109.9, null, null, "", 989.2, 2188.1], ["2026-12-30", "6651.HK", "五一视界", "软件服务", 107.4, null, null, "", 410.1, 50.3], ["2027-11-13", "6935.HK", "国星宇航", "软件服务", 104.0, null, null, "", 1435.9, 421.4], ["2027-04-28", "1879.HK", "曦智科技-P", "硬件设备", 100.7, null, null, "", 273.9, 62.3]], "dec_total": 902.1, "dec_cnt": 49, "dec_top": [["2026-12-11", "7618.HK", "京东工业", "可选消费零售", 256.8, 203485.0, null, 299.2, 1717.8], ["2026-12-30", "3317.HK", "迅策", "软件服务", 117.2, 24448.0, null, 792.9, 130.8], ["2026-12-30", "6651.HK", "五一视界", "软件服务", 107.4, 25547.0, null, 410.1, 50.3], ["2026-12-30", "6600.HK", "卧安机器人", "软件服务", 49.7, 15635.0, null, 616.6, 101.9], ["2026-12-29", "9880.HK", "优必选", "软件服务", 43.9, 7057.0, null, 16.2, 6.5], ["2026-12-30", "2506.HK", "讯飞医疗科技", "软件服务", 42.5, 5276.0, null, 215.0, 761.6], ["2026-12-30", "2657.HK", "林清轩", "家庭用品", 37.6, 6607.0, null, 156.8, 1266.3], ["2026-12-30", "6998.HK", "亿腾嘉和", "医药生物", 22.2, 148292.0, null, 279.2, 2838.6], ["2026-12-16", "2655.HK", "果下科技", "软件服务", 16.2, 20155.0, null, 479.1, 81.4], ["2026-12-08", "2687.HK", "卓越睿新", "软件服务", 16.0, 5529.0, null, 829.3, 11.8]], "dec_daily": [["12-03", 1.6, "1.6"], ["12-05", 43.2, "43.2"], ["12-08", 16.0, "16.0"], ["12-09", 7.0, "7.0"], ["12-10", 13.6, "13.6"], ["12-11", 256.8, "京东工业\n256.8"], ["12-13", 2.7, "2.7"], ["12-16", 17.4, "17.4"], ["12-17", 15.9, "15.9"], ["12-19", 2.8, "2.8"], ["12-22", 8.8, "8.8"], ["12-23", 10.6, "10.6"], ["12-24", 4.9, "4.9"], ["12-25", 2.3, "2.3"], ["12-26", 54.5, "54.5"], ["12-28", 0.5, "0.5"], ["12-29", 53.6, "53.6"], ["12-30", 389.8, "迅策/五一视界\n389.8"]], "jan_total": 2522.0, "jan_cnt": 35, "jan_top": [["2027-01-08", "2513.HK", "智谱", "软件服务", 679.6, 17828.0, null, 210.3, 15.6], ["2027-01-28", "1768.HK", "鸣鸣很忙", "可选消费零售", 594.6, 19808.0, null, 1110.4, 636.3], ["2027-01-08", "9903.HK", "天数智芯", "半导体", 343.0, 65901.0, null, 545.2, 29.1], ["2027-01-08", "6880.HK", "MOMENTA-W", "软件服务", 276.4, 19059.0, null, 1910.1, 716.8], ["2027-01-02", "6082.HK", "壁仞科技", "半导体", 154.9, 87327.0, null, 141.1, 12.7], ["2027-01-30", "3308.HK", "中际旭创", "硬件设备", 131.5, 2725.0, null, 76.9, 5.8], ["2027-01-09", "2475.HK", "立讯精密", "硬件设备", 78.2, 18574.0, null, 88.3, 40.6], ["2027-01-09", "2675.HK", "精锋医疗-B", "医疗设备与服务", 67.3, 29588.0, null, 928.1, 1288.1], ["2027-01-09", "6938.HK", "瑞博生物-B", "医药生物", 53.5, 13420.0, null, 369.2, 399.5], ["2027-01-10", "2249.HK", "晶合集成", "半导体", 27.2, 10791.0, null, 90.6, 49.5]], "jan_daily": [["01-01", 2.6, "2.6"], ["01-02", 181.3, "壁仞科技\n181.3"], ["01-07", 2.2, "2.2"], ["01-08", 1317.5, "智谱/天数智芯/MOMENTA-W\n1317.5"], ["01-09", 239.0, "立讯精密\n239.0"], ["01-10", 29.5, "29.5"], ["01-11", 0.9, "0.9"], ["01-13", 0.6, "0.6"], ["01-16", 0.7, "0.7"], ["01-22", 17.6, "17.6"], ["01-23", 0.1, "0.1"], ["01-25", 2.5, "2.5"], ["01-27", 1.0, "1.0"], ["01-28", 594.6, "鸣鸣很忙\n594.6"], ["01-30", 131.5, "中际旭创\n131.5"], ["01-31", 0.2, "0.2"]], "m1_total": 2522.0, "m1_cnt": 35, "n_revalued": 229, "n_fallback": 0};
+
+
+/* ---------- KPI ---------- */
+const fmt = (v) => v.toLocaleString("zh-CN", {maximumFractionDigits: 0});
+document.getElementById("m-events").textContent = D.events;
+document.getElementById("m-ev2").textContent = D.events;
+document.getElementById("k-total").innerHTML = fmt(D.total) + " <small>亿元</small>";
+document.getElementById("k-total-note").textContent = "2026-11 ~ 2027-12，共14个月";
+document.getElementById("k-cb").innerHTML = fmt(D.cb_total) + " <small>亿元</small>";
+document.getElementById("k-cb-note").textContent = "占 " + (D.cb_total/D.total*100).toFixed(1) + "%";
+document.getElementById("k-kc").innerHTML = fmt(D.kc_total) + " <small>亿元</small>";
+document.getElementById("k-kc-note").textContent = "占 " + (D.kc_total/D.total*100).toFixed(1) + "%";
+document.getElementById("k-hk").innerHTML = fmt(HK.total) + " <small>亿港元</small>";
+document.getElementById("k-hk-note").textContent = HK.events + " 笔 / " + HK.stocks + " 只；科技三行业 " + fmt(HK.tech_total) + " 亿（" + (HK.tech_total/HK.total*100).toFixed(0) + "%）";
+document.getElementById("k-dec").innerHTML = fmt(D.dec_total) + " <small>亿元 / " + D.dec_cnt + "笔</small>";
+document.getElementById("k-dec-note").textContent = "创业板 " + fmt(D.dec_cb) + " + 科创板 " + fmt(D.dec_kc) + "；港股另有 " + fmt(HK.dec_total) + " 亿港元 / " + HK.dec_cnt + " 笔";
+
+/* 摘要 */
+const m7cb = D.cb.find(x=>x[0]==="2027-07"), m7kc = D.kc.find(x=>x[0]==="2027-07");
+const decShare = (D.dec_total / D.total * 100).toFixed(1);
+const hkJan = HK.mvals[HK.months.indexOf("2027-01")], hkDec = HK.dec_total;
+const mtd = D.top.find(r=>r[5]==="摩尔线程-U");
+const mtdV = mtd ? mtd[7] : 567;
+const hkJ = HK.dec_top[0];
+const noCX = D.cb.find(x=>x[0]==="2027-07")[1] + D.kc.find(x=>x[0]==="2027-07")[1] - D.top[0][7];
+const aug = D.cb.find(x=>x[0]==="2027-08")[1] + D.kc.find(x=>x[0]==="2027-08")[1];
+const octv = D.cb.find(x=>x[0]==="2027-10")[1] + D.kc.find(x=>x[0]==="2027-10")[1];
+document.getElementById("summary").innerHTML =
+  "① <b>总量：</b>未来 14 个月双创解禁合计 <b>" + fmt(D.total) + " 亿元</b>（创业板 " + fmt(D.cb_total) + " 亿 / 科创板 " + fmt(D.kc_total) + " 亿）；港股另有 <b>" + fmt(HK.total) + " 亿港元</b>（约 " + fmt(HK.total*0.92) + " 亿人民币），两者体量相当。<br>" +
+  "② <b>最近的压力窗口是 2026 年 12 月：</b>双创解禁 <b>" + fmt(D.dec_total) + " 亿元 / " + D.dec_cnt + " 笔</b>（占全区间 " + decShare + "%），其中摩尔线程-U 一笔即 " + fmt(mtdV) + " 亿；港股同月 <b>" + fmt(hkDec) + " 亿港元 / " + HK.dec_cnt + " 笔</b>，" + (hkJ?hkJ[2]:"") + " " + (hkJ?fmt(hkJ[4]):"") + " 亿最大——两地 12 月共振。<br>" +
+  "③ <b>最大单点在 2027-07（A股）：</b>当月合计 " + fmt(m7cb[1]+m7kc[1]) + " 亿元，其中长鑫科技 7-27 解禁 <b>" + fmt(D.top[0][7]) + " 亿元</b>（占全区间 " + D.top[0][8].toFixed(1) + "%）；剔除该单点后当月仅约 " + fmt(noCX) + " 亿，后续高峰为 2027-08（" + fmt(aug) + " 亿）、2027-10（" + fmt(octv) + " 亿）。<br>" +
+  "④ <b>港股高峰在 2027-01：</b>单月 <b>" + fmt(hkJan) + " 亿港元 / " + HK.m1_cnt + " 笔</b>，智谱 " + fmt((HK.jan_top.find(r=>r[2]==="智谱")||[0,0,0,0,638])[4]) + " 亿领衔，AI 软硬件集中满 6 个月基石期；港股区间科技三行业（软件/硬件/半导体）合计 " + fmt(HK.tech_total) + " 亿港元，占比 " + (HK.tech_total/HK.total*100).toFixed(0) + "%。";
+
+/* ---------- 图1：分月度柱状图 ---------- */
+const months = D.months;
+const cbV = D.cb.map(x=>x[1]), kcV = D.kc.map(x=>x[1]);
+const cbN = D.cb.map(x=>x[2]), kcN = D.kc.map(x=>x[2]);
+const c1 = echarts.init(document.getElementById("chart-month"));
+c1.setOption({
+  color: ["#2f5b94", "#e8752a", "#2e8b57"],
+  tooltip: {trigger:"axis", axisPointer:{type:"shadow"},
+    formatter: ps => ps.map(p=>{
+      const n = p.seriesIndex===0?cbN:p.seriesIndex===1?kcN:HK.mcnt;
+      return p.marker+p.seriesName+"："+p.value+"（"+ n[p.dataIndex]+" 笔）";
+    }).join("<br>")},
+  legend: {top: 0},
+  grid: {left: 70, right: 30, top: 40, bottom: 40},
+  xAxis: {type:"category", data: months, axisLabel:{fontSize:12}},
+  yAxis: {type:"value", name:"亿元 / 亿港元", splitLine:{lineStyle:{color:"#eef0f3"}}},
+  series: [
+    {name:"创业板（亿元）", type:"bar", stack:null, data: cbV, barGap:"10%", barMaxWidth:22},
+    {name:"科创板（亿元）", type:"bar", data: kcV, barMaxWidth:22,
+      markArea: {silent:true, itemStyle:{color:"rgba(232,117,42,0.06)", borderColor:"#e8752a", borderWidth:1.5, borderType:"dashed"},
+        data: [[{xAxis:"2026-12", label:{show:true, position:"insideTop", color:"#e8752a", fontSize:12, formatter:"12月压力窗口"}}, {xAxis:"2026-12"}]]},
+      markPoint: {symbol:"pin", symbolSize:44, label:{fontSize:10, color:"#fff"},
+        data:[{coord:["2027-07", m7cb[1]+m7kc[1]], value:(m7cb[1]+m7kc[1]).toFixed(0), itemStyle:{color:"#c0392b"}}]}
+    },
+    {name:"港股（亿港元）", type:"bar", data: HK.mvals, barMaxWidth:22}
+  ]
+});
+
+/* ---------- 图2：12月按日分布（高柱标名） ---------- */
+/* ---------- 12月 / 1月 专项：通用渲染 ---------- */
+function dayChart(id, daily, unit, colorSmall, labMode) {
+  const names = daily.map(x => x[2]);
+  const ch = echarts.init(document.getElementById(id));
+  ch.setOption({
+    tooltip: {trigger:"axis",
+      formatter: ps => ps.map(p => {
+        const raw = names[p.dataIndex];
+        const clean = raw ? raw.replace(/\n[0-9.]+$/, "") : "";
+        const nm = clean ? "（" + clean.replace("\n", " / ") + "）" : "";
+        return p.axisValue + "：" + p.value + " " + unit + nm;
+      }).join("")},
+    grid: {left: 60, right: 15, top: 42, bottom: 40},
+    xAxis: {type:"category", data: daily.map(x=>x[0]), axisLabel:{fontSize:11, rotate:45}},
+    yAxis: {type:"value", name:unit, splitLine:{lineStyle:{color:"#eef0f3"}}},
+    series: [{type:"bar", data: daily.map(x=>x[1]), barMaxWidth:22,
+      itemStyle:{color: p => p.value >= 400 ? "#c0392b" : colorSmall},
+      label:{show:true, position:"top", fontSize:10, lineHeight:13, color:"#333",
+        formatter: p => p.value >= 100 ? (labMode==="name" ? names[p.dataIndex] + "\n" + p.value : names[p.dataIndex]) : ""}}]
+  });
+  window.addEventListener("resize", ()=>{ch.resize();});
+  return ch;
+}
+function topTable(id, rows, isHK) {
+  const unit = isHK ? "亿港元" : "亿";
+  const divHdr = isHK ? "÷日均成交额" : "÷20日均额";
+  const body = rows.map(r => isHK
+    ? "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td class='l' style='font-weight:600'>"+r[2]+
+      "</td><td style='font-weight:700'>"+r[4].toLocaleString()+
+      "</td><td>"+(r[7]===null?"—":r[7].toFixed(1)+"%")+"</td><td>"+(r[8]===null?"—":r[8].toLocaleString()+"倍")+"</td></tr>"
+    : "<tr><td>"+r[0]+"</td><td>"+r[2]+"</td><td class='l'>"+r[3]+
+      "</td><td style='font-weight:600'>"+r[5].toLocaleString()+
+      "</td><td>"+r[6].toFixed(1)+"%</td><td>"+r[7].toLocaleString()+"倍</td></tr>").join("");
+  document.getElementById(id).innerHTML =
+    "<thead><tr><th>日期</th><th>代码</th><th>简称</th><th>解禁市值("+unit+")</th><th>解禁/流通股比例</th><th>"+divHdr+"</th></tr></thead><tbody>" + body + "</tbody>";
+}
+/* 12月 */
+const cD1 = dayChart("chart-dec", D.dec_daily, "亿元", "#e8752a", "name");
+topTable("tbl-dec", D.dec_top, false);
+const cD2 = dayChart("chart-dec-hk", HK.dec_daily, "亿港元", "#2e8b57", "lab");
+topTable("tbl-hkdec", HK.dec_top, true);
+document.getElementById("m-hk-dec").textContent = fmt(HK.dec_total);
+document.getElementById("m-hk-dec-cnt").textContent = HK.dec_cnt;
+/* 1月 */
+const cJ1 = dayChart("chart-dec-jan", D.jan_daily, "亿元", "#e8752a", "name");
+topTable("tbl-dec-jan", D.jan_top, false);
+const cJ2 = dayChart("chart-dec-hk-jan", HK.jan_daily, "亿港元", "#2e8b57", "lab");
+topTable("tbl-hkdec-jan", HK.jan_top, true);
+document.getElementById("m-jan-total").textContent = fmt(D.jan_total);
+document.getElementById("m-jan-cnt").textContent = D.jan_cnt;
+document.getElementById("m-hk-jan").textContent = fmt(HK.jan_total);
+document.getElementById("m-hk-jan-cnt").textContent = HK.jan_cnt;
+/* 专项副标题动态填充 */
+document.getElementById("m-hk-dec-top1").textContent = HK.dec_top[0][2] + " " + fmt(HK.dec_top[0][4]) + " 亿";
+const zpRow = HK.jan_top.find(r=>r[2]==="智谱") || HK.big.find(r=>r[2]==="智谱");
+document.getElementById("m-zp").textContent = zpRow ? fmt(zpRow[4]) : "—";
+document.getElementById("m-jan-top1").textContent = D.jan_top[0][3] + " " + fmt(D.jan_top[0][5]) + " 亿";
+const hkJan1 = HK.jan_top[0], janDay1 = {};
+HK.jan_daily.forEach(x => janDay1[x[0]] = x[1]);
+const d808 = janDay1["01-08"];
+document.getElementById("m-hk-jan-top1").textContent = hkJan1[2] + " " + fmt(hkJan1[4]) + " 亿领衔" + (d808 ? "，01-08 单日 " + fmt(d808) + " 亿" : "");
+
+/* ---------- 港股行业分布 + 结构要点 ---------- */
+const chk = echarts.init(document.getElementById("chart-hk"));
+(function(){
+  const ind = HK.inds.slice(0,10);
+  chk.setOption({
+    tooltip: {trigger:"axis", axisPointer:{type:"shadow"}, formatter: ps => ps[0].name + "：" + ps[0].value + " 亿港元"},
+    grid: {left: 100, right: 55, top: 10, bottom: 20},
+    xAxis: {type:"value", splitLine:{lineStyle:{color:"#eef0f3"}}},
+    yAxis: {type:"category", data: ind.map(x=>x[0]).reverse(), axisLabel:{fontSize:11.5}},
+    series: [{type:"bar", data: ind.map(x=>x[1]).reverse(), barMaxWidth:16,
+      itemStyle:{color:"#2e8b57"},
+      label:{show:true, position:"right", fontSize:10.5, formatter:p=>p.value.toLocaleString()}}]
+  });
+
+  /* 结构要点（动态） */
+  const im = Object.fromEntries(HK.inds);
+  document.getElementById("hk-ind1").textContent = fmt(im["软件服务"]||0);
+  document.getElementById("hk-ind2").textContent = fmt(im["硬件设备"]||0);
+  document.getElementById("hk-ind3").textContent = fmt(im["半导体"]||0);
+  document.getElementById("hk-tech").textContent = fmt(HK.tech_total);
+  document.getElementById("hk-tech-pct").textContent = (HK.tech_total/HK.total*100).toFixed(0) + "%";
+  const top3 = HK.months.map((m,i)=>[m,HK.mvals[i]]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  document.getElementById("hk-rhythm").textContent =
+    top3.map(x=>x[0].slice(2).replace("-","年")+"月（"+fmt(x[1])+" 亿）").join("、") + " 为三大高峰，2027-08 起单月均低于 500 亿";
+  document.getElementById("hk-bigcnt").textContent = HK.big_cnt;
+  document.getElementById("hk-dec2").textContent = fmt(HK.dec_total);
+  document.getElementById("hk-dec2cnt").textContent = HK.dec_cnt;
+  document.getElementById("hk-dec-cmp").textContent = fmt(D.dec_total);
+})();
+
+/* ---------- 图3：行业分布 ---------- */
+const c3 = echarts.init(document.getElementById("chart-ind"));
+c3.setOption({
+  tooltip: {trigger:"axis", axisPointer:{type:"shadow"}},
+  grid: {left: 90, right: 60, top: 10, bottom: 20},
+  xAxis: {type:"value", splitLine:{lineStyle:{color:"#eef0f3"}}},
+  yAxis: {type:"category", data: D.ind.map(x=>x[0]).reverse(), axisLabel:{fontSize:12}},
+  series: [{type:"bar", data: D.ind.map(x=>x[1]).reverse(), barMaxWidth:18,
+    itemStyle:{color:"#2f5b94"},
+    label:{show:true, position:"right", fontSize:11, formatter:p=>p.value.toLocaleString()}}]
+});
+
+/* ---------- 大额排行表（双创 + 港股合并） ---------- */
+(function(){
+  const cls = {"超大额":"lv-super", "特别关注":"lv-big", "重点关注":"lv-mid", "一般":"lv-normal"};
+  // 港股大额事件映射为统一行结构（r[8]=解禁/流通股比例, r[9]=÷日均成交额；行尾追加 isHK 标志）
+  const hkRows = HK.big.map(r=>{
+    const g2 = r[4]*0.92 >= 1000 ? "超大额" : r[4]*0.92 >= 500 ? "特别关注" : "重点关注";
+    return [r[0], r[0].slice(0,7), g2, "港股", r[1], r[2], r[3],
+      r[4], r[4]/HK.total*100, r[8], r[9], "Wind行业（港元）", true, true];
+  });
+  const all = D.top.map(r=>r.concat([false])).concat(hkRows)
+    .sort((a,b)=>b[7]*(b[13]?0.92:1) - a[7]*(a[13]?0.92:1));
+  const tb = document.querySelector("#tbl-top tbody");
+  tb.innerHTML = all.map((r,i)=>{
+    const g = r[2];
+    const rowCls = g==="超大额" ? "g-super" : g==="特别关注" ? "g-big" : "";
+    const cur = r[13] ? " <span style='color:#2e8b57;font-size:11px'>港元</span>" : "";
+    return "<tr class='"+rowCls+"'><td>"+(i+1)+"</td>" +
+      "<td><span class='lv "+cls[g]+"'>"+g+"</span></td>" +
+      "<td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td>" +
+      "<td class='l'>"+r[5]+"</td><td>"+r[6]+"</td>" +
+      "<td style='font-weight:700'>"+r[7].toLocaleString("zh-CN",{minimumFractionDigits:2})+cur+"</td>" +
+      "<td>"+r[8].toFixed(2)+"%</td><td>"+(r[9]==null?"—":r[9].toFixed(1)+"%")+"</td>" +
+      "<td>"+(r[10]==null?"—":r[10].toLocaleString()+"倍")+"</td>" +
+      "<td class='l' style='white-space:normal;min-width:180px'>"+r[11]+"</td></tr>";
+  }).join("");
+})();
+
+document.getElementById("m-cx").textContent = fmt(D.top[0][7]);
+window.addEventListener("resize", ()=>{c1.resize();cD1.resize();cD2.resize();cJ1.resize();cJ2.resize();c3.resize();chk.resize();});
+</script>
+
+<script>
+(function(){
+  var labels=['前28日','前1周','T+7日','T+14日','T+28日','T+56日','T+90日'];
+  var returns=[-2.0,-1.0,0.9,1.0,2.9,6.7,4.3],wins=[36,34,51,49,58,56,48];
+  echarts.init(document.getElementById('unlock-event-chart')).setOption({
+    animation:false,title:{text:'解禁前抢跑抛压，解禁后利空落地',left:0,top:0,textStyle:{fontSize:14,color:'#173b65'}},
+    tooltip:{trigger:'axis'},legend:{top:2,right:0,data:['平均涨跌幅','胜率']},
+    grid:{left:48,right:48,top:58,bottom:32},xAxis:{type:'category',data:labels,axisLabel:{fontSize:11}},
+    yAxis:[{type:'value',name:'均值 %',splitLine:{lineStyle:{color:'#edf1f6'}}},{type:'value',name:'胜率 %',min:0,max:100,splitLine:{show:false}}],
+    series:[{name:'平均涨跌幅',type:'bar',barWidth:'48%',data:returns.map(function(v){return {value:v,itemStyle:{color:v>=0?'#c93434':'#07834f'}}}),label:{show:true,position:'top',formatter:function(p){return (p.value>0?'+':'')+p.value.toFixed(1)+'%'},fontSize:10}},
+      {name:'胜率',type:'line',yAxisIndex:1,data:wins,symbolSize:6,lineStyle:{color:'#c5962d'},itemStyle:{color:'#c5962d'},label:{show:true,formatter:'{c}%',fontSize:10}}]
+  });
+})();
+</script>
+
+<footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer><script src="assets/site.js"></script>
+</body>
+</html>

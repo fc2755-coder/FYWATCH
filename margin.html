@@ -90,7 +90,7 @@ table.t td.txt{text-align:left;white-space:normal;line-height:1.5}
 <nav class="fy-nav" aria-label="主导航"><a href="index.html">总览</a><a href="national.html">国家队</a><a class="active" href="margin.html">两融</a><a href="fund.html">公募基金</a><a href="industry.html">行业比较</a><a href="unlock.html">解禁</a></nav>
 <div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
 </div></header>
-<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET MONITOR</div><h1>两融｜杠杆风险与资金行为</h1><p>主展示保留模型推算、官方 T+1、维保走势和 60 日明细，并并入余额、融资净买入与行业维度。</p><div class="fy-chip-row"><span class="fy-chip live">2026-12-09 官方值</span><span class="fy-chip">盘中 15 秒推算</span><span class="fy-chip">红涨绿跌</span></div></div><div class="fy-module-actions"><a class="fy-btn primary" href="margin-logic.html">进入核心逻辑 →</a></div></section><div class="fy-auto-note"><span><i></i>实时值由行情驱动模型推算；官方值 T+1 发布，二者不可混为同一口径。</span></div>
+<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET MONITOR</div><h1>两融｜杠杆风险与资金行为</h1><p>展示模型推算、官方 T+1、维保走势、60 日明细，以及余额、融资净买入和行业维度。</p><div class="fy-chip-row"><span class="fy-chip live">2026-12-09 官方值</span><span class="fy-chip">盘中 15 秒推算</span><span class="fy-chip">红涨绿跌</span></div></div><div class="fy-module-actions"><a class="fy-btn primary" href="margin-logic.html">进入核心逻辑 →</a></div></section><div class="fy-auto-note"><span><i></i>实时值由行情驱动模型推算；官方值 T+1 发布，二者不可混为同一口径。</span></div>
 <div class="header fy-original-header"><div class="wrap">
   <div><h1>两融维保比例与市场走势：监测看板（模型实时更新）</h1>
   <div class="sub" id="hdrSub"></div></div>
@@ -123,21 +123,21 @@ table.t td.txt{text-align:left;white-space:normal;line-height:1.5}
 <div class="tabs" id="tabs"></div>
 
 <div class="panel on" id="p0">
-  <div class="card">
+  <div class="card fy-margin-display-only">
     <h3>全市场两融维保比例与中证全指走势对比</h3>
     <div class="hint">红线＝全市场两融维保比例；蓝线＝中证全指 000985.CSI。阴影为 290/230 阈值区，可缩放。</div>
     <div class="ctrl" id="rangeCtrl"></div>
     <div class="chart tall" id="c_main"></div>
   </div>
 
-  <div class="card"><h3>最近 60 个交易日明细</h3>
+  <div class="card fy-margin-display-only"><h3>最近 60 个交易日明细</h3>
     <div class="ctrl"><input id="search" oninput="filterRows()" placeholder="搜索日期，如 2026-11" type="text">
       <span class="muted">正数为红、负数为绿；分位＝全样本横截面分位。</span></div>
     <div class="scroll" id="t_recent"></div></div>
 
-  <div class="card"><h3>口径与来源</h3><div id="sources"></div></div>
-  <div class="card"><h3>数据状态与缺口披露</h3><div id="gaps"></div></div>
-  <div class="card"><h3>每日更新</h3>
+  <div class="card fy-margin-logic-only"><h3>口径与来源</h3><div id="sources"></div></div>
+  <div class="card fy-margin-logic-only"><h3>数据状态与缺口披露</h3><div id="gaps"></div></div>
+  <div class="card fy-margin-logic-only"><h3>每日更新</h3>
     <div class="srcline"><b>更新频率</b><span>本页数据随交易日自动更新；官方维保比例数据为 T+1 发布，T 指交易日。</span></div>
   </div>
   </div>

@@ -46,14 +46,14 @@ tr.g-big td{background:#fdf8ec;}
 .two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr);}.two-col{grid-template-columns:1fr;}}
 </style>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/modules.css"><title>解禁｜压力窗口与历史检验｜FYWATCH</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/modules.css"><title>解禁｜压力窗口与事件日历｜FYWATCH</title>
 </head>
-<body class="fy-source-page fy-unlock-page"><header class="fy-header"><div class="fy-header-inner">
+<body class="fy-source-page fy-unlock-page fy-unlock-main"><header class="fy-header"><div class="fy-header-inner">
 <a class="fy-brand" href="index.html"><span class="fy-logo">FY</span><span class="fy-brand-text">FYWATCH<small>市场监控</small></span></a>
 <nav class="fy-nav" aria-label="主导航"><a href="index.html">总览</a><a href="national.html">国家队</a><a href="margin.html">两融</a><a href="fund.html">公募基金</a><a href="industry.html">行业比较</a><a class="active" href="unlock.html">解禁</a></nav>
 <div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
 </div></header>
-<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET MONITOR</div><h1>解禁｜压力窗口与历史检验</h1><p>解禁日历 · 压力窗口 · 事件研究</p><div class="fy-chip-row"><span class="fy-chip live">2026-12-09 收盘重估</span><span class="fy-chip">A 股＋港股</span><span class="fy-chip">70 起历史案例</span></div></div><div class="fy-module-actions"><a class="fy-btn" href="index.html">返回总览 →</a></div></section><div class="fy-auto-note"><span><i></i>解禁市值按最新收盘价重估；历史检验为研究快照，不与未来日历混算。</span></div>
+<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET MONITOR</div><h1>解禁｜压力窗口与事件日历</h1><p>展示双创与港股解禁规模、月度压力窗口、行业分布和大额事件；历史案例检验与口径说明放入核心逻辑。</p><div class="fy-chip-row"><span class="fy-chip live">2026-12-09 收盘重估</span><span class="fy-chip">A 股＋港股</span><span class="fy-chip">未来 14 个月</span></div></div><div class="fy-module-actions"><a class="fy-btn primary" href="unlock-logic.html">进入核心逻辑 →</a></div></section><div class="fy-auto-note"><span><i></i>解禁市值按最新收盘价重估；历史检验与口径说明已移至核心逻辑页。</span></div>
 <div class="wrap">
   <h1 class="fy-original-header">创业板 / 科创板 / 港股解禁压力全景（2026-11 ~ 2027-12）</h1>
   <div class="meta fy-original-header">
@@ -69,18 +69,6 @@ tr.g-big td{background:#fdf8ec;}
   </div>
 
   <div class="summary" id="summary"></div>
-<div class="card unlock-history">
-  <div class="unlock-history-head"><h2>历史检验</h2><span>2021 年以来 · 解禁比例 &gt;50% · 70 起 · 日历日</span></div>
-  <div class="unlock-history-kpis"><div><b class="down">-2.0%</b><span>前 28 日 · 胜率 36%</span></div><div><b class="up">+2.9%</b><span>后 28 日 · 胜率 58%</span></div><div><b class="down">-4.1%</b><span>弱市 × 前涨 · 后 28 日</span></div></div>
-  <div class="unlock-history-grid"><div id="unlock-event-chart" class="unlock-event-chart"></div><div class="unlock-group-wrap"><table class="unlock-group-table"><thead><tr><th>分组</th><th>样本</th><th>后 28 日均值</th><th>胜率</th></tr></thead><tbody>
-  <tr><td>强市（25—26）× 前涨</td><td>10</td><td class="up">+22.5%</td><td>70%</td></tr>
-  <tr><td>强市 × 前跌</td><td>26</td><td class="up">+3.2%</td><td>62%</td></tr>
-  <tr><td>弱市（21—24）× 前涨</td><td>16</td><td class="down">-4.1%</td><td>50%</td></tr>
-  <tr><td>弱市 × 前跌</td><td>18</td><td class="down">-2.3%</td><td>33%</td></tr>
-  </tbody></table><div class="unlock-weak-years">弱市后 28 日：2022 <b>-7.8%</b> · 2023 <b>-2.1%</b> · 2024 <b>-6.3%</b></div></div></div>
-  <div class="unlock-history-note">事前抢跑，事后落地；弱市放大冲击。历史研究快照与未来解禁日历分开呈现。</div>
-</div>
-
 
   <div class="card">
     <h2>分月度解禁金额（双创：亿元 ｜ 港股：亿港元）</h2>
@@ -371,22 +359,6 @@ c3.setOption({
 document.getElementById("m-cx").textContent = fmt(D.top[0][7]);
 window.addEventListener("resize", ()=>{c1.resize();cD1.resize();cD2.resize();cJ1.resize();cJ2.resize();c3.resize();chk.resize();});
 </script>
-
-<script>
-(function(){
-  var labels=['前28日','前1周','T+7日','T+14日','T+28日','T+56日','T+90日'];
-  var returns=[-2.0,-1.0,0.9,1.0,2.9,6.7,4.3],wins=[36,34,51,49,58,56,48];
-  echarts.init(document.getElementById('unlock-event-chart')).setOption({
-    animation:false,title:{text:'解禁前抢跑抛压，解禁后利空落地',left:0,top:0,textStyle:{fontSize:14,color:'#173b65'}},
-    tooltip:{trigger:'axis'},legend:{top:2,right:0,data:['平均涨跌幅','胜率']},
-    grid:{left:48,right:48,top:58,bottom:32},xAxis:{type:'category',data:labels,axisLabel:{fontSize:11}},
-    yAxis:[{type:'value',name:'均值 %',splitLine:{lineStyle:{color:'#edf1f6'}}},{type:'value',name:'胜率 %',min:0,max:100,splitLine:{show:false}}],
-    series:[{name:'平均涨跌幅',type:'bar',barWidth:'48%',data:returns.map(function(v){return {value:v,itemStyle:{color:v>=0?'#c93434':'#07834f'}}}),label:{show:true,position:'top',formatter:function(p){return (p.value>0?'+':'')+p.value.toFixed(1)+'%'},fontSize:10}},
-      {name:'胜率',type:'line',yAxisIndex:1,data:wins,symbolSize:6,lineStyle:{color:'#c5962d'},itemStyle:{color:'#c5962d'},label:{show:true,formatter:'{c}%',fontSize:10}}]
-  });
-})();
-</script>
-
 <footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer><script src="assets/site.js"></script>
 </body>
 </html>

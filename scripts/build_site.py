@@ -124,12 +124,39 @@ def section_span(text, section):
     raise ValueError("unclosed section: %d" % section)
 
 
+def div_span(text, marker):
+    start = text.index(marker)
+    depth = 0
+    for match in re.finditer(r"<div\b|</div>", text[start:]):
+        depth += 1 if match.group(0).startswith("<div") else -1
+        if depth == 0:
+            return start, start + match.end()
+    raise ValueError("unclosed div: %s" % marker)
+
+
+def move_div_after(text, moving_marker, target_marker):
+    start, end = div_span(text, moving_marker)
+    block = text[start:end]
+    remaining = text[:start].rstrip() + "\n\n" + text[end:].lstrip()
+    _, target_end = div_span(remaining, target_marker)
+    return remaining[:target_end].rstrip() + "\n\n" + block + remaining[target_end:]
+
+
 def move_section_before(text, moving, target):
     start, end = section_span(text, moving)
     block = text[start:end]
     remaining = text[:start].rstrip() + "\n\n  " + text[end:].lstrip()
     target_start, _ = section_span(remaining, target)
     return remaining[:target_start].rstrip() + "\n\n  " + block + "\n\n  " + remaining[target_start:].lstrip()
+
+
+def tag_fund_sections(text):
+    count = 0
+    def repl(match):
+        nonlocal count
+        count += 1
+        return '<section class="section" data-fund-sec="%d">' % count
+    return re.sub(r'<section class="section">', repl, text)
 
 
 def tag_national_logic(text):
@@ -161,30 +188,30 @@ def build_national(source, mode, date):
     if mode == "main":
         body_class = "fy-source-page fy-national-main"
         title = "国家队｜ETF 动向与轮次结构"
-        desc = "展示宽基 ETF、汇金系 23 只品种及本轮与参照轮的结构差异；持仓成本、赎回条件与历史检验放入核心逻辑。"
+        desc = "展示宽基 ETF、汇金系 23 只品种、当前轮结构及历史轮次量级；买入行为、持仓成本与事件效应放入核心逻辑。"
         actions = '<a class="fy-btn primary" href="national-logic.html">进入核心逻辑 →</a>'
         chips = [date + " 收盘", "ETF 日频", "23 只汇金系品种"]
         primer = ""
         text = set_section_number(text, 4, 1)
         text = set_section_number(text, 7, 2)
+        text = set_section_number(text, 8, 3)
+        text = set_section_title(text, 8, "历史轮次｜本周量级、节奏与买入结构")
+        text = text.replace("与§9事件口径一致", "与核心逻辑页事件效应口径一致", 1)
     else:
         body_class = "fy-source-page fy-national-logic"
         title = "国家队｜核心逻辑与历史检验"
-        desc = "先解释护住流动性的逆周期买入，再看持仓成本与赎回条件；历史轮次和事件研究用于检验，不把回本线机械理解为单日开关。"
+        desc = "解释两类买入行为：护住流动性，以及持仓成本与赎回条件；事件研究用于检验汇金买入后的市场效应与识别边界。"
         actions = '<a class="fy-btn primary" href="national.html">返回数据展示 →</a>'
-        chips = ["买入逻辑", "赎回条件", "历史检验"]
-        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>买入逻辑一｜护住流动性</b><span>两融净卖出时汇金系逆势净买入，日度高度镜像；国家队更像流动性对手盘，而非长线方向性资金。</span></div><div class="primer-card"><b>买入逻辑二｜持仓成本</b><span>浮亏越深越买，回本后净赎回倾向上升；连续浮盈水平比 r=0 的单日阈值更有解释力。</span></div><div class="primer-card"><b>历史检验｜轮次与事件</b><span>比较历史轮次量级与买入后表现；汇金主要收敛尾部风险，不负责给板块定价。</span></div></div>'''
-        text = move_section_before(text, 10, 8)
+        chips = ["买入逻辑", "赎回条件", "事件检验"]
+        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>买入逻辑一｜护住流动性</b><span>两融净卖出时汇金系逆势净买入，日度高度镜像；国家队更像流动性对手盘，而非长线方向性资金。</span></div><div class="primer-card"><b>买入逻辑二｜持仓成本</b><span>浮亏越深越买，回本后净赎回倾向上升；连续浮盈水平比 r=0 的单日阈值更有解释力。</span></div><div class="primer-card"><b>事件检验｜作用边界</b><span>汇金主要收敛尾部风险、压低波动斜率，不负责给板块定价；买入结构与后续超额没有稳定对应关系。</span></div></div>'''
+        text = move_section_before(text, 10, 9)
         text = set_section_number(text, 6, 1)
         text = set_section_title(text, 6, "买入逻辑一｜护住流动性：国家队与两融高度镜像")
         text = set_section_number(text, 10, 2)
         text = set_section_title(text, 10, "买入逻辑二｜持仓成本与赎回条件")
-        text = set_section_number(text, 8, 3)
-        text = set_section_title(text, 8, "历史检验｜汇金系轮次量级对比")
-        text = set_section_number(text, 9, 4)
-        text = set_section_title(text, 9, "历史检验｜汇金救市的事件效应")
-        text = text.replace("与§9事件口径一致", "与本页事件效应口径一致", 1)
-        text = text.replace("与 §8 的 MCP 双向轧差口径差约 5-8%", "与本页历史轮次的 MCP 双向轧差口径差约 5-8%", 1)
+        text = set_section_number(text, 9, 3)
+        text = set_section_title(text, 9, "事件检验｜汇金救市后的市场效应与边界")
+        text = text.replace("与 §8 的 MCP 双向轧差口径差约 5-8%", "与数据展示页历史轮次的 MCP 双向轧差口径差约 5-8%", 1)
         text = text.replace("与 §4/§7/§8 资金流口径同源", "与数据展示页的宽基 ETF、轮次结构资金流口径同源", 1)
         text = text.replace("①②须结合 §1/§3/§4 与外围市场判断", "①②须结合市场宽度、两融、宽基 ETF 与外围市场判断", 1)
         text = text.replace("两融维保（§3，当前 252.8）与成交量（§2 集中度同源面板）",
@@ -206,9 +233,20 @@ def transform_margin_common(source, mode, date):
     # The live card must measure threshold distances from the live estimate, not the official prior close.
     text = text.replace("' + K.to_290.toFixed(2) + '", "' + (290-wb).toFixed(2) + '")
     text = text.replace("' + K.to_230.toFixed(2) + '", "' + (wb-230).toFixed(2) + '")
+    text = text.replace('<div class="card">\n    <h3>全市场两融维保比例与中证全指走势对比</h3>',
+                        '<div class="card fy-margin-display-only">\n    <h3>全市场两融维保比例与中证全指走势对比</h3>', 1)
+    text = text.replace('<div class="card"><h3>最近 60 个交易日明细</h3>',
+                        '<div class="card fy-margin-display-only"><h3>最近 60 个交易日明细</h3>', 1)
+    text = text.replace('<div class="card"><h3>口径与来源</h3>',
+                        '<div class="card fy-margin-logic-only"><h3>口径与来源</h3>', 1)
+    text = text.replace('<div class="card"><h3>数据状态与缺口披露</h3>',
+                        '<div class="card fy-margin-logic-only"><h3>数据状态与缺口披露</h3>', 1)
+    text = text.replace('<div class="card"><h3>每日更新</h3>',
+                        '<div class="card fy-margin-logic-only"><h3>每日更新</h3>', 1)
     if mode == "logic":
+        text = move_div_after(text, '<div class="panel on" id="p0">', '<div class="panel" id="p3">')
         title = "两融｜阈值信号与前瞻检验"
-        desc = "集中呈现阈值事件、五分位前瞻收益、显著性与资金面联动，主展示只保留高频读数和明细。"
+        desc = "集中呈现阈值事件、五分位前瞻收益、显著性、资金面联动，以及数据口径与缺口披露。"
         actions = '<a class="fy-btn primary" href="margin.html">返回数据展示 →</a>'
         chips = ["230% 底部观察", "290% 过热观察", "20 / 60 日前瞻检验"]
         intro = header("margin", title, desc, chips, actions)
@@ -216,7 +254,7 @@ def transform_margin_common(source, mode, date):
         text = re.sub(r'<body>', '<body class="fy-source-page fy-margin-logic">' + intro + auto + margin_primer(), text, count=1)
     else:
         title = "两融｜杠杆风险与资金行为"
-        desc = "主展示保留模型推算、官方 T+1、维保走势和 60 日明细，并并入余额、融资净买入与行业维度。"
+        desc = "展示模型推算、官方 T+1、维保走势、60 日明细，以及余额、融资净买入和行业维度。"
         actions = '<a class="fy-btn primary" href="margin-logic.html">进入核心逻辑 →</a>'
         chips = [date + " 官方值", "盘中 15 秒推算", "红涨绿跌"]
         intro = header("margin", title, desc, chips, actions)
@@ -248,7 +286,7 @@ def build_margin(source, national, mode, date):
     return finish_page(text, title + "｜FYWATCH")
 
 
-def build_fund(source, date):
+def build_fund(source, date, mode="main"):
     text = re.sub(r'<script[^>]*src="/page/page_comm/inject\.js"></script>', '', source, count=1)
     text = re.sub(r'<script[^>]*>\s*/\*\s*\n\s*\*\s*Licensed to the Apache Software Foundation.*?</script>',
                   '<script src="assets/echarts.min.js"></script>', text, count=1, flags=re.S)
@@ -256,12 +294,26 @@ def build_fund(source, date):
     text = re.sub(r'\s*data-pnid-children="[^"]*"', '', text)
     text = re.sub(r'<!--pnid:[^>]*-->', '', text)
     text = text.replace("color:v<0?'#c0392b':'#1e8449'", "color:v<0?'#1e8449':'#c0392b'", 1)
-    title = "公募基金｜行业仓位与科技重仓基金"
-    desc = "每周更新两部分：整体行业仓位变化，以及 Q3 末仍重仓科技的基金样本。被动重估与主动调仓分列展示。"
-    intro = header("fund", title, desc, [date + " 周报", "31 个申万一级行业", "Q3 科技重仓样本"],
-                   '<a class="fy-btn" href="index.html">返回总览 →</a>')
-    auto = '<div class="fy-auto-note"><span><i></i>本模块按周报更新；模型估算不等于披露持仓，也不把小幅仓位变化直接解释为主动交易。</span></div>'
-    text = re.sub(r'<body[^>]*>', '<body class="fy-source-page fy-fund-page">' + intro + auto, text, count=1)
+    text = tag_fund_sections(text)
+    if mode == "logic":
+        title = "公募基金｜模型口径与事件检验"
+        desc = "集中说明仓位拆分、模型拟合、样本边界与事件日检验；展示页只保留当前仓位、主动变化和行业明细。"
+        actions = '<a class="fy-btn primary" href="fund.html">返回数据展示 →</a>'
+        chips = ["模型口径", "使用边界", "事件日检验"]
+        intro = header("fund", title, desc, chips, actions)
+        auto = '<div class="fy-auto-note"><span><i></i>模型估算用于判断方向，不等于基金披露持仓；小幅变化不宜直接解释为交易。</span></div>'
+        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>仓位拆分｜被动＋主动</b><span>整体仓位同时包含价格重估与主动变化，必须分列观察，不能把占比变化全部解释为基金买卖。</span></div><div class="primer-card"><b>模型边界｜方向而非金额</b><span>模型 R² 较低，结果代表有有效偏离记录的产品，并非规模加权的全市场无偏估计。</span></div><div class="primer-card"><b>事件检验｜β 与实际收益</b><span>大跌日少跌、大涨日少涨的不对称持续存在，说明科技暴露下降主要来自价格重估，而非集中卖出。</span></div></div>'''
+        body_class = "fy-source-page fy-fund-page fy-fund-logic"
+    else:
+        title = "公募基金｜行业仓位与科技重仓"
+        desc = "展示电子＋通信当前仓位、本周主动变化、31 个行业明细，以及 Q3 末科技重仓样本的当前暴露。"
+        actions = '<a class="fy-btn primary" href="fund-logic.html">进入核心逻辑 →</a>'
+        chips = [date + " 周报", "31 个申万一级行业", "Q3 科技重仓样本"]
+        intro = header("fund", title, desc, chips, actions)
+        auto = '<div class="fy-auto-note"><span><i></i>本模块按周报更新；模型口径、限制与事件检验已移至核心逻辑页。</span></div>'
+        primer = ""
+        body_class = "fy-source-page fy-fund-page fy-fund-main"
+    text = re.sub(r'<body[^>]*>', '<body class="' + body_class + '">' + intro + auto + primer, text, count=1)
     return finish_page(text, title + "｜FYWATCH")
 
 
@@ -297,15 +349,13 @@ HISTORY_SCRIPT = '''
 '''
 
 
-def build_unlock(source, date):
+def build_unlock(source, date, mode="main"):
     d = json_after(source, "const D =")
     hk = json_after(source, "const HK =")
     text = re.sub(r'<script>\s*/\*\s*\n\s*\*\s*Licensed to the Apache Software Foundation.*?</script>',
                   '<script src="assets/echarts.min.js"></script>', source, count=1, flags=re.S)
     text = text.replace('<h1>', '<h1 class="fy-original-header">', 1)
     text = text.replace('<div class="meta">', '<div class="meta fy-original-header">', 1)
-    text = text.replace('<div class="summary" id="summary"></div>',
-                        '<div class="summary" id="summary"></div>' + HISTORY_BLOCK, 1)
     text = text.replace('⚠ ', '')
     july = next(x[1] for x in d["cb"] if x[0] == "2027-07") + next(x[1] for x in d["kc"] if x[0] == "2027-07")
     december27 = next(x[1] for x in d["cb"] if x[0] == "2027-12") + next(x[1] for x in d["kc"] if x[0] == "2027-12")
@@ -315,12 +365,29 @@ def build_unlock(source, date):
                   f'4. 2027-07 解禁 {july:,.0f} 亿元，其中长鑫科技一笔 {cx[7]:,.0f} 亿元（占全区间 {cx[8]:.1f}%），单月数据对单一事件高度敏感；2027-12 合计约 {december27:,.0f} 亿元，大普微-UW 为 {dp[7]:,.0f} 亿元。<br>', text, count=1, flags=re.S)
     verify = ('<br>    7. <b>同花顺交叉核对（2026-12-09）</b>：摩尔线程-U（688795.SH）、百奥赛图（688796.SH）、国际复材（301526.SZ）的解禁日期、数量、股份类型及收盘价均一致；长鑫科技（688825.SH）2027-07 事件暂未获同花顺事件库返回，沿用 Wind 底稿。')
     text = text.replace('混合排序按 1 港元 ≈ 0.92 人民币近似折算。', '混合排序按 1 港元 ≈ 0.92 人民币近似折算。' + verify, 1)
-    title = "解禁｜压力窗口与历史检验"
-    intro = header("unlock", title, "解禁日历 · 压力窗口 · 事件研究",
-                   [date + " 收盘重估", "A 股＋港股", "70 起历史案例"], '<a class="fy-btn" href="index.html">返回总览 →</a>')
-    auto = '<div class="fy-auto-note"><span><i></i>解禁市值按最新收盘价重估；历史检验为研究快照，不与未来日历混算。</span></div>'
-    text = re.sub(r'<body>', '<body class="fy-source-page fy-unlock-page">' + intro + auto, text, count=1)
-    text = text.replace('</body>', HISTORY_SCRIPT + '\n</body>', 1)
+    if mode == "logic":
+        title = "解禁｜历史检验与口径"
+        desc = "用 70 起历史案例检验解禁前后收益与强弱市差异，并集中说明样本口径、重估方法、数据来源和识别边界。"
+        actions = '<a class="fy-btn primary" href="unlock.html">返回数据展示 →</a>'
+        chips = ["70 起案例", "强弱市分组", "口径边界"]
+        intro = header("unlock", title, desc, chips, actions)
+        auto = '<div class="fy-auto-note"><span><i></i>历史研究快照与未来解禁日历分开呈现，不混算样本与金额。</span></div>'
+        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>样本口径｜解禁比例＞50%</b><span>2021 年以来 70 起案例，按日历日观察解禁前后收益，不与未来日历金额混算。</span></div><div class="primer-card"><b>核心结论｜事前抢跑</b><span>解禁前 28 日平均收益为负、胜率偏低；解禁后利空落地，收益与胜率改善。</span></div><div class="primer-card"><b>条件边界｜弱市放大</b><span>弱市且解禁前上涨的样本，解禁后表现最弱；强市与事前下跌环境的冲击明显更小。</span></div></div>'''
+        body_class = "fy-source-page fy-unlock-page fy-unlock-logic"
+        text = text.replace('<div class="summary" id="summary"></div>',
+                            '<div class="summary" id="summary"></div>' + HISTORY_BLOCK, 1)
+    else:
+        title = "解禁｜压力窗口与事件日历"
+        desc = "展示双创与港股解禁规模、月度压力窗口、行业分布和大额事件；历史案例检验与口径说明放入核心逻辑。"
+        actions = '<a class="fy-btn primary" href="unlock-logic.html">进入核心逻辑 →</a>'
+        chips = [date + " 收盘重估", "A 股＋港股", "未来 14 个月"]
+        intro = header("unlock", title, desc, chips, actions)
+        auto = '<div class="fy-auto-note"><span><i></i>解禁市值按最新收盘价重估；历史检验与口径说明已移至核心逻辑页。</span></div>'
+        primer = ""
+        body_class = "fy-source-page fy-unlock-page fy-unlock-main"
+    text = re.sub(r'<body>', '<body class="' + body_class + '">' + intro + auto + primer, text, count=1)
+    if mode == "logic":
+        text = text.replace('</body>', HISTORY_SCRIPT + '\n</body>', 1)
     return finish_page(text, title + "｜FYWATCH")
 
 
@@ -352,7 +419,7 @@ def fetch_industry_latest():
     return source
 
 
-def build_industry(source, date):
+def build_industry(source, date, mode="main"):
     data = industry_data(source)
     nav_match = re.search(r'<nav class="nav">.*?</nav>', source, re.S)
     if not nav_match:
@@ -364,13 +431,31 @@ def build_industry(source, date):
     text = text.replace('按估值状态与利润消化分类；默认显示低估值A股，红利质量仅在独立页签判断',
                         '点击股票查看盈利、ROE、估值与拥挤度明细')
     text = text.replace('<div class="rule"><b>红利资产筛选</b>', '<div class="rule fy-hidden"><b>红利资产筛选</b>')
-    title = "行业比较｜行业与个股评分"
     default_stocks = sum(not x.get("recentIPO") for x in data["stocks"])
-    intro = header("industry", title, "盈利 · ROE · 估值 · 拥挤度",
-                   [date + " 截面", f"{default_stocks:,} 只个股", "点击名称查看明细"], '<a class="fy-btn" href="index.html">返回总览 →</a>')
-    auto = '<div class="fy-auto-note"><span><i></i>周频更新；行业与个股点击交互已保留，TOP50 与红利筛选不展示。</span></div>'
-    subnav = '<div class="industry-subnav"><div class="wrap">' + nav + '</div></div>'
-    text = re.sub(r'<body>', '<body class="fy-source-page fy-industry-page">' + intro + auto + subnav, text, count=1)
+    if mode == "logic":
+        title = "行业比较｜评分口径与样本规则"
+        desc = "集中说明五维权重、子分计算、样本剔除、估值与拥挤度口径，以及评分的适用边界。"
+        actions = '<a class="fy-btn primary" href="industry.html">返回数据展示 →</a>'
+        chips = ["五维评分", "样本规则", "使用边界"]
+        intro = header("industry", title, desc, chips, actions)
+        auto = '<div class="fy-auto-note"><span><i></i>评分为相对比较工具；缺失子项计中性，季报持仓存在披露滞后。</span></div>'
+        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>综合分｜五维加权</b><span>盈利动能 10%＋盈利质量 20%＋估值性价比 20%＋长期底部 20%＋拥挤度安全分 30%。</span></div><div class="primer-card"><b>样本规则｜剔除失真</b><span>默认剔除小市值、上市未满一年及盈利数据完全缺失样本；次新股可切换查看但不参与默认高分统计。</span></div><div class="primer-card"><b>使用边界｜相对排序</b><span>所有子分转换为横截面分位，适合做相对比较，不应直接解释为绝对收益预测。</span></div></div>'''
+        body_class = "fy-source-page fy-industry-page fy-industry-logic"
+        text = text.replace('<section id="overview" class="page active">', '<section id="overview" class="page">', 1)
+        text = text.replace('<section id="method" class="page">', '<section id="method" class="page active">', 1)
+        subnav = ""
+    else:
+        title = "行业比较｜行业与个股评分"
+        desc = "展示行业评分、个股评分、拥挤度与解禁预警；评分公式、样本规则和数据源放入核心逻辑。"
+        actions = '<a class="fy-btn primary" href="industry-logic.html">进入核心逻辑 →</a>'
+        chips = [date + " 截面", f"{default_stocks:,} 只个股", "点击名称查看明细"]
+        intro = header("industry", title, desc, chips, actions)
+        auto = '<div class="fy-auto-note"><span><i></i>周频更新；行业与个股点击交互已保留，TOP50 与红利筛选不展示。</span></div>'
+        primer = ""
+        body_class = "fy-source-page fy-industry-page fy-industry-main"
+        nav = nav.replace('<button data-page="method">评分口径</button>', '')
+        subnav = '<div class="industry-subnav"><div class="wrap">' + nav + '</div></div>'
+    text = re.sub(r'<body>', '<body class="' + body_class + '">' + intro + auto + primer + subnav, text, count=1)
     return finish_page(text, title + "｜FYWATCH")
 
 
@@ -517,9 +602,12 @@ def main():
     write(ROOT / "national-logic.html", build_national(national, "logic", n_date))
     write(ROOT / "margin.html", build_margin(margin_template, national, "main", m_date))
     write(ROOT / "margin-logic.html", build_margin(margin_template, national, "logic", m_date))
-    write(ROOT / "fund.html", build_fund(fund_source, f_date))
-    write(ROOT / "unlock.html", build_unlock(unlock_source, u_date))
-    write(ROOT / "industry.html", build_industry(industry_source, i_date))
+    write(ROOT / "fund.html", build_fund(fund_source, f_date, "main"))
+    write(ROOT / "fund-logic.html", build_fund(fund_source, f_date, "logic"))
+    write(ROOT / "unlock.html", build_unlock(unlock_source, u_date, "main"))
+    write(ROOT / "unlock-logic.html", build_unlock(unlock_source, u_date, "logic"))
+    write(ROOT / "industry.html", build_industry(industry_source, i_date, "main"))
+    write(ROOT / "industry-logic.html", build_industry(industry_source, i_date, "logic"))
     summary = build_summary(national, margin_data, fund_data, unlock_source, industry_source)
     print(json.dumps({"status": "ok", "national": summary["national"]["date"],
                       "margin": summary["margin"]["official_date"], "fund": summary["fund"]["date"],
