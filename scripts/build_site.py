@@ -361,6 +361,10 @@ def build_fund(source, date, mode="main"):
     text = text.replace("color:v<0?'#c0392b':'#1e8449'", "color:v<0?'#1e8449':'#c0392b'", 1)
     text = tag_fund_sections(text)
     if mode == "logic":
+        text = re.sub(r'(<section class="section" data-fund-sec="4">.*?<h2>).*?(</h2>)',
+                      r'\1一、口径与使用限制\2', text, count=1, flags=re.S)
+        text = re.sub(r'(<section class="section" data-fund-sec="6">.*?<h2>).*?(</h2>)',
+                      r'\1二、事件日检验：科技指数 vs 组合实际（9月起33个事件日）\2', text, count=1, flags=re.S)
         title = "公募基金｜模型口径与事件检验"
         desc = "集中说明仓位拆分、模型拟合、样本边界与事件日检验；展示页只保留当前仓位、主动变化和行业明细。"
         actions = '<a class="fy-btn primary" href="fund.html">返回数据展示 →</a>'
@@ -370,6 +374,8 @@ def build_fund(source, date, mode="main"):
         primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>仓位拆分｜被动＋主动</b><span>整体仓位同时包含价格重估与主动变化，必须分列观察，不能把占比变化全部解释为基金买卖。</span></div><div class="primer-card"><b>模型边界｜方向而非金额</b><span>模型 R² 较低，结果代表有有效偏离记录的产品，并非规模加权的全市场无偏估计。</span></div><div class="primer-card"><b>事件检验｜β 与实际收益</b><span>大跌日少跌、大涨日少涨的不对称持续存在，说明科技暴露下降主要来自价格重估，而非集中卖出。</span></div></div>'''
         body_class = "fy-source-page fy-fund-page fy-fund-logic"
     else:
+        text = re.sub(r'(<section class="section" data-fund-sec="5">.*?<h2>).*?(</h2>)',
+                      r'\1四、Q3 末科技重仓样本：930 基准 vs 当前\2', text, count=1, flags=re.S)
         title = "公募基金｜行业仓位与科技重仓"
         desc = "展示电子＋通信当前仓位、本周主动变化、31 个行业明细，以及 Q3 末科技重仓样本的当前暴露。"
         actions = '<a class="fy-btn primary" href="fund-logic.html">进入核心逻辑 →</a>'

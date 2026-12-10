@@ -130,6 +130,10 @@ require('fy-margin-logic-only' in margin_logic and 'fy-margin-display-only' in m
         "margin display/logic ownership markers missing")
 require("第一部分｜行业仓位周报" in fund and "第二部分｜Q3末重仓科技" in fund, "fund report sections missing")
 require('data-fund-sec="4"' in fund_logic and 'data-fund-sec="6"' in fund_logic, "fund logic sections missing")
+require(">一、口径与使用限制</h2>" in fund_logic and ">二、事件日检验：科技指数 vs 组合实际（9月起33个事件日）</h2>" in fund_logic,
+        "fund logic section numbering must restart at 1")
+require(">四、Q3 末科技重仓样本：930 基准 vs 当前</h2>" in fund,
+        "fund display sections must be numbered continuously")
 require("模型 R² 较低" in fund_logic and "事件日" in fund_logic, "fund methodology and event study missing")
 for element in ["chart-month", "chart-dec", "chart-ind", "tbl-top"]:
     require(f'id="{element}"' in unlock, f"unlock element missing: {element}")
