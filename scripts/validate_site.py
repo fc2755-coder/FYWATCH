@@ -103,10 +103,23 @@ for name in ["sources/national_template.html", "sources/margin_template.html", "
 margin_source_text = (ROOT / "data/margin.js").read_text(encoding="utf-8")
 require(not INSTITUTION_PATTERN.search(margin_source_text), "institution name remains in margin data sources")
 require('<div class="label">① 宽基ETF' in national, "national standalone KPI number not reset")
-require([section_number(national, section) for section in (4, 7, 8)] == ["1", "2", "3"],
-        "national display sections must be numbered 1-3")
-require('.fy-national-main .section[data-sec="4"],.fy-national-main .section[data-sec="7"],.fy-national-main .section[data-sec="8"]' in modules_css,
+require([section_number(national, section) for section in (4, 8)] == ["1", "2"],
+        "national display sections must be numbered 1-2")
+require('.fy-national-main .section[data-sec="4"],.fy-national-main .section[data-sec="8"]' in modules_css,
         "national display section ownership mismatch")
+require('.fy-national-main .section[data-sec="7"]' not in modules_css,
+        "national two-round section must be removed from display page")
+require(section_title(national, 8) == "历史轮次｜买入结构与阶段总量",
+        "national history section title mismatch")
+require(national.count("fy-national-remove") >= 4 and '.fy-national-main .fy-national-remove' in modules_css,
+        "national history extras must be hidden")
+period_pattern = re.compile(r"^\d{4}-\d{2}-\d{2}~\d{4}-\d{2}-\d{2}$")
+for array_name in ("STRUCT", "EPI"):
+    periods = json_after(national, "var %s = " % array_name)
+    require(all(period_pattern.fullmatch(item.get("label", "")) for item in periods),
+            f"national {array_name} chart labels must be time ranges")
+    require(not any(re.search(r"流动性危机|924|关税|托底|科技失血|静默增持|政策转向", item.get("label", ""))
+                    for item in periods), f"national {array_name} chart still labels event names")
 require('.fy-national-main .section[data-sec="10"]' not in modules_css,
         "national holding-cost section must not remain in display page")
 require([section_number(logic, section) for section in (6, 10, 9)] == ["1", "2", "3"],

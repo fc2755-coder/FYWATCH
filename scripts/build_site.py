@@ -235,6 +235,63 @@ def tag_national_logic(text):
     return text
 
 
+NATIONAL_PERIODS = {
+    "crisis2024": "2024-01-01~2024-03-31",
+    "silent2024": "2024-07-01~2024-08-31",
+    "924": "2024-09-18~2024-10-11",
+    "out24q4": "2024-10-01~2024-12-31",
+    "out25q1": "2025-01-01~2025-03-31",
+    "tariff2025": "2025-04-07~2025-04-18",
+    "out25q3": "2025-07-01~2025-09-30",
+    "out26q1": "2026-01-01~2026-03-31",
+    "out26q2": "2026-04-01~2026-06-30",
+    "jul2026": "2026-07-13~2026-08-03",
+    "kc2026": "2026-07-13~2026-08-03",
+    "cur": "2026-10-12~2026-12-09",
+}
+
+
+def replace_js_period_array(text, name):
+    marker = "var %s = " % name
+    start = text.index(marker) + len(marker)
+    data, end = json.JSONDecoder().raw_decode(text[start:].lstrip())
+    offset = len(text[start:]) - len(text[start:].lstrip())
+    for item in data:
+        period = NATIONAL_PERIODS.get(item.get("key"))
+        if period:
+            item["label"] = period
+            item["range"] = period
+    replacement = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return text[:start + offset] + replacement + text[start + offset + end:]
+
+
+def simplify_national_history(text):
+    text = replace_js_period_array(text, "STRUCT")
+    text = replace_js_period_array(text, "EPI")
+    text = text.replace("data: STRUCT.map(function (r) { return r.label; })",
+                        "data: STRUCT.map(function (r) { return r.range.replace('~', '\\n~'); })", 1)
+    text = text.replace("var h = '<b>' + r.label + '</b>（' + r.range + '）<br>';",
+                        "var h = '<b>' + r.range + '</b><br>';", 1)
+    text = text.replace("data: EPI.map(function (e) { return e.label + '  ' + e.range.slice(0, 7); })",
+                        "data: EPI.map(function (e) { return e.range.replace('~', '\\n~'); })", 1)
+    text = text.replace("var h = '<b>' + e.label + '</b>（' + e.range + '，' + e.weeks + '周）<br>阶段总量：'",
+                        "var h = '<b>' + e.range + '</b>（' + e.weeks + '周）<br>阶段总量：'", 1)
+    text = text.replace('<div class="row2">\n      <div>\n        <div class="panel-title">24年以来救市事件',
+                        '<div class="row2 fy-national-remove">\n      <div>\n        <div class="panel-title">24年以来救市事件', 1)
+    text = text.replace('<div class="scrollbox" style="margin-top:14px; max-height:300px;">',
+                        '<div class="scrollbox fy-national-remove" style="margin-top:14px; max-height:300px;">', 1)
+    text = text.replace('<div class="scrollbox" style="margin-top:14px; max-height:220px;">',
+                        '<div class="scrollbox fy-national-remove" style="margin-top:14px; max-height:220px;">', 1)
+    text = text.replace('<div class="note">本周合计 ', '<div class="note fy-national-remove">本周合计 ', 1)
+    text = text.replace('买入结构对比（亿元，整轮合计按系别堆叠，与§9事件口径一致）',
+                        '买入结构对比（亿元，整轮合计按系别堆叠）', 1)
+    text = text.replace('<span class="src">24.2 300为主 · 924 全面铺开 · 25.4 300压舱石 · 26.7 均衡托底 · 26.10 哑铃</span>',
+                        '<span class="src">横轴为统计区间</span>', 1)
+    text = text.replace('<span class="src">橙=本轮进行中 · 绿=净流出季（仅26Q1/26Q2巨量撤出） · tooltip 含分段构成</span>',
+                        '<span class="src">橙=最新区间 · 绿=净流出区间 · tooltip 含分段构成</span>', 1)
+    return text
+
+
 def national_date(text):
     match = re.search(r"数据截至\s*(\d{4}-\d{2}-\d{2})", text)
     if match:
@@ -252,16 +309,18 @@ def build_national(source, mode, date):
                   '<script src="assets/echarts.min.js"></script>', text)
     if mode == "main":
         body_class = "fy-source-page fy-national-main"
-        title = "国家队｜ETF 动向与轮次结构"
-        desc = "展示宽基 ETF、汇金系 23 只品种、当前轮结构及历史轮次量级；买入行为、持仓成本与事件效应放入核心逻辑。"
+        title = "国家队｜ETF 动向与历史结构"
+        desc = "展示宽基 ETF、汇金系 23 只品种，以及按时间区间整理的买入结构与阶段总量；买入行为、持仓成本与事件效应放入核心逻辑。"
         actions = '<a class="fy-btn primary" href="national-logic.html">进入核心逻辑 →</a>'
         chips = [date + " 收盘", "ETF 日频", "23 只汇金系品种"]
         primer = ""
+        text = simplify_national_history(text)
         text = set_section_number(text, 4, 1)
-        text = set_section_number(text, 7, 2)
-        text = set_section_number(text, 8, 3)
-        text = set_section_title(text, 8, "历史轮次｜本周量级、节奏与买入结构")
-        text = text.replace("与§9事件口径一致", "与核心逻辑页事件效应口径一致", 1)
+        text = set_section_number(text, 8, 2)
+        text = set_section_title(text, 8, "历史轮次｜买入结构与阶段总量")
+        text = re.sub(r'(<div class="section" data-sec="8">.*?<div class="sec-sub">).*?(</div>)',
+                      r'\1按统计区间展示买入结构与整轮阶段总量；横轴仅标注时间区间，不标注事件名称。\2',
+                      text, count=1, flags=re.S)
     else:
         body_class = "fy-source-page fy-national-logic"
         title = "国家队｜核心逻辑与历史检验"
