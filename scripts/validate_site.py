@@ -130,6 +130,8 @@ require(section_title(logic, 6) == "买入逻辑一｜护住流动性：国家�
         "national liquidity logic title missing")
 require(section_title(logic, 10) == "买入逻辑二｜持仓成本与赎回条件",
         "national holding-cost logic title missing")
+require(logic.index('id="chart8d"') < logic.index("整体持仓成本与浮动盈亏") < logic.index('id="chart8c"'),
+        "national holding-cost flow chart must be first in section 2")
 require('.fy-national-logic .section[data-sec="7"]' not in modules_css and '.fy-national-logic .section[data-sec="8"]' not in modules_css,
         "national descriptive sections must not remain in logic page")
 require('.fy-national-logic .section[data-sec="10"]>*' not in modules_css,

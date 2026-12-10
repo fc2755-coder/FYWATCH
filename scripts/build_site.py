@@ -292,6 +292,26 @@ def simplify_national_history(text):
     return text
 
 
+def move_national_cost_flow_chart(text):
+    start, end = section_span(text, 10)
+    section = text[start:end]
+    pattern = re.compile(
+        r'\s*<div class="panel-title" style="margin-top:16px;">当日净流入（柱）× 浮盈率 r（线，右轴 %）.*?</div>\s*'
+        r'<div id="chart8d" class="chart" style="height:360px;"></div>',
+        re.S,
+    )
+    match = pattern.search(section)
+    if not match:
+        raise ValueError("national holding-cost flow chart not found")
+    block = match.group(0).strip().replace('style="margin-top:16px;"', 'style="margin-top:0;"', 1)
+    section = section[:match.start()] + section[match.end():]
+    anchor = re.search(r'<div class="sec-sub">.*?</div>', section, re.S)
+    if not anchor:
+        raise ValueError("national holding-cost section subtitle not found")
+    section = section[:anchor.end()] + "\n\n    " + block + section[anchor.end():]
+    return text[:start] + section + text[end:]
+
+
 def national_date(text):
     match = re.search(r"数据截至\s*(\d{4}-\d{2}-\d{2})", text)
     if match:
@@ -329,6 +349,7 @@ def build_national(source, mode, date):
         chips = ["买入逻辑", "赎回条件", "事件检验"]
         primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>买入逻辑一｜护住流动性</b><span>两融净卖出时汇金系逆势净买入，日度高度镜像；国家队更像流动性对手盘，而非长线方向性资金。</span></div><div class="primer-card"><b>买入逻辑二｜持仓成本</b><span>浮亏越深越买，回本后净赎回倾向上升；连续浮盈水平比 r=0 的单日阈值更有解释力。</span></div><div class="primer-card"><b>事件检验｜作用边界</b><span>汇金主要收敛尾部风险、压低波动斜率，不负责给板块定价；买入结构与后续超额没有稳定对应关系。</span></div></div>'''
         text = move_section_before(text, 10, 9)
+        text = move_national_cost_flow_chart(text)
         text = set_section_number(text, 6, 1)
         text = set_section_title(text, 6, "买入逻辑一｜护住流动性：国家队与两融高度镜像")
         text = set_section_number(text, 10, 2)
