@@ -29,6 +29,71 @@ INDUSTRY_API = "https://api.github.com/repos/fc2755-coder/SWSMUindustryCompariso
 BJT = timezone(timedelta(hours=8))
 DISCLAIMER = '<footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer>'
 
+SOURCE_REPLACEMENTS = [
+    ("兴证数据库《A股持仓明细》", "第三方持仓数据库《A股持仓明细》"),
+    ("兴证数据库", "第三方持仓数据库"),
+    ("同花顺 iFinD EDB", "第三方金融数据终端"),
+    ("同花顺iFinD", "第三方金融数据终端"),
+    ("同花顺 iFinD", "第三方金融数据终端"),
+    ("iFinD EDB", "第三方宏观数据库"),
+    ("iFinD", "第三方金融数据终端"),
+    ("Wind底层数据", "第三方底层数据"),
+    ("Wind底层", "第三方底层"),
+    ("Wind 导出版", "第三方导出版"),
+    ("Wind 限售股解禁底稿", "第三方限售股解禁底稿"),
+    ("Wind 行业口径", "第三方行业口径"),
+    ("Wind《", "第三方《"),
+    ("WIND", "第三方数据"),
+    ("Wind", "第三方数据"),
+    ("万得全A", "市场全A指数"),
+    ("万得", "第三方数据"),
+    ("橘子(juzi)", "第三方行情与资金流数据"),
+    ("橘子 juzi", "第三方行情与资金流数据"),
+    ("橘子（Wind底层）", "第三方行情与资金流数据"),
+    ("橘子两融面板", "第三方两融面板"),
+    ("橘子全A收益面板", "第三方全A收益面板"),
+    ("橘子个股行情", "第三方个股行情"),
+    ("橘子 ETF日频资金流", "第三方ETF日频资金流"),
+    ("橘子 ETF 资金流", "第三方ETF资金流"),
+    ("橘子面板", "第三方面板"),
+    ("橘子", "第三方资金流数据"),
+    ("juzi fund_get_etf_flow_daily", "第三方ETF资金流接口"),
+    ("juzi", "第三方数据接口"),
+    ("进门(Comein)", "第三方行业资金流数据"),
+    ("进门 Comein", "第三方行业资金流数据"),
+    ("进门T+1", "第三方数据T+1"),
+    ("进门 pricePerformance", "第三方行情接口"),
+    ("进门", "第三方行业资金流数据"),
+    ("Comein", "第三方行业资金流数据"),
+    ("腾讯行情接口", "公开行情接口"),
+    ("腾讯行情 qt.gtimg.cn", "公开行情接口"),
+    ("腾讯行情", "公开行情接口"),
+    ("中证数据网站", "公开数据网站"),
+    ("中证数据官网", "公开数据官网"),
+    ("中证数据", "公开担保物数据"),
+    ("同花顺", "第三方金融数据终端"),
+]
+
+
+def sanitize_source_text(text):
+    for old, new in SOURCE_REPLACEMENTS:
+        text = text.replace(old, new)
+    return text
+
+
+def sanitize_sources(text, sanitize_scripts=True):
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", text, flags=re.S | re.I)
+    for index, part in enumerate(parts):
+        lower = part[:120].lower()
+        if lower.startswith("<style"):
+            continue
+        if lower.startswith("<script"):
+            if sanitize_scripts and 'id="modeldata"' not in lower:
+                parts[index] = sanitize_source_text(part)
+            continue
+        parts[index] = sanitize_source_text(part)
+    return "".join(parts)
+
 
 def read(path):
     return Path(path).read_text(encoding="utf-8")
@@ -86,7 +151,7 @@ def finish_page(body, title):
     body = re.sub(r"<title>.*?</title>", "", body, count=1, flags=re.S)
     body = body.replace("</head>", assets_and_refresh(title) + "\n</head>", 1)
     body = body.replace("</body>", DISCLAIMER + '<script src="assets/site.js"></script>\n</body>', 1)
-    return body
+    return sanitize_sources(body)
 
 
 def tag_sections(text):
@@ -537,6 +602,7 @@ def main():
             national = read(ROOT / "sources/national_template.html")
     else:
         national = read(args.national_source)
+    national = sanitize_sources(national)
     write(ROOT / "sources/national_template.html", national)
 
     margin_repo = Path(args.margin_repo) if args.margin_repo else None
@@ -553,6 +619,7 @@ def main():
                 margin_template = read(ROOT / "sources/margin_template.html")
         else:
             margin_template = read(ROOT / "sources/margin_template.html")
+    margin_template = sanitize_sources(margin_template)
     if not (ROOT / "assets/echarts.min.js").exists():
         write(ROOT / "assets/echarts.min.js", fetch(ECHARTS_URL).decode("utf-8"))
 
@@ -560,7 +627,8 @@ def main():
     if fund_path.resolve() != (ROOT / "sources/fund_weekly.html").resolve():
         shutil.copyfile(fund_path, ROOT / "sources/fund_weekly.html")
         fund_path = ROOT / "sources/fund_weekly.html"
-    fund_source = read(fund_path)
+    fund_source = sanitize_sources(read(fund_path))
+    write(ROOT / "sources/fund_weekly.html", fund_source)
 
     if args.unlock_source:
         unlock_source = read(args.unlock_source)
@@ -572,6 +640,7 @@ def main():
             unlock_source = read(ROOT / "sources/unlock_template.html")
     else:
         unlock_source = read(ROOT / "sources/unlock_template.html")
+    unlock_source = sanitize_sources(unlock_source)
     write(ROOT / "sources/unlock_template.html", unlock_source)
 
     if args.industry_source:
@@ -586,10 +655,13 @@ def main():
             industry_source = read(ROOT / "sources/industry_template.html")
     else:
         industry_source = read(ROOT / "sources/industry_template.html")
+    industry_source = sanitize_sources(industry_source)
+    write(ROOT / "sources/industry_template.html", industry_source)
 
     # Keep a local template fallback for manual weekly-only rebuilds.
     write(ROOT / "sources/margin_template.html", margin_template)
-    margin_data = read(ROOT / "data/margin.js")
+    margin_data = sanitize_source_text(read(ROOT / "data/margin.js"))
+    write(ROOT / "data/margin.js", margin_data)
     fund_data = json_after(fund_source, "const D=")
     n_date = national_date(national)
     m_data = json_after(margin_data, "var DATA = ")

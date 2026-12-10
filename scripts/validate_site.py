@@ -42,6 +42,26 @@ def section_title(text, section):
     return re.sub(r"<.*?>", "", match.group(1)).strip() if match else None
 
 
+INSTITUTION_PATTERN = re.compile(
+    r"兴证|同花顺|iFinD|\bWind\b|\bWIND\b|万得|橘子|juzi|进门|Comein|腾讯行情|中证数据(?:网站|官网)?"
+)
+
+
+def markup_without_code(text):
+    return re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", text, flags=re.S | re.I)
+
+
+def source_attribution_hits(text):
+    markup = markup_without_code(text)
+    context = re.compile(r"数据源|来源|底稿|行情源|口径|持仓序列|数据库|终端|接口|核对|底层|发布|基准|重估")
+    hits = []
+    for match in INSTITUTION_PATTERN.finditer(markup):
+        nearby = markup[max(0, match.start() - 100):match.end() + 100]
+        if context.search(nearby):
+            hits.append(match.group(0))
+    return hits
+
+
 for name in PAGES:
     path = ROOT / name
     require(path.exists() and path.stat().st_size > 1000, f"missing or empty page: {name}")
@@ -73,6 +93,15 @@ require('id="summaryData"' in home_page, "inline summary data missing")
 require('refreshSummary();' in home_script, "immediate summary refresh missing")
 require('id="national-star50"' in home_page and 'id="national-chinext"' in home_page, "independent growth colors missing")
 modules_css = (ROOT / "assets/modules.css").read_text(encoding="utf-8")
+for name in PAGES:
+    hits = source_attribution_hits((ROOT / name).read_text(encoding="utf-8"))
+    require(not hits, f"institution name remains in data-source text of {name}: {sorted(set(hits))}")
+for name in ["sources/national_template.html", "sources/margin_template.html", "sources/fund_weekly.html",
+             "sources/unlock_template.html", "sources/industry_template.html"]:
+    hits = source_attribution_hits((ROOT / name).read_text(encoding="utf-8"))
+    require(not hits, f"institution name remains in cached source text of {name}: {sorted(set(hits))}")
+margin_source_text = (ROOT / "data/margin.js").read_text(encoding="utf-8")
+require(not INSTITUTION_PATTERN.search(margin_source_text), "institution name remains in margin data sources")
 require('<div class="label">① 宽基ETF' in national, "national standalone KPI number not reset")
 require([section_number(national, section) for section in (4, 7, 8)] == ["1", "2", "3"],
         "national display sections must be numbered 1-3")

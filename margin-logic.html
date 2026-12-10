@@ -450,7 +450,7 @@ document.getElementById('envNote').innerHTML='<b>杠杆水位</b><span>'+bold(DA
 document.getElementById('sources').innerHTML=DATA.sources.map(function(s){
  return '<div class="srcline"><b>'+s.k+'</b><span>'+esc(s.v)+'</span></div>';}).join('');
 document.getElementById('gaps').innerHTML=
- '<div class="srcline"><b>官方值</b><span>由中证数据网站 T+1 日发布，T 指交易日。</span></div>'+
+ '<div class="srcline"><b>官方值</b><span>由公开数据网站 T+1 日发布，T 指交易日。</span></div>'+
  '<div class="srcline"><b>实时推算</b><span>当日盘中两融维保比例系模型实时推算，非官方发布值，仅供参考。</span></div>'+
  '<div class="srcline"><b>已知局限</b><span>前瞻收益为收盘价口径，未计分红与交易成本。</span></div>';
 
@@ -460,7 +460,7 @@ window.addEventListener('resize',function(){Object.keys(charts).forEach(function
 </script>
 
 <script>
-/* ===== 盘中实时推算 · 官方缺口自动衔接 · 数据源 腾讯行情 qt.gtimg.cn（script 标签直连） ===== */
+/* ===== 盘中实时推算 · 官方缺口自动衔接 · 数据源 公开行情接口（script 标签直连） ===== */
 (function(){
   var M = DATA.model, S = DATA.series, K = DATA.kpi;
   var N = S.dates.length;
@@ -507,7 +507,7 @@ window.addEventListener('resize',function(){Object.keys(charts).forEach(function
       kv('<span style="color:#d93025;font-weight:700">距290%市场过热线</span>', '<span style="color:#d93025;font-weight:700">低' + (290-wb).toFixed(2) + '个百分点</span>') +
       kv('<span style="color:#d93025;font-weight:700">距230%市场底部线</span>', '<span style="color:#d93025;font-weight:700">高' + (wb-230).toFixed(2) + '个百分点</span>') +
       kv('推算模型', 'Δ市场两融平均维持担保比例(%) = ' + M.alpha_250.toFixed(4) + ' + ' + M.beta_250.toFixed(4) + ' × 中证全指日涨跌幅(%)') +
-      kv('数据来源', '中证数据 · 同花顺 · 腾讯行情 https://qt.gtimg.cn/q=sh000985,sh000001');
+      kv('数据来源', '公开担保物数据 · 第三方金融数据终端 · 公开行情接口 https://qt.gtimg.cn/q=sh000985,sh000001');
     var h = document.getElementById('estHint');
     if (h) h.textContent = (inT ? '盘中实时推算' : '实时行情推算') +
       ' · 官方值待 T+1 发布' + (cb.gap > 1 ? ' · 官方数据滞后' : '');
