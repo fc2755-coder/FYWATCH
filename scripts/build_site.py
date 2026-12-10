@@ -651,8 +651,15 @@ def main():
 
     if args.industry_source:
         industry_source = read(args.industry_source)
+        source_name = Path(args.industry_source).name
+        meta_path = ROOT / "sources/industry_meta.json"
+        if source_name == "industry_template.html" and meta_path.exists():
+            try:
+                source_name = json.loads(read(meta_path)).get("filename") or source_name
+            except (ValueError, TypeError):
+                pass
         write(ROOT / "sources/industry_template.html", industry_source)
-        write(ROOT / "sources/industry_meta.json", json.dumps({"asof": industry_data(industry_source)["asof"], "filename": Path(args.industry_source).name}, ensure_ascii=False, indent=2) + "\n")
+        write(meta_path, json.dumps({"asof": industry_data(industry_source)["asof"], "filename": source_name}, ensure_ascii=False, indent=2) + "\n")
     elif args.fetch:
         try:
             industry_source = fetch_industry_latest()
