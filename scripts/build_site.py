@@ -296,6 +296,10 @@ def simplify_national_history(text):
                         "data: EPI.map(function (e) { return e.range.replace('~', '\\n~'); })", 1)
     text = text.replace("var h = '<b>' + e.label + '</b>（' + e.range + '，' + e.weeks + '周）<br>阶段总量：'",
                         "var h = '<b>' + e.range + '</b>（' + e.weeks + '周）<br>阶段总量：'", 1)
+    text = text.replace('<div id="chart6b" class="chart" style="height:390px;"></div>',
+                        '<div id="chart6b" class="chart" style="height:460px;"></div>', 1)
+    text = text.replace('grid: { left: 56, right: 24, top: 34, bottom: 30 }',
+                        'grid: { left: 56, right: 24, top: 72, bottom: 30 }', 1)
     text = text.replace('<div class="row2">\n      <div>\n        <div class="panel-title">24年以来救市事件',
                         '<div class="row2 fy-national-remove">\n      <div>\n        <div class="panel-title">24年以来救市事件', 1)
     text = text.replace('<div class="scrollbox" style="margin-top:14px; max-height:300px;">',
@@ -309,6 +313,39 @@ def simplify_national_history(text):
                         '<span class="src">横轴为统计区间</span>', 1)
     text = text.replace('<span class="src">橙=本轮进行中 · 绿=净流出季（仅26Q1/26Q2巨量撤出） · tooltip 含分段构成</span>',
                         '<span class="src">橙=最新区间 · 绿=净流出区间 · tooltip 含分段构成</span>', 1)
+    return text
+
+
+def rebase_national_cumulative(text):
+    totals = {}
+    for prefix in ("EF", "HJ"):
+        dates = json_after(text, "var %s_DATES = " % prefix)
+        daily = json_after(text, "var %s_DAILY = " % prefix)
+        start = dates.index("07-01")
+        dates = dates[start:]
+        daily = daily[start:]
+        cumulative = []
+        total = 0.0
+        for value in daily:
+            total += value
+            cumulative.append(round(total, 2))
+        text = replace_json_value(text, "var %s_DATES = " % prefix, dates)
+        text = replace_json_value(text, "var %s_DAILY = " % prefix, daily)
+        text = replace_json_value(text, "var %s_CUM = " % prefix, cumulative)
+        totals[prefix] = cumulative[-1]
+    text = text.replace("全市场股票型ETF · 单日净流入与累计（亿元）",
+                        "全市场股票型ETF · 单日净流入与7月以来累计（亿元）", 1)
+    text = text.replace("汇金系合计 · 单日净流入与累计（亿元）",
+                        "汇金系合计 · 单日净流入与7月以来累计（亿元）", 1)
+    text = text.replace("2026-06-01 ~ 12-09", "2026-07-01 ~ 12-09")
+    text = text.replace("legend: { data: ['单日净流入', '累计净流入'] }",
+                        "legend: { data: ['单日净流入', '7月以来累计'] }")
+    text = text.replace("{ name: '累计净流入', type: 'line', yAxisIndex: 1, data: EF_CUM",
+                        "{ name: '7月以来累计', type: 'line', yAxisIndex: 1, data: EF_CUM", 1)
+    text = text.replace("{ name: '累计净流入', type: 'line', yAxisIndex: 1, data: HJ_CUM",
+                        "{ name: '7月以来累计', type: 'line', yAxisIndex: 1, data: HJ_CUM", 1)
+    text = re.sub(r'6月以来累计净流入 \+[\d,]+亿',
+                  "7月以来累计净流入 +%s亿" % format(round(totals["EF"]), ","), text, count=1)
     return text
 
 
@@ -363,6 +400,7 @@ def build_national(source, mode, date):
         actions = '<a class="fy-btn primary" href="national-logic.html">进入核心逻辑 →</a>'
         chips = [date + " 收盘", "ETF 日频", "23 只汇金系品种"]
         primer = ""
+        text = rebase_national_cumulative(text)
         text = simplify_national_history(text)
         text = set_section_number(text, 4, 1)
         text = set_section_number(text, 8, 2)

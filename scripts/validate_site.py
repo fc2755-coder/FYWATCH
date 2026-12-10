@@ -127,6 +127,18 @@ for array_name in ("STRUCT", "EPI"):
             f"national {array_name} chart labels must be time ranges")
     require(not any(re.search(r"流动性危机|924|关税|托底|科技失血|静默增持|政策转向", item.get("label", ""))
                     for item in periods), f"national {array_name} chart still labels event names")
+for prefix in ("EF", "HJ"):
+    dates = json_after(national, "var %s_DATES = " % prefix)
+    daily = json_after(national, "var %s_DAILY = " % prefix)
+    cumulative = json_after(national, "var %s_CUM = " % prefix)
+    require(dates and dates[0] == "07-01" and len(dates) == len(daily) == len(cumulative),
+            f"national {prefix} cumulative chart must start on 07-01")
+    require(abs(cumulative[-1] - sum(daily)) < 0.02 and abs(cumulative[0] - daily[0]) < 0.02,
+            f"national {prefix} cumulative series must be recalculated from 07-01")
+require("单日净流入与7月以来累计" in national and "7月以来累计净流入" in national,
+        "national cumulative chart titles and note must use the July base")
+require('id="chart6b" class="chart" style="height:460px;"' in national and "top: 72, bottom: 30" in national,
+        "national structure chart needs more top space")
 require('.fy-national-main .section[data-sec="10"]' not in modules_css,
         "national holding-cost section must not remain in display page")
 require([section_number(logic, section) for section in (6, 10)] == ["1", "2"],
