@@ -312,6 +312,15 @@ def move_national_cost_flow_chart(text):
     return text[:start] + section + text[end:]
 
 
+def remove_national_cost_note(text):
+    start, end = section_span(text, 10)
+    section = text[start:end]
+    section, count = re.subn(r'\s*<div class="note fy-logic-only"><b>结论</b>.*?</div>', '', section, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError("national holding-cost conclusion note not found")
+    return text[:start] + section + text[end:]
+
+
 def national_date(text):
     match = re.search(r"数据截至\s*(\d{4}-\d{2}-\d{2})", text)
     if match:
@@ -343,19 +352,18 @@ def build_national(source, mode, date):
                       text, count=1, flags=re.S)
     else:
         body_class = "fy-source-page fy-national-logic"
-        title = "国家队｜核心逻辑与历史检验"
-        desc = "解释两类买入行为：护住流动性，以及持仓成本与赎回条件；事件研究用于检验汇金买入后的市场效应与识别边界。"
+        title = "国家队｜核心逻辑与赎回条件"
+        desc = "解释两类买入行为：护住流动性，以及持仓成本与赎回条件；数据展示页保留当前动向与历史结构。"
         actions = '<a class="fy-btn primary" href="national.html">返回数据展示 →</a>'
-        chips = ["买入逻辑", "赎回条件", "事件检验"]
-        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>买入逻辑一｜护住流动性</b><span>两融净卖出时汇金系逆势净买入，日度高度镜像；国家队更像流动性对手盘，而非长线方向性资金。</span></div><div class="primer-card"><b>买入逻辑二｜持仓成本</b><span>浮亏越深越买，回本后净赎回倾向上升；连续浮盈水平比 r=0 的单日阈值更有解释力。</span></div><div class="primer-card"><b>事件检验｜作用边界</b><span>汇金主要收敛尾部风险、压低波动斜率，不负责给板块定价；买入结构与后续超额没有稳定对应关系。</span></div></div>'''
+        chips = ["买入逻辑", "持仓成本", "赎回条件"]
+        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>买入逻辑一｜护住流动性</b><span>两融净卖出时汇金系逆势净买入，日度高度镜像；国家队更像流动性对手盘，而非长线方向性资金。</span></div><div class="primer-card"><b>买入逻辑二｜持仓成本</b><span>浮亏越深越买，回本后净赎回倾向上升；连续浮盈水平比 r=0 的单日阈值更有解释力。</span></div></div>'''
         text = move_section_before(text, 10, 9)
         text = move_national_cost_flow_chart(text)
+        text = remove_national_cost_note(text)
         text = set_section_number(text, 6, 1)
         text = set_section_title(text, 6, "买入逻辑一｜护住流动性：国家队与两融高度镜像")
         text = set_section_number(text, 10, 2)
         text = set_section_title(text, 10, "买入逻辑二｜持仓成本与赎回条件")
-        text = set_section_number(text, 9, 3)
-        text = set_section_title(text, 9, "事件检验｜汇金救市后的市场效应与边界")
         text = text.replace("与 §8 的 MCP 双向轧差口径差约 5-8%", "与数据展示页历史轮次的 MCP 双向轧差口径差约 5-8%", 1)
         text = text.replace("与 §4/§7/§8 资金流口径同源", "与数据展示页的宽基 ETF、轮次结构资金流口径同源", 1)
         text = text.replace("①②须结合 §1/§3/§4 与外围市场判断", "①②须结合市场宽度、两融、宽基 ETF 与外围市场判断", 1)

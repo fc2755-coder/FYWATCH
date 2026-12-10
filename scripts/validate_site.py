@@ -122,18 +122,21 @@ for array_name in ("STRUCT", "EPI"):
                     for item in periods), f"national {array_name} chart still labels event names")
 require('.fy-national-main .section[data-sec="10"]' not in modules_css,
         "national holding-cost section must not remain in display page")
-require([section_number(logic, section) for section in (6, 10, 9)] == ["1", "2", "3"],
-        "national logic sections must be numbered 1-3")
-require(logic.index('data-sec="6"') < logic.index('data-sec="10"') < logic.index('data-sec="9"'),
-        "national logic section order must be liquidity, holding cost, event study")
+require([section_number(logic, section) for section in (6, 10)] == ["1", "2"],
+        "national logic sections must be numbered 1-2")
+require(logic.index('data-sec="6"') < logic.index('data-sec="10"'),
+        "national logic section order must be liquidity, holding cost")
 require(section_title(logic, 6) == "买入逻辑一｜护住流动性：国家队与两融高度镜像",
         "national liquidity logic title missing")
 require(section_title(logic, 10) == "买入逻辑二｜持仓成本与赎回条件",
         "national holding-cost logic title missing")
 require(logic.index('id="chart8d"') < logic.index("整体持仓成本与浮动盈亏") < logic.index('id="chart8c"'),
         "national holding-cost flow chart must be first in section 2")
-require('.fy-national-logic .section[data-sec="7"]' not in modules_css and '.fy-national-logic .section[data-sec="8"]' not in modules_css,
-        "national descriptive sections must not remain in logic page")
+require('<div class="note fy-logic-only"><b>结论</b>' not in logic,
+        "national holding-cost conclusion note must be removed")
+require('.fy-national-logic .section[data-sec="7"]' not in modules_css and '.fy-national-logic .section[data-sec="8"]' not in modules_css
+        and '.fy-national-logic .section[data-sec="9"]' not in modules_css,
+        "national descriptive and event sections must not remain in logic page")
 require('.fy-national-logic .section[data-sec="10"]>*' not in modules_css,
         "national holding-cost content must be fully visible in logic page")
 require(section_number(margin, 3) == "1", "margin supplementary section must be numbered 1")
