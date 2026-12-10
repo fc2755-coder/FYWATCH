@@ -15,7 +15,7 @@
     text('national-hs300',sign(n.hs300_return_pct,2)+'%');color('national-hs300',n.hs300_return_pct);
     text('national-star50',sign(n.star50_return_pct,2)+'%');color('national-star50',n.star50_return_pct);
     text('national-chinext',sign(n.chinext_return_pct,2)+'%');color('national-chinext',n.chinext_return_pct);
-    text('margin-date','官方 '+(m.official_date||'—'));
+    text('margin-date','推算 '+((m.estimate_at||'').slice(0,10)||'—'));
     text('margin-balance',m.balance_yi?num(m.balance_yi/10000,3)+' 万亿':'—');
     text('margin-to-290',typeof m.estimate_wb==='number'?num(290-m.estimate_wb,2)+' pp':'—');color('margin-to-290',290-m.estimate_wb);
     text('margin-to-230',typeof m.estimate_wb==='number'?num(m.estimate_wb-230,2)+' pp':'—');color('margin-to-230',m.estimate_wb-230);
@@ -55,6 +55,7 @@
         var ret=(price/prev-1)*100,dw=M.alpha_250+M.beta_250*ret,wb=baseLive+dw;
         text('margin-estimate-static',num(wb,2)+'%');text('margin-model-delta',sign(dw,2)+' pp');color('margin-model-delta',dw);
         text('margin-estimate-date','行情 '+ts.slice(8,10)+':'+ts.slice(10,12)+':'+ts.slice(12,14)+' · 模型推算');
+        text('margin-date','推算 '+ts.slice(0,4)+'-'+ts.slice(4,6)+'-'+ts.slice(6,8));
         text('margin-to-290',num(290-wb,2)+' pp');color('margin-to-290',290-wb);
         text('margin-to-230',num(wb-230,2)+' pp');color('margin-to-230',wb-230);
       }catch(e){text('margin-estimate-date','行情连接待重试 · 显示最近快照')}

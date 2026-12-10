@@ -146,6 +146,14 @@ require('.fy-margin-main #tabs' in modules_css and '.fy-margin-main #p1' in modu
         "margin logic tabs must be hidden from display page")
 require('fy-margin-logic-only' in margin_logic and 'fy-margin-display-only' in margin_logic,
         "margin display/logic ownership markers missing")
+require(margin_logic.count("fy-margin-remove") >= 4 and '.fy-margin-logic .fy-margin-remove' in modules_css,
+        "margin robustness and leverage-environment blocks must be hidden")
+require("推算 " in home_script and "ts.slice(0,4)+'-'+ts.slice(4,6)+'-'+ts.slice(6,8)" in home_script,
+        "overview margin date must follow the latest model estimate")
+require("1. 样本：双创与港股解禁事件" in unlock_logic and "解禁事件底稿" not in unlock_logic,
+        "unlock methodology note must be concise")
+require("假设 930 后不交易，仅按行业指数涨跌重估" in fund_logic and "用4,895个有效去重产品" not in fund_logic,
+        "fund methodology note must be concise")
 require("第一部分｜行业仓位周报" in fund and "第二部分｜Q3末重仓科技" in fund, "fund report sections missing")
 require('data-fund-sec="4"' in fund_logic and 'data-fund-sec="6"' in fund_logic, "fund logic sections missing")
 require(">一、口径与使用限制</h2>" in fund_logic and ">二、事件日检验：科技指数 vs 组合实际（9月起33个事件日）</h2>" in fund_logic,
@@ -155,7 +163,7 @@ require(">四、Q3 末科技重仓样本：930 基准 vs 当前</h2>" in fund,
 require("模型 R² 较低" in fund_logic and "事件日" in fund_logic, "fund methodology and event study missing")
 for element in ["chart-month", "chart-dec", "chart-ind", "tbl-top"]:
     require(f'id="{element}"' in unlock, f"unlock element missing: {element}")
-require("70 起" not in unlock and "unlock-event-chart" not in unlock,
+require("unlock-history" not in unlock and "unlock-event-chart" not in unlock,
         "unlock history study must not remain in display page")
 require("70 起" in unlock_logic and "+22.5%" in unlock_logic and "-4.1%" in unlock_logic,
         "unlock history study missing from logic page")
@@ -169,6 +177,8 @@ require('id="method" class="page active"' in industry_logic and "综合分＝盈
         "industry scoring methodology missing from logic page")
 
 margin_data = json_after((ROOT / "data/margin.js").read_text(encoding="utf-8"), "var DATA = ")
+require([item.get("k") for item in margin_data.get("sources", [])] == ["官方值", "实时推算", "前瞻收益", "阈值"],
+        "margin methodology sources must be concise")
 series = margin_data["series"]
 require(len(series["dates"]) == len(series["wb"]) == len(series["csi"]), "margin series length mismatch")
 require(series["dates"][-1] == margin_data["kpi"]["official_date"], "margin official date mismatch")

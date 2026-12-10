@@ -75,6 +75,14 @@ SOURCE_REPLACEMENTS = [
 ]
 
 
+def replace_json_value(text, marker, value):
+    start = text.index(marker) + len(marker)
+    offset = len(text[start:]) - len(text[start:].lstrip())
+    _, end = json.JSONDecoder().raw_decode(text[start + offset:])
+    replacement = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return text[:start + offset] + replacement + text[start + offset + end:]
+
+
 def sanitize_source_text(text):
     for old, new in SOURCE_REPLACEMENTS:
         text = text.replace(old, new)
@@ -364,6 +372,9 @@ def build_national(source, mode, date):
         text = set_section_title(text, 6, "买入逻辑一｜护住流动性：国家队与两融高度镜像")
         text = set_section_number(text, 10, 2)
         text = set_section_title(text, 10, "买入逻辑二｜持仓成本与赎回条件")
+        text = re.sub(r'(<div class="section" data-sec="10">.*?<div class="sec-sub">).*?(</div>)',
+                      r'\1净额法：浮盈＝期末市值－累计净投入，资金加权收益率＝期末市值/累计净投入－1；区间 2026-07-01~2026-12-09，23 只汇金系 ETF。净流入为全市场申赎代理变量，真实账户成本不可得。\2',
+                      text, count=1, flags=re.S)
         text = text.replace("与 §8 的 MCP 双向轧差口径差约 5-8%", "与数据展示页历史轮次的 MCP 双向轧差口径差约 5-8%", 1)
         text = text.replace("与 §4/§7/§8 资金流口径同源", "与数据展示页的宽基 ETF、轮次结构资金流口径同源", 1)
         text = text.replace("①②须结合 §1/§3/§4 与外围市场判断", "①②须结合市场宽度、两融、宽基 ETF 与外围市场判断", 1)
@@ -391,11 +402,15 @@ def transform_margin_common(source, mode, date):
     text = text.replace('<div class="card"><h3>最近 60 个交易日明细</h3>',
                         '<div class="card fy-margin-display-only"><h3>最近 60 个交易日明细</h3>', 1)
     text = text.replace('<div class="card"><h3>口径与来源</h3>',
-                        '<div class="card fy-margin-logic-only"><h3>口径与来源</h3>', 1)
+                        '<div class="card fy-margin-logic-only"><h3>口径与边界</h3>', 1)
     text = text.replace('<div class="card"><h3>数据状态与缺口披露</h3>',
-                        '<div class="card fy-margin-logic-only"><h3>数据状态与缺口披露</h3>', 1)
+                        '<div class="card fy-margin-logic-only fy-margin-remove"><h3>数据状态与缺口披露</h3>', 1)
     text = text.replace('<div class="card"><h3>每日更新</h3>',
-                        '<div class="card fy-margin-logic-only"><h3>每日更新</h3>', 1)
+                        '<div class="card fy-margin-logic-only fy-margin-remove"><h3>每日更新</h3>', 1)
+    text = text.replace('<div class="card"><h3>稳健性：分阶段 Q1→Q5</h3>',
+                        '<div class="card fy-margin-remove"><h3>稳健性：分阶段 Q1→Q5</h3>', 1)
+    text = text.replace('<div class="card"><h3>当前杠杆环境</h3>',
+                        '<div class="card fy-margin-remove"><h3>当前杠杆环境</h3>', 1)
     if mode == "logic":
         text = move_div_after(text, '<div class="panel on" id="p0">', '<div class="panel" id="p3">')
         title = "两融｜阈值信号与前瞻检验"
@@ -453,6 +468,13 @@ def build_fund(source, date, mode="main"):
                       r'\1一、口径与使用限制\2', text, count=1, flags=re.S)
         text = re.sub(r'(<section class="section" data-fund-sec="6">.*?<h2>).*?(</h2>)',
                       r'\1二、事件日检验：科技指数 vs 组合实际（9月起33个事件日）\2', text, count=1, flags=re.S)
+        text = re.sub(r'(<section class="section" data-fund-sec="4">.*?<div class="grid g4">).*?(</section>)',
+                      lambda match: match.group(1) +
+                      '<div class="card"><h3>被动仓位</h3><div class="small muted">假设 930 后不交易，仅按行业指数涨跌重估。</div></div>'
+                      '<div class="card"><h3>主动变化</h3><div class="small muted">拟合产品实际与估算收益差；周变化包含模型重估影响。</div></div>'
+                      '<div class="card"><h3>整体与超配</h3><div class="small muted">整体仓位＝被动仓位＋主动变化；超配＝整体仓位－基准权重。</div></div>'
+                      '<div class="card"><h3>使用边界</h3><div class="small muted">基于 Q3 前十大重仓，不含非重仓、港股与申赎；模型 R² 较低，小幅变化不宜过度解读。</div></div></div>' +
+                      match.group(2), text, count=1, flags=re.S)
         title = "公募基金｜模型口径与事件检验"
         desc = "集中说明仓位拆分、模型拟合、样本边界与事件日检验；展示页只保留当前仓位、主动变化和行业明细。"
         actions = '<a class="fy-btn primary" href="fund.html">返回数据展示 →</a>'
@@ -524,6 +546,12 @@ def build_unlock(source, date, mode="main"):
                   f'4. 2027-07 解禁 {july:,.0f} 亿元，其中长鑫科技一笔 {cx[7]:,.0f} 亿元（占全区间 {cx[8]:.1f}%），单月数据对单一事件高度敏感；2027-12 合计约 {december27:,.0f} 亿元，大普微-UW 为 {dp[7]:,.0f} 亿元。<br>', text, count=1, flags=re.S)
     verify = ('<br>    7. <b>同花顺交叉核对（2026-12-09）</b>：摩尔线程-U（688795.SH）、百奥赛图（688796.SH）、国际复材（301526.SZ）的解禁日期、数量、股份类型及收盘价均一致；长鑫科技（688825.SH）2027-07 事件暂未获同花顺事件库返回，沿用 Wind 底稿。')
     text = text.replace('混合排序按 1 港元 ≈ 0.92 人民币近似折算。', '混合排序按 1 港元 ≈ 0.92 人民币近似折算。' + verify, 1)
+    concise_foot = ('<div class="foot"><b>口径与数据说明</b><br>'
+                    '1. 样本：双创与港股解禁事件，统计区间 2026-11-30~2027-12-31；历史检验为独立 70 起案例。<br>'
+                    f'2. 金额：解禁数量 × {date} 收盘价；港股按港元，混合排序按 1 港元 ≈ 0.92 人民币。<br>'
+                    '3. 更新：事件日历与收盘价重估日频；历史案例不与未来日历混算。<br>'
+                    '4. 边界：剔除改期重复项；个别远期事件未获第三方事件库返回，沿用原底稿。</div>')
+    text = re.sub(r'<div class="foot">.*?</div>', concise_foot, text, count=1, flags=re.S)
     if mode == "logic":
         title = "解禁｜历史检验与口径"
         desc = "用 70 起历史案例检验解禁前后收益与强弱市差异，并集中说明样本口径、重估方法、数据来源和识别边界。"
@@ -762,6 +790,12 @@ def main():
     # Keep a local template fallback for manual weekly-only rebuilds.
     write(ROOT / "sources/margin_template.html", margin_template)
     margin_data = sanitize_source_text(read(ROOT / "data/margin.js"))
+    margin_data = replace_json_value(margin_data, '"sources":', [
+        {"k": "官方值", "v": "T+1 发布，日频。"},
+        {"k": "实时推算", "v": "盘中模型值，非官方发布值。"},
+        {"k": "前瞻收益", "v": "信号触发后 20 / 60 个交易日中证全指收盘收益，未计分红与交易成本。"},
+        {"k": "阈值", "v": "230 / 290 为经验阈值，需结合事件检验。"},
+    ])
     write(ROOT / "data/margin.js", margin_data)
     fund_data = json_after(fund_source, "const D=")
     n_date = national_date(national)
