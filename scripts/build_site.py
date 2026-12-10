@@ -574,6 +574,13 @@ def build_fund(source, date, mode="main"):
     text = re.sub(r'\s*data-pnid-children="[^"]*"', '', text)
     text = re.sub(r'<!--pnid:[^>]*-->', '', text)
     text = text.replace("color:v<0?'#c0392b':'#1e8449'", "color:v<0?'#1e8449':'#c0392b'", 1)
+    summary = json_after(source, "const D=")["summary"]
+    week_class = "up" if summary["ec_week_total"] > 0 else "down"
+    active_class = "up" if summary["ec_week_active"] > 0 else "down"
+    text = re.sub(r'<div class="value [^"]*" id="kWeek">',
+                  '<div class="value %s" id="kWeek">' % week_class, text, count=1)
+    text = re.sub(r'<div class="value [^"]*" id="kActive">',
+                  '<div class="value %s" id="kActive">' % active_class, text, count=1)
     text = tag_fund_sections(text)
     if mode == "logic":
         text = re.sub(r'(<section class="section" data-fund-sec="4">.*?<h2>).*?(</h2>)',
