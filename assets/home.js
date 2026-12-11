@@ -31,7 +31,7 @@
     text('fund-cohort',num(f.cohort_ec_current,2)+'%');
     ranking('fund-buy-top3',f.active_buy_top3);ranking('fund-sell-top3',f.active_sell_top3);
     text('unlock-date',u.date||'—');text('unlock-next-name',u.next_name||'—');
-    text('unlock-next-detail',u.next_amount?num(u.next_amount,1)+' 亿 · '+u.next_date+' 解禁':'最近一笔 ≥100 亿元解禁');
+    text('unlock-next-detail',u.next_amount?num(u.next_amount,1)+' 亿 · '+u.next_date+' 解禁':'未来最近一笔 ≥100 亿元解禁');
     text('unlock-dec',u.dec_total?Number(u.dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
     text('unlock-total',u.total?Number(u.total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿':'—');
     text('unlock-hk',u.hk_dec_total?Number(u.hk_dec_total).toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿港元':'—');

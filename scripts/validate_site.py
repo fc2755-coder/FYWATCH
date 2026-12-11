@@ -98,6 +98,15 @@ industry_logic = (ROOT / "industry-logic.html").read_text(encoding="utf-8")
 home_page = (ROOT / "index.html").read_text(encoding="utf-8")
 home_script = (ROOT / "assets/home.js").read_text(encoding="utf-8")
 require('id="summaryData"' in home_page, "inline summary data missing")
+import datetime
+summary_data = json.loads((ROOT / "data/summary.json").read_text(encoding="utf-8"))
+unlock_next = summary_data["unlock"]
+require(unlock_next.get("next_date") and unlock_next["next_date"] >= datetime.date.today().isoformat(),
+        "overview unlock next event must be in the future")
+require((unlock_next.get("next_amount") or 0) >= 100,
+        "overview unlock next event must be at least 100 billion")
+require("未来最近一笔 ≥100 亿元解禁" in home_page and "未来最近一笔 ≥100 亿元解禁" in home_script,
+        "overview unlock card must label the upcoming event")
 require("hero-tags" not in home_page, "overview hero module tags must be removed")
 require("国家队盘中收益率" in home_page and "两融盘中平均维保比例" in home_page,
         "overview refresh rows must include national returns and full margin label")

@@ -839,8 +839,10 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
                         key=lambda x: x["week_active"])
     unlock = json_after(unlock_source, "const D =")
     unlock_hk = json_after(unlock_source, "const HK =")
-    next_unlock = next((x for x in sorted(unlock["top"], key=lambda r: r[0])
-                        if x[0] >= unlock["cutoff"] and x[7] >= 100), None)
+    # 总览"下一笔"取未来（不早于构建当日）最近的 ≥100 亿元解禁；同日多笔取金额最大者。
+    today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+    upcoming = [x for x in unlock["top"] if x[0] >= today and x[7] >= 100]
+    next_unlock = min(upcoming, key=lambda r: (r[0], -r[7])) if upcoming else None
     industry = industry_data(industry_source)
     l1_ranked = sorted((x for x in industry["industries"] if x["level"] == "L1"),
                        key=lambda x: x["totalScore"], reverse=True)
