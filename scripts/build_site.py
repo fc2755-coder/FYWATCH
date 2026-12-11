@@ -271,13 +271,15 @@ NATIONAL_PERIODS = {
 }
 
 
-def replace_js_period_array(text, name):
+def replace_js_period_array(text, name, date=None):
     marker = "var %s = " % name
     start = text.index(marker) + len(marker)
     data, end = json.JSONDecoder().raw_decode(text[start:].lstrip())
     offset = len(text[start:]) - len(text[start:].lstrip())
     for item in data:
         period = NATIONAL_PERIODS.get(item.get("key"))
+        if item.get("key") == "cur" and date:
+            period = "2026-10-12~" + date
         if period:
             item["label"] = period
             item["range"] = period
@@ -285,9 +287,9 @@ def replace_js_period_array(text, name):
     return text[:start + offset] + replacement + text[start + offset + end:]
 
 
-def simplify_national_history(text):
-    text = replace_js_period_array(text, "STRUCT")
-    text = replace_js_period_array(text, "EPI")
+def simplify_national_history(text, date=None):
+    text = replace_js_period_array(text, "STRUCT", date)
+    text = replace_js_period_array(text, "EPI", date)
     text = text.replace("data: STRUCT.map(function (r) { return r.label; })",
                         "data: STRUCT.map(function (r) { return r.range.replace('~', '\\n~'); })", 1)
     text = text.replace("var h = '<b>' + r.label + '</b>（' + r.range + '）<br>';",
@@ -377,6 +379,37 @@ def build_national_summary_card(text):
     return text[:start] + card + text[end:]
 
 
+def national_july_totals(text):
+    totals = {}
+    for prefix in ("EF", "HJ"):
+        dates = json_after(text, "var %s_DATES = " % prefix)
+        daily = json_after(text, "var %s_DAILY = " % prefix)
+        start = dates.index("07-01")
+        totals[prefix] = round(sum(daily[start:]), 2)
+    return totals
+
+
+def unify_national_july_base(text):
+    totals = national_july_totals(text)
+    ef = format(round(totals["EF"]), ",")
+    hj = format(round(totals["HJ"]), ",")
+    text, count = re.subn(r'ETF配置盘仍处6月以来累计峰值（\+[\d,]+亿）',
+                          'ETF配置盘仍处7月以来累计峰值（+%s亿）' % ef, text)
+    if count < 1:
+        raise ValueError("national ETF configuration note not found")
+    text = re.sub(r'6月以来累计净流入 \+[\d,]+亿', '7月以来累计净流入 +%s亿' % ef, text)
+    text = re.sub(r'7月以来累计净流入 \+[\d,]+亿(仍是本轮最重要边际买盘)',
+                  r'7月以来累计净流入规模\1', text)
+    text, count = re.subn(r'（6月以来累计约 [\d,]+ 亿）', '（7月以来累计约 %s 亿）' % hj, text)
+    if count < 1:
+        raise ValueError("national Huijin flow cross-reference not found")
+    text = text.replace("但本节为 7/1 起的筹码成本口径，两者不可直接互比",
+                        "但本节为筹码成本口径（净额法），两者不可直接互比", 1)
+    text = text.replace("标的范围与统计起点不同，不可直接互比或加总",
+                        "口径不同（净额法成本 vs 申赎净流入），不可直接互比或加总", 1)
+    return text
+
+
 def rebase_national_cumulative(text):
     totals = {}
     for prefix in ("EF", "HJ"):
@@ -457,6 +490,7 @@ def build_national(source, mode, date):
                         '<div class="kpi fy-kpi-etf">\n      <div class="label">① 宽基ETF', 1)
     text = re.sub(r'<script src="https://cdn\.jsdelivr\.net/npm/echarts@5/dist/echarts\.min\.js"></script>',
                   '<script src="assets/echarts.min.js"></script>', text)
+    text = unify_national_july_base(text)
     if mode == "main":
         body_class = "fy-source-page fy-national-main"
         title = "国家队｜ETF 动向与历史结构"
@@ -466,7 +500,7 @@ def build_national(source, mode, date):
         primer = ""
         text = rebase_national_cumulative(text)
         text = build_national_summary_card(text)
-        text = simplify_national_history(text)
+        text = simplify_national_history(text, date)
         text = set_section_number(text, 4, 1)
         text = set_section_number(text, 8, 2)
         text = set_section_title(text, 8, "历史轮次｜买入结构与阶段总量")
@@ -488,7 +522,7 @@ def build_national(source, mode, date):
         text = set_section_number(text, 10, 2)
         text = set_section_title(text, 10, "买入逻辑二｜持仓成本与赎回条件")
         text = re.sub(r'(<div class="section" data-sec="10">.*?<div class="sec-sub">).*?(</div>)',
-                      r'\1净额法：浮盈＝期末市值－累计净投入，资金加权收益率＝期末市值/累计净投入－1；区间 2026-07-01~2026-12-09，23 只汇金系 ETF。净流入为全市场申赎代理变量，真实账户成本不可得。\2',
+                      r'\1净额法：浮盈＝期末市值－累计净投入，资金加权收益率＝期末市值/累计净投入－1；区间 2026-07-01~' + date + r'，23 只汇金系 ETF。净流入为全市场申赎代理变量，真实账户成本不可得。\2',
                       text, count=1, flags=re.S)
         text = text.replace("与 §8 的 MCP 双向轧差口径差约 5-8%", "与数据展示页历史轮次的 MCP 双向轧差口径差约 5-8%", 1)
         text = text.replace("与 §4/§7/§8 资金流口径同源", "与数据展示页的宽基 ETF、轮次结构资金流口径同源", 1)

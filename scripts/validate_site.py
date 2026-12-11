@@ -165,6 +165,15 @@ require(len(re.findall(r"2026-07-01 ~ \d{2}-\d{2}", national)) == 2,
         "national cumulative panels must label the July base range")
 require(len(re.findall(r"2026-06-01 ~ \d{2}-\d{2}", national)) == 2,
         "national concentration chart and its note must keep the June range")
+require("6月以来累计" not in national and "6月以来累计" not in logic,
+        "national pages must not mix the June cumulative base")
+require("7月以来累计峰值" in national and "7月以来累计峰值" in logic,
+        "national pages must label the July cumulative peak")
+national_asof = re.search(r"数据截至\s*(\d{4}-\d{2}-\d{2})", national).group(1)
+require("区间 2026-07-01~%s" % national_asof in logic,
+        "national holding-cost range must end on the as-of date")
+require("2026-10-12~%s" % national_asof in national,
+        "national current round must end on the as-of date")
 require("三大宽基ETF净流入" in national and "汇金系ETF净流入" in national,
         "national ETF summary must use the two-column structure")
 require("当日（%s）" % broad_snapshot["asof"] in national and
