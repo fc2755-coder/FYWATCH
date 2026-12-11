@@ -174,8 +174,10 @@ require("区间 2026-07-01~%s" % national_asof in logic,
         "national holding-cost range must end on the as-of date")
 require("2026-10-12~%s" % national_asof in national,
         "national current round must end on the as-of date")
-require("三大宽基ETF净流入" in national and "汇金系ETF净流入" in national,
-        "national ETF summary must use the two-column structure")
+require("国家队仍是逆周期对冲姿态——对手盘撤多少补多少。" in logic,
+        "national mirror conclusion must keep the neutral wording")
+require(all("长线资金心态" not in page for page in (national, logic, margin, margin_logic)),
+        "national pages must not characterize the national team investment horizon")
 require("当日（%s）" % broad_snapshot["asof"] in national and
         "本周（%s~%s）" % (broad_snapshot["week_start"], broad_snapshot["asof"]) in national,
         "national ETF summary must label daily and weekly periods")

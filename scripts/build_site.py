@@ -379,6 +379,13 @@ def build_national_summary_card(text):
     return text[:start] + card + text[end:]
 
 
+def apply_national_compliance(text):
+    original = "国家队仍是逆周期对冲姿态——对手盘撤多少补多少，而非以长线资金心态入市。"
+    if original in text:
+        text = text.replace(original, "国家队仍是逆周期对冲姿态——对手盘撤多少补多少。", 1)
+    return text
+
+
 def national_july_totals(text):
     totals = {}
     for prefix in ("EF", "HJ"):
@@ -886,6 +893,7 @@ def main():
     else:
         national = read(args.national_source)
     national = sanitize_sources(national)
+    national = apply_national_compliance(national)
     write(ROOT / "sources/national_template.html", protect_cached_source(national))
 
     margin_repo = Path(args.margin_repo) if args.margin_repo else None
