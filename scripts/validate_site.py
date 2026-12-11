@@ -174,10 +174,14 @@ require("区间 2026-07-01~%s" % national_asof in logic,
         "national holding-cost range must end on the as-of date")
 require("2026-10-12~%s" % national_asof in national,
         "national current round must end on the as-of date")
-require("国家队仍是逆周期对冲姿态——对手盘撤多少补多少。" in logic,
+require("国家队操作仍呈逆周期对冲特征，与两融净卖出呈镜像关系。" in logic,
         "national mirror conclusion must keep the neutral wording")
-require(all("长线资金心态" not in page for page in (national, logic, margin, margin_logic)),
-        "national pages must not characterize the national team investment horizon")
+require(all("长线资金心态" not in page and "对手盘撤多少补多少" not in page
+            for page in (national, logic, margin, margin_logic)),
+        "national pages must not characterize the national team investment horizon or intent")
+require(all("长线方向性资金" not in page and "流动性对手盘" not in page and "护住流动性" not in page
+            for page in (national, logic, margin, margin_logic)),
+        "national pages must not attribute intent to the national team")
 require("当日（%s）" % broad_snapshot["asof"] in national and
         "本周（%s~%s）" % (broad_snapshot["week_start"], broad_snapshot["asof"]) in national,
         "national ETF summary must label daily and weekly periods")
@@ -191,7 +195,7 @@ require([section_number(logic, section) for section in (6, 10)] == ["1", "2"],
         "national logic sections must be numbered 1-2")
 require(logic.index('data-sec="6"') < logic.index('data-sec="10"'),
         "national logic section order must be liquidity, holding cost")
-require(section_title(logic, 6) == "买入逻辑一｜护住流动性：国家队与两融高度镜像",
+require(section_title(logic, 6) == "买入逻辑一｜流动性镜像：汇金净买入与两融净卖出",
         "national liquidity logic title missing")
 require(section_title(logic, 10) == "买入逻辑二｜持仓成本与赎回条件",
         "national holding-cost logic title missing")

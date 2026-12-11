@@ -380,9 +380,10 @@ def build_national_summary_card(text):
 
 
 def apply_national_compliance(text):
-    original = "国家队仍是逆周期对冲姿态——对手盘撤多少补多少，而非以长线资金心态入市。"
-    if original in text:
-        text = text.replace(original, "国家队仍是逆周期对冲姿态——对手盘撤多少补多少。", 1)
+    pattern = re.compile(r'国家队仍是逆周期对冲姿态——对手盘撤多少补多少(?:，而非以长线资金心态入市)?。')
+    text, count = pattern.subn('国家队操作仍呈逆周期对冲特征，与两融净卖出呈镜像关系。', text)
+    if count < 1 and '国家队操作仍呈逆周期对冲特征，与两融净卖出呈镜像关系。' not in text:
+        raise ValueError("national mirror conclusion not found")
     return text
 
 
@@ -517,15 +518,15 @@ def build_national(source, mode, date):
     else:
         body_class = "fy-source-page fy-national-logic"
         title = "国家队｜核心逻辑与赎回条件"
-        desc = "解释两类买入行为：护住流动性，以及持仓成本与赎回条件；数据展示页保留当前动向与历史结构。"
+        desc = "解释两类观察视角：流动性镜像，以及持仓成本与赎回条件；数据展示页保留当前动向与历史结构。"
         actions = '<a class="fy-btn primary" href="national.html">返回数据展示 →</a>'
         chips = ["买入逻辑", "持仓成本", "赎回条件"]
-        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>买入逻辑一｜护住流动性</b><span>两融净卖出时汇金系逆势净买入，日度高度镜像；国家队更像流动性对手盘，而非长线方向性资金。</span></div><div class="primer-card"><b>买入逻辑二｜持仓成本</b><span>浮亏越深越买，回本后净赎回倾向上升；连续浮盈水平比 r=0 的单日阈值更有解释力。</span></div></div>'''
+        primer = '''<div class="fy-logic-primer"><div class="primer-card"><b>买入逻辑一｜流动性镜像</b><span>两融净卖出时汇金系逆势净买入，日度高度镜像；两者日度资金流呈负相关。</span></div><div class="primer-card"><b>买入逻辑二｜持仓成本</b><span>浮亏越深越买，回本后净赎回倾向上升；连续浮盈水平比 r=0 的单日阈值更有解释力。</span></div></div>'''
         text = move_section_before(text, 10, 9)
         text = move_national_cost_flow_chart(text)
         text = remove_national_cost_note(text)
         text = set_section_number(text, 6, 1)
-        text = set_section_title(text, 6, "买入逻辑一｜护住流动性：国家队与两融高度镜像")
+        text = set_section_title(text, 6, "买入逻辑一｜流动性镜像：汇金净买入与两融净卖出")
         text = set_section_number(text, 10, 2)
         text = set_section_title(text, 10, "买入逻辑二｜持仓成本与赎回条件")
         text = re.sub(r'(<div class="section" data-sec="10">.*?<div class="sec-sub">).*?(</div>)',
