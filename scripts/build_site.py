@@ -398,7 +398,10 @@ def rebase_national_cumulative(text):
                         "全市场股票型ETF · 单日净流入与7月以来累计（亿元）", 1)
     text = text.replace("汇金系合计 · 单日净流入与累计（亿元）",
                         "汇金系合计 · 单日净流入与7月以来累计（亿元）", 1)
-    text = text.replace("2026-06-01 ~ 12-09", "2026-07-01 ~ 12-09")
+    text = re.sub(r'(单日净流入与7月以来累计（亿元）<span class="src">)2026-06-01 ~ (\d{2}-\d{2})',
+                  r'\g<1>2026-07-01 ~ \2', text)
+    text = re.sub(r'(日度净流入 = Δ流通份额 × VWAP · )2026-06-01 ~ (\d{2}-\d{2})',
+                  r'\g<1>2026-07-01 ~ \2', text)
     text = text.replace("legend: { data: ['单日净流入', '累计净流入'] }",
                         "legend: { data: ['单日净流入', '7月以来累计'] }")
     text = text.replace("{ name: '累计净流入', type: 'line', yAxisIndex: 1, data: EF_CUM",

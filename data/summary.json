@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-11 01:13:34",
+  "generated_at": "2026-12-11 10:04:41",
   "national": {
-    "date": "2026-12-09",
-    "pnl_yi": -295.06,
-    "return_pct": -3.5713,
-    "daily_net": 56.11,
-    "week_net": 219.57,
-    "hs300_return_pct": -0.99,
-    "star50_return_pct": -1.78,
-    "chinext_return_pct": -13.82
+    "date": "2026-12-10",
+    "pnl_yi": -233.79,
+    "return_pct": -2.8239,
+    "daily_net": 16.96,
+    "week_net": 236.53,
+    "hs300_return_pct": -0.47,
+    "star50_return_pct": -1.35,
+    "chinext_return_pct": -12.57
   },
   "margin": {
-    "official_date": "2026-12-09",
-    "official_wb": 252.7603,
-    "balance_yi": 22278.63,
-    "estimate_wb": 253.7722,
-    "estimate_delta": 1.0119,
-    "estimate_at": "2026-12-10 10:22",
-    "net_buy_date": "2026-12-09",
-    "net_buy_yi": 19.1
+    "official_date": "2026-12-10",
+    "official_wb": 255.1025,
+    "balance_yi": 22361.8,
+    "estimate_wb": 255.1013,
+    "estimate_delta": -0.0012,
+    "estimate_at": "2026-12-11 09:19",
+    "net_buy_date": "2026-12-10",
+    "net_buy_yi": 87.1
   },
   "fund": {
     "date": "2026-12-10",

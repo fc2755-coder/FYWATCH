@@ -103,7 +103,12 @@ require("nationalLiveReady" in home_script, "live national returns must not be o
 national_live = json.loads((ROOT / "data/national_live.js").read_text(encoding="utf-8").split("=", 1)[1].rsplit(";", 1)[0])
 require(len(national_live["funds"]) == 23 and len(national_live["groups"]) == 7,
         "national live-return snapshot must contain 23 funds and 7 groups")
-require(abs(sum(group["net"] for group in national_live["groups"].values()) - 8261.8) < 0.1,
+require(national_live.get("asof") == "2026-12-10",
+        "national live-return snapshot must use 2026-12-10 shares")
+broad_snapshot = json.loads((ROOT / "data/national_broad.json").read_text(encoding="utf-8"))
+require(broad_snapshot.get("asof") == "2026-12-10" and broad_snapshot.get("week_start") == "2026-12-07",
+        "national broad snapshot must use the 2026-12-10 close")
+require(abs(sum(group["net"] for group in national_live["groups"].values()) - 8278.9) < 0.1,
         "national live-return net investment mismatch")
 require('refreshSummary();' in home_script, "immediate summary refresh missing")
 require('id="national-star50"' in home_page and 'id="national-chinext"' in home_page, "independent growth colors missing")
@@ -156,9 +161,14 @@ for prefix in ("EF", "HJ"):
             f"national {prefix} cumulative series must be recalculated from 07-01")
 require("单日净流入与7月以来累计" in national and "7月以来累计净流入" in national,
         "national cumulative chart titles and note must use the July base")
+require(len(re.findall(r"2026-07-01 ~ \d{2}-\d{2}", national)) == 2,
+        "national cumulative panels must label the July base range")
+require(len(re.findall(r"2026-06-01 ~ \d{2}-\d{2}", national)) == 2,
+        "national concentration chart and its note must keep the June range")
 require("三大宽基ETF净流入" in national and "汇金系ETF净流入" in national,
         "national ETF summary must use the two-column structure")
-require("当日（2026-12-09）" in national and "本周（2026-12-07~2026-12-09）" in national,
+require("当日（%s）" % broad_snapshot["asof"] in national and
+        "本周（%s~%s）" % (broad_snapshot["week_start"], broad_snapshot["asof"]) in national,
         "national ETF summary must label daily and weekly periods")
 require("国家队主信号" not in national and national.count('class="fy-etf-block"') == 10,
         "national ETF summary must remove the signal label and show 3 broad plus 7 Huijin blocks")
