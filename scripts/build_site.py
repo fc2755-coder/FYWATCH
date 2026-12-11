@@ -166,12 +166,23 @@ def assets_and_refresh(title):
             '<title>' + html.escape(title) + '</title>')
 
 
+def ensure_script_ids(body):
+    """上游脚本会向被我们替换掉的区块里的元素写值；缺失时补隐藏占位，避免脚本中断。"""
+    ids = set(re.findall(r'id="([A-Za-z0-9_-]+)"', body))
+    used = set(re.findall(r'getElementById\("([A-Za-z0-9_-]+)"\)', body))
+    missing = sorted(used - ids)
+    if not missing:
+        return body
+    stubs = "".join('<span id="%s" hidden></span>' % item for item in missing)
+    return re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + stubs, body, count=1)
+
+
 def finish_page(body, title):
     body = body.replace('<script src="../assets/protect.js"></script>', '', 1)
     body = re.sub(r"<title>.*?</title>", "", body, count=1, flags=re.S)
     body = body.replace("</head>", assets_and_refresh(title) + "\n</head>", 1)
     body = body.replace("</body>", DISCLAIMER + '<script src="assets/site.js"></script>\n</body>', 1)
-    return sanitize_sources(body)
+    return sanitize_sources(ensure_script_ids(body))
 
 
 def tag_sections(text):
@@ -702,6 +713,11 @@ def build_unlock(source, date, mode="main"):
     text = text.replace('<h1>', '<h1 class="fy-original-header">', 1)
     text = text.replace('<div class="meta">', '<div class="meta fy-original-header">', 1)
     text = text.replace('⚠ ', '')
+    # 上游脚本从未写入这三处占位，构建期用同源数据静态填充。
+    text = text.replace('<b id="m-dec-total"></b>',
+                        '<b id="m-dec-total">%s</b>' % format(round(d["dec_total"]), ","), 1)
+    text = text.replace('<b id="m-dec-cnt"></b>', '<b id="m-dec-cnt">%d</b>' % d["dec_cnt"], 1)
+    text = text.replace('<b id="m-hk-events"></b>', '<b id="m-hk-events">%d</b>' % hk["events"], 1)
     july = next(x[1] for x in d["cb"] if x[0] == "2027-07") + next(x[1] for x in d["kc"] if x[0] == "2027-07")
     december27 = next(x[1] for x in d["cb"] if x[0] == "2027-12") + next(x[1] for x in d["kc"] if x[0] == "2027-12")
     cx = d["top"][0]

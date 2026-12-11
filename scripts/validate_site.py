@@ -72,6 +72,9 @@ for name in PAGES:
     require('assets/site.js' in text, f"refresh script missing in {name}")
     require('assets/protect.js' in text, f"content protection script missing in {name}")
     require('name="robots"' in text and 'noindex' in text, f"noindex metadata missing in {name}")
+    declared = set(re.findall(r'id="([A-Za-z0-9_-]+)"', text))
+    used = set(re.findall(r'getElementById\("([A-Za-z0-9_-]+)"\)', text))
+    require(not (used - declared), f"script writes to missing elements in {name}: {sorted(used - declared)}")
     for ref in re.findall(r'(?:src|href)="([^"]+)"', text):
         if ref.startswith(("http://", "https://", "#", "mailto:", "javascript:")):
             continue
@@ -87,6 +90,9 @@ fund = (ROOT / "fund.html").read_text(encoding="utf-8")
 fund_logic = (ROOT / "fund-logic.html").read_text(encoding="utf-8")
 unlock = (ROOT / "unlock.html").read_text(encoding="utf-8")
 unlock_logic = (ROOT / "unlock-logic.html").read_text(encoding="utf-8")
+require(all('id="%s"></b>' % item not in page for item in ("m-dec-total", "m-dec-cnt", "m-hk-events")
+            for page in (unlock, unlock_logic)),
+        "unlock summary placeholders must be filled")
 industry = (ROOT / "industry.html").read_text(encoding="utf-8")
 industry_logic = (ROOT / "industry-logic.html").read_text(encoding="utf-8")
 home_page = (ROOT / "index.html").read_text(encoding="utf-8")
