@@ -151,11 +151,11 @@ def header(active, title, description, chips, actions=""):
     chip_html = "".join('<span class="fy-chip%s">%s</span>' % (" live" if i == 0 else "", html.escape(x))
                         for i, x in enumerate(chips))
     return f'''<header class="fy-header"><div class="fy-header-inner">
-<a class="fy-brand" href="index.html"><span class="fy-logo">FY</span><span class="fy-brand-text">FYWATCH<small>市场监控</small></span></a>
+<a class="fy-brand" href="index.html"><span class="fy-logo">FY</span><span class="fy-brand-text">FYWATCH<small>市场仪表盘</small></span></a>
 <nav class="fy-nav" aria-label="主导航">{nav}</nav>
 <div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
 </div></header>
-<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET MONITOR</div><h1>{title}</h1><p>{description}</p><div class="fy-chip-row">{chip_html}</div></div><div class="fy-module-actions">{actions}</div></section>'''
+<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET DASHBOARD</div><h1>{title}</h1><p>{description}</p><div class="fy-chip-row">{chip_html}</div></div><div class="fy-module-actions">{actions}</div></section>'''
 
 
 def assets_and_refresh(title):
