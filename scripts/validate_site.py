@@ -72,6 +72,10 @@ for name in PAGES:
     require('assets/site.js' in text, f"refresh script missing in {name}")
     require('assets/protect.js' in text, f"content protection script missing in {name}")
     require('name="robots"' in text and 'noindex' in text, f"noindex metadata missing in {name}")
+    require("作者：申万菱信基金 陈丰源" in text and "chenfy@swsmu.com" in text,
+            f"author and contact line missing in {name}")
+    require(text.index("作者：申万菱信基金 陈丰源") < text.index("免责声明"),
+            f"author line must sit above the disclaimer in {name}")
     declared = set(re.findall(r'id="([A-Za-z0-9_-]+)"', text))
     used = set(re.findall(r'getElementById\("([A-Za-z0-9_-]+)"\)', text))
     require(not (used - declared), f"script writes to missing elements in {name}: {sorted(used - declared)}")

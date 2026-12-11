@@ -27,7 +27,8 @@ ECHARTS_URL = "https://raw.githubusercontent.com/fc2755-coder/liangrongweibao/ma
 UNLOCK_URL = "https://unlock-pressure-dashboard.app.workbuddy.host/?sharecode=3SL7PWTC75&shareId=d2372b025cd8410d86ce050225840cec"
 INDUSTRY_API = "https://api.github.com/repos/fc2755-coder/SWSMUindustryComparison/contents/docs"
 BJT = timezone(timedelta(hours=8))
-DISCLAIMER = '<footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer>'
+AUTHOR_BLOCK = '<div class="fy-author">作者：申万菱信基金 陈丰源　|　联系方式：chenfy@swsmu.com</div>'
+DISCLAIMER = AUTHOR_BLOCK + '<footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer>'
 
 SOURCE_REPLACEMENTS = [
     ("兴证数据库《A股持仓明细》", "第三方持仓数据库《A股持仓明细》"),
