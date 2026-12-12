@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12 11:26:02",
+  "generated_at": "2026-12-12 12:24:16",
   "national": {
     "date": "2026-12-11",
     "pnl_yi": -311.31,
@@ -69,56 +69,56 @@
     "next_date": "2026-12-28"
   },
   "industry": {
-    "date": "2026-12-09",
-    "stocks": 2094,
-    "stocks_total": 2128,
+    "date": "2026-12-11",
+    "stocks": 2115,
+    "stocks_total": 2149,
     "l1": 30,
     "l2": 124,
     "dimensions": 5,
-    "leader_name": "商贸零售",
-    "leader_score": 64.95,
+    "leader_name": "房地产",
+    "leader_score": 65.32,
     "recommend_top5": [
       {
-        "name": "商贸零售",
-        "value": 64.95
-      },
-      {
-        "name": "环保",
-        "value": 61.87
-      },
-      {
         "name": "房地产",
-        "value": 61.55
+        "value": 65.32
       },
       {
-        "name": "美容护理",
-        "value": 61.35
+        "name": "商贸零售",
+        "value": 62.83
       },
       {
         "name": "计算机",
-        "value": 61.3
+        "value": 61.77
+      },
+      {
+        "name": "社会服务",
+        "value": 61.11
+      },
+      {
+        "name": "环保",
+        "value": 60.94
       }
     ],
     "avoid_top5": [
       {
-        "name": "银行",
-        "value": 32.01
+        "name": "煤炭",
+        "value": 31.46
       },
       {
-        "name": "煤炭",
-        "value": 32.54
+        "name": "银行",
+        "value": 31.97
       },
       {
         "name": "通信",
-        "value": 39.35
+        "value": 37.3
       },
       {
-        "name": "石油石化",
-        "value": 42.69
+        "name": "建筑材料",
+        "value": 42.91
       },
       {
         "name": "家用电器",
-        "value": 42.96
+        "value": 42.91
       }
     ]
   }
