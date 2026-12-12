@@ -111,6 +111,9 @@ require((unlock_next.get("next_amount") or 0) >= 100,
         "overview unlock next event must be at least 100 billion")
 require("未来最近一笔 ≥100 亿元解禁" in home_page and "未来最近一笔 ≥100 亿元解禁" in home_script,
         "overview unlock card must label the upcoming event")
+nb_dates = json_after(national, "var NB_DATES = ")
+require(summary_data["margin"]["net_buy_date"].endswith(nb_dates[-1]),
+        "overview margin net-buy date must match the national net-buy series")
 require("hero-tags" not in home_page, "overview hero module tags must be removed")
 require("国家队盘中收益率" in home_page and "两融盘中平均维保比例" in home_page,
         "overview refresh rows must include national returns and full margin label")
@@ -122,12 +125,12 @@ require("nationalLiveReady" in home_script, "live national returns must not be o
 national_live = json.loads((ROOT / "data/national_live.js").read_text(encoding="utf-8").split("=", 1)[1].rsplit(";", 1)[0])
 require(len(national_live["funds"]) == 23 and len(national_live["groups"]) == 7,
         "national live-return snapshot must contain 23 funds and 7 groups")
-require(national_live.get("asof") == "2026-12-10",
-        "national live-return snapshot must use 2026-12-10 shares")
+require(national_live.get("asof") == "2026-12-11",
+        "national live-return snapshot must use 2026-12-11 shares")
 broad_snapshot = json.loads((ROOT / "data/national_broad.json").read_text(encoding="utf-8"))
-require(broad_snapshot.get("asof") == "2026-12-10" and broad_snapshot.get("week_start") == "2026-12-07",
-        "national broad snapshot must use the 2026-12-10 close")
-require(abs(sum(group["net"] for group in national_live["groups"].values()) - 8278.9) < 0.1,
+require(broad_snapshot.get("asof") == "2026-12-11" and broad_snapshot.get("week_start") == "2026-12-07",
+        "national broad snapshot must use the 2026-12-11 close")
+require(abs(sum(group["net"] for group in national_live["groups"].values()) - 8445.4) < 0.1,
         "national live-return net investment mismatch")
 require('refreshSummary();' in home_script, "immediate summary refresh missing")
 require('id="national-star50"' in home_page and 'id="national-chinext"' in home_page, "independent growth colors missing")
