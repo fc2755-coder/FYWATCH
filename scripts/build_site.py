@@ -181,6 +181,8 @@ def ensure_script_ids(body):
 def finish_page(body, title):
     body = body.replace('<script src="../assets/protect.js"></script>', '', 1)
     body = re.sub(r"<title>.*?</title>", "", body, count=1, flags=re.S)
+    # 缓存源已带 robots 元信息，重建时先去重，避免重复标签累积。
+    body = re.sub(r'<meta name="robots"[^>]*>\s*', "", body)
     body = body.replace("</head>", assets_and_refresh(title) + "\n</head>", 1)
     body = body.replace("</body>", DISCLAIMER + '<script src="assets/site.js"></script>\n</body>', 1)
     return sanitize_sources(ensure_script_ids(body))
