@@ -253,8 +253,8 @@ require(">四、Q3 末科技重仓样本：930 基准 vs 当前</h2>" in fund,
         "fund display sections must be numbered continuously")
 require("模型 R² 较低" in fund_logic and "事件日" in fund_logic, "fund methodology and event study missing")
 fund_summary = json_after((ROOT / "sources/fund_weekly.html").read_text(encoding="utf-8"), "const D=")["summary"]
-require(fund_summary.get("latest_date") == "2026-12-10" and "2026-12-10" in fund,
-        "fund module must use the 2026-12-10 weekly report")
+require(fund_summary.get("latest_date") == "2026-12-11" and "2026-12-11" in fund,
+        "fund module must use the 2026-12-11 weekly report")
 active_class = "up" if fund_summary["ec_week_active"] > 0 else "down"
 week_class = "up" if fund_summary["ec_week_total"] > 0 else "down"
 require('<div class="value %s" id="kActive">' % active_class in fund and
