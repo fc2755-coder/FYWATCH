@@ -77,29 +77,29 @@ tr.g-big td{background:#fdf8ec;}
   </div>
 
   <div class="card" style="border-color:#f0b27a;">
-    <h2 style="color:var(--orange);">2026年12月解禁专项</h2>
-    <div class="sub">双创当月合计 <b id="m-dec-total">2,651</b> 亿元 / <b id="m-dec-cnt">65</b> 笔；<b style="color:#2e8b57">港股同月另有 <span id="m-hk-dec"></span> 亿港元 / <span id="m-hk-dec-cnt"></span> 笔（<span id="m-hk-dec-top1"></span> 最大）</b>；上排：双创当日规模分布 + 双创当月 Top10；下排：港股当日规模分布 + 港股当月 Top10（列结构与双创一致）</div>
+    <h2 style="color:var(--orange);">A股双创解禁专项（2026-12 / 2027-01）</h2>
+    <div class="sub">12月合计 <b id="m-dec-total">2,651</b> 亿元 / <b id="m-dec-cnt">65</b> 笔（<span id="m-dec-top1"></span> 最大）；2027-01 合计 <b id="m-jan-total"></b> 亿元 / <b id="m-jan-cnt"></b> 笔（<span id="m-jan-top1"></span> 最大）；港股同月数据见下方港股专项卡</div>
     <div class="two-col">
-      <div><div id="chart-dec" class="chart-sm"></div></div>
+      <div><div style="font-size:12px;font-weight:600;margin-bottom:2px;">双创 2026-12 按解禁日分布（亿元）</div><div id="chart-dec" class="chart-sm"></div></div>
       <div style="overflow:auto;">
         <table id="tbl-dec" style="margin-top:0;"></table>
       </div>
     </div>
     <div class="two-col" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;">
-      <div><div style="font-size:12px;font-weight:600;color:#2e8b57;margin-bottom:2px;">港股 2026-12 按解禁日分布（亿港元）</div><div id="chart-dec-hk" class="chart-sm"></div></div>
+      <div><div style="font-size:12px;font-weight:600;margin-bottom:2px;">双创 2027-01 按解禁日分布（亿元）</div><div id="chart-dec-jan" class="chart-sm"></div></div>
       <div style="overflow:auto;">
-        <table id="tbl-hkdec" style="margin-top:0;"></table>
+        <table id="tbl-dec-jan" style="margin-top:0;"></table>
       </div>
     </div>
   </div>
 
-  <div class="card" style="border-color:#c0392b;">
-    <h2 style="color:#c0392b;">2027年1月解禁专项（港股区间最高峰）</h2>
-    <div class="sub">双创当月合计 <b id="m-jan-total"></b> 亿元 / <b id="m-jan-cnt"></b> 笔（<span id="m-jan-top1"></span> 最大）；<b style="color:#2e8b57">港股当月 <span id="m-hk-jan"></span> 亿港元 / <span id="m-hk-jan-cnt"></span> 笔，为港股区间最高峰</b>（<span id="m-hk-jan-top1"></span>）；图和表与 12 月同口径</div>
+  <div class="card" style="border-color:#7fa88f;background:#fbfefc;">
+    <h2 style="color:#2e8b57;">港股解禁专项（2026-12 / 2027-01）</h2>
+    <div class="sub">12月合计 <b id="m-hk-dec"></b> 亿港元 / <b id="m-hk-dec-cnt"></b> 笔（<span id="m-hk-dec-top1"></span> 最大）；2027-01 合计 <b id="m-hk-jan"></b> 亿港元 / <b id="m-hk-jan-cnt"></b> 笔（<span id="m-hk-jan-top1"></span>），为港股区间最高峰；列结构与双创一致</div>
     <div class="two-col">
-      <div><div style="font-size:12px;font-weight:600;margin-bottom:2px;">双创 2027-01 按解禁日分布（亿元）</div><div id="chart-dec-jan" class="chart-sm"></div></div>
+      <div><div style="font-size:12px;font-weight:600;color:#2e8b57;margin-bottom:2px;">港股 2026-12 按解禁日分布（亿港元）</div><div id="chart-dec-hk" class="chart-sm"></div></div>
       <div style="overflow:auto;">
-        <table id="tbl-dec-jan" style="margin-top:0;"></table>
+        <table id="tbl-hkdec" style="margin-top:0;"></table>
       </div>
     </div>
     <div class="two-col" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;">
@@ -267,6 +267,7 @@ const cJ2 = dayChart("chart-dec-hk-jan", HK.jan_daily, "亿港元", "#2e8b57", "
 topTable("tbl-hkdec-jan", HK.jan_top, true);
 document.getElementById("m-jan-total").textContent = fmt(D.jan_total);
 document.getElementById("m-jan-cnt").textContent = D.jan_cnt;
+document.getElementById("m-dec-top1").textContent = D.dec_top[0][3] + " " + fmt(D.dec_top[0][5]) + " 亿";
 document.getElementById("m-hk-jan").textContent = fmt(HK.jan_total);
 document.getElementById("m-hk-jan-cnt").textContent = HK.jan_cnt;
 /* 专项副标题动态填充 */

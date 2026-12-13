@@ -269,6 +269,10 @@ def tag_national_logic(text):
     return text
 
 
+# 总览解禁卡片指定展示的个股（按名称匹配，日期与金额取自上游数据；置空则回退到"未来最近 ≥100 亿"规则）。
+UNLOCK_NEXT_PIN = "沐曦股份"
+
+
 NATIONAL_PERIODS = {
     "crisis2024": "2024-01-01~2024-03-31",
     "silent2024": "2024-07-01~2024-08-31",
@@ -829,6 +833,29 @@ def build_industry(source, date, mode="main"):
     return finish_page(text, title + "｜FYWATCH")
 
 
+def pinned_unlock(unlock, pin, today):
+    """按名称在解禁事件表中定位指定个股；仅当解禁日不早于当日时返回。"""
+    if not pin:
+        return None
+    layouts = (
+        ("top", 0, 5, 7),
+        ("dec_top", 0, 3, 5),
+        ("jan_top", 0, 3, 5),
+    )
+    year = unlock["cutoff"][:4]
+    for key, date_index, name_index, amount_index in layouts:
+        for row in unlock.get(key, []):
+            if pin not in str(row[name_index]):
+                continue
+            date = str(row[date_index])
+            if len(date) == 5:
+                date = "%s-%s" % (year, date)
+            if date < today:
+                return None
+            return {"name": row[name_index], "date": date, "amount": row[amount_index]}
+    return None
+
+
 def build_summary(national, margin_data, fund, unlock_source, industry_source):
     nc = json_after(national, "var NC = ")
     group_returns = {g["label"]: g["pnl_pct"] for g in nc["grp"]}
@@ -844,10 +871,13 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
                         key=lambda x: x["week_active"])
     unlock = json_after(unlock_source, "const D =")
     unlock_hk = json_after(unlock_source, "const HK =")
-    # 总览"下一笔"取未来（不早于构建当日）最近的 ≥100 亿元解禁；同日多笔取金额最大者。
+    # 总览"下一笔"：优先按名称固定展示（日期与金额取自数据），其次回退到未来最近的 ≥100 亿元解禁。
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
-    upcoming = [x for x in unlock["top"] if x[0] >= today and x[7] >= 100]
-    next_unlock = min(upcoming, key=lambda r: (r[0], -r[7])) if upcoming else None
+    next_unlock = pinned_unlock(unlock, UNLOCK_NEXT_PIN, today)
+    if next_unlock is None:
+        upcoming = [x for x in unlock["top"] if x[0] >= today and x[7] >= 100]
+        row = min(upcoming, key=lambda r: (r[0], -r[7])) if upcoming else None
+        next_unlock = ({"name": row[5], "date": row[0], "amount": row[7]} if row else None)
     industry = industry_data(industry_source)
     l1_ranked = sorted((x for x in industry["industries"] if x["level"] == "L1"),
                        key=lambda x: x["totalScore"], reverse=True)
@@ -871,9 +901,9 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
         "unlock": {"date": unlock["cutoff"], "dec_total": unlock["dec_total"], "dec_cnt": unlock["dec_cnt"],
                    "total": unlock["total"], "hk_dec_total": unlock_hk["dec_total"], "hk_total": unlock_hk["total"],
                    "events": unlock["events"], "history_n": 70,
-                   "next_name": next_unlock[5] if next_unlock else None,
-                   "next_amount": next_unlock[7] if next_unlock else None,
-                   "next_date": next_unlock[0] if next_unlock else None},
+                   "next_name": next_unlock["name"] if next_unlock else None,
+                   "next_amount": next_unlock["amount"] if next_unlock else None,
+                   "next_date": next_unlock["date"] if next_unlock else None},
         "industry": {"date": industry["asof"], "stocks": sum(not x.get("recentIPO") for x in industry["stocks"]),
                      "stocks_total": len(industry["stocks"]),
                      "l1": sum(x["level"] == "L1" for x in industry["industries"]),

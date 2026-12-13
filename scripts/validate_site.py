@@ -107,10 +107,13 @@ summary_data = json.loads((ROOT / "data/summary.json").read_text(encoding="utf-8
 unlock_next = summary_data["unlock"]
 require(unlock_next.get("next_date") and unlock_next["next_date"] >= datetime.date.today().isoformat(),
         "overview unlock next event must be in the future")
-require((unlock_next.get("next_amount") or 0) >= 100,
-        "overview unlock next event must be at least 100 billion")
-require("未来最近一笔 ≥100 亿元解禁" in home_page and "未来最近一笔 ≥100 亿元解禁" in home_script,
+require((unlock_next.get("next_amount") or 0) > 0,
+        "overview unlock next event must carry an amount")
+require("下一笔解禁" in home_page and "下一笔解禁" in home_script,
         "overview unlock card must label the upcoming event")
+if "沐曦股份" in unlock:
+    require("沐曦股份" in (unlock_next.get("next_name") or ""),
+            "overview unlock card must show the pinned stock")
 nb_dates = json_after(national, "var NB_DATES = ")
 require(summary_data["margin"]["net_buy_date"].endswith(nb_dates[-1]),
         "overview margin net-buy date must match the national net-buy series")
