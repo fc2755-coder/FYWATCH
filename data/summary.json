@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12 12:24:16",
+  "generated_at": "2026-12-13 18:59:29",
   "national": {
     "date": "2026-12-11",
     "pnl_yi": -311.31,
@@ -76,49 +76,49 @@
     "l2": 124,
     "dimensions": 5,
     "leader_name": "房地产",
-    "leader_score": 65.32,
+    "leader_score": 66.57,
     "recommend_top5": [
       {
         "name": "房地产",
-        "value": 65.32
+        "value": 66.57
       },
       {
         "name": "商贸零售",
-        "value": 62.83
-      },
-      {
-        "name": "计算机",
-        "value": 61.77
-      },
-      {
-        "name": "社会服务",
-        "value": 61.11
+        "value": 63.86
       },
       {
         "name": "环保",
-        "value": 60.94
+        "value": 63.42
+      },
+      {
+        "name": "计算机",
+        "value": 62.18
+      },
+      {
+        "name": "社会服务",
+        "value": 61.32
       }
     ],
     "avoid_top5": [
       {
         "name": "煤炭",
-        "value": 31.46
+        "value": 31.25
       },
       {
         "name": "银行",
         "value": 31.97
       },
       {
-        "name": "通信",
-        "value": 37.3
-      },
-      {
-        "name": "建筑材料",
-        "value": 42.91
-      },
-      {
         "name": "家用电器",
-        "value": 42.91
+        "value": 38.15
+      },
+      {
+        "name": "通信",
+        "value": 41.03
+      },
+      {
+        "name": "石油石化",
+        "value": 43.23
       }
     ]
   }
