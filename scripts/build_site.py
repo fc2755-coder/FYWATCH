@@ -873,10 +873,15 @@ def build_insight(data):
     for index, item in enumerate(data["items"], 1):
         kpis = "".join('<div class="insight-kpi"><div class="v">%s</div><div class="l">%s</div></div>'
                        % (html.escape(k["v"]), html.escape(k["l"])) for k in item.get("kpis", []))
-        points = "".join("<li>%s</li>" % html.escape(x) for x in item.get("points", []))
+        if item.get("groups"):
+            points = "".join('<p class="insight-para">%s</p>' % html.escape("".join(group))
+                             for group in item["groups"])
+        else:
+            points = '<ul class="insight-points">%s</ul>' % "".join(
+                "<li>%s</li>" % html.escape(x) for x in item.get("points", []))
         cards.append('<article class="insight-card"><div class="insight-head"><span class="no">%02d</span>'
                      '<h2>%s</h2><span class="tag">%s</span></div>'
-                     '<div class="insight-kpi-row">%s</div><ul class="insight-points">%s</ul></article>'
+                     '<div class="insight-kpi-row">%s</div>%s</article>'
                      % (index, html.escape(item["title"]), html.escape(item.get("tag", "")),
                         kpis, points))
     appendix = "".join('<div class="insight-appendix-item"><h3>%s</h3><ul class="insight-points">%s</ul></div>'
@@ -963,8 +968,7 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source, i
                      "recommend_top5": [{"name": x["name"], "value": x["totalScore"]} for x in l1_ranked[:5]],
                      "avoid_top5": [{"name": x["name"], "value": x["totalScore"]} for x in reversed(l1_ranked[-5:])]},
         "insight": {"date": insight["asof"], "count": len(insight["items"]),
-                    "headline": insight.get("headline", ""), "tags": insight_tags,
-                    "appendix": len(insight.get("appendix", []))}
+                    "headline": insight.get("headline", ""), "tags": insight_tags}
     }
     write(ROOT / "data/summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     summary_js = "window.FY_SUMMARY = " + json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + ";"

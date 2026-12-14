@@ -44,7 +44,7 @@
     text('insight-headline',g.headline||'—');
     text('insight-count',g.count!=null?g.count+' 条':'—');
     text('insight-tags',(g.tags||[]).join('·')||'—');
-    text('insight-appendix',g.appendix!=null?g.appendix+' 组':'—');
+    text('insight-asof',g.date||'—');
     text('global-asof','已载入');
   }
   render(summary);
