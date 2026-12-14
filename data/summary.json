@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 10:10:36",
+  "generated_at": "2026-12-14 10:17:08",
   "national": {
     "date": "2026-12-11",
     "pnl_yi": -311.31,
@@ -11,14 +11,14 @@
     "chinext_return_pct": -12.95
   },
   "margin": {
-    "official_date": "2026-12-10",
-    "official_wb": 255.1025,
-    "balance_yi": 22361.8,
-    "estimate_wb": 253.3419,
-    "estimate_delta": -1.7606,
-    "estimate_at": "2026-12-11 16:14",
-    "net_buy_date": "2026-12-10",
-    "net_buy_yi": 87.1
+    "official_date": "2026-12-11",
+    "official_wb": 252.8109,
+    "balance_yi": 22267.64,
+    "estimate_wb": 255.214,
+    "estimate_delta": 2.4031,
+    "estimate_at": "2026-12-14 10:16",
+    "net_buy_date": "2026-12-11",
+    "net_buy_yi": -89.9
   },
   "fund": {
     "date": "2026-12-11",
