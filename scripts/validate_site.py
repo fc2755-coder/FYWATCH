@@ -11,7 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "national.html", "national-logic.html", "margin.html", "margin-logic.html",
          "fund.html", "fund-logic.html", "unlock.html", "unlock-logic.html", "industry.html", "industry-logic.html",
-         "market.html", "market-logic.html"]
+         "insight.html"]
 errors = []
 
 
@@ -290,7 +290,7 @@ require(len(series["dates"]) == len(series["wb"]) == len(series["csi"]), "margin
 require(series["dates"][-1] == margin_data["kpi"]["official_date"], "margin official date mismatch")
 require(series["dates"][-1] == "2026-12-08" or series["dates"][-1] > "2026-12-08", "unexpected stale margin fixture")
 summary = json.loads((ROOT / "data/summary.json").read_text(encoding="utf-8"))
-for key in ["national", "margin", "fund", "unlock", "industry", "market"]:
+for key in ["national", "margin", "fund", "unlock", "industry", "insight"]:
     require(key in summary, f"summary section missing: {key}")
 require(summary["national"]["date"] == json_after(national, "var NC = ")["dates"][-1], "national summary date mismatch")
 require(summary["unlock"]["date"] == json_after(unlock, "const D =")["cutoff"], "unlock summary date mismatch")
@@ -300,19 +300,18 @@ require(industry_meta.get("asof") == summary["industry"]["date"], "industry sour
 require(summary["industry"]["date"].replace("-", "") in industry_meta.get("filename", ""),
         "industry source filename lost upstream date")
 
-market_page = (ROOT / "market.html").read_text(encoding="utf-8")
-market_logic = (ROOT / "market-logic.html").read_text(encoding="utf-8")
-require(all('id="%s"' % chart in market_page for chart in
-            ("c1", "c2", "c3", "c3b", "c16", "c17", "c18", "c19", "c20", "c21")),
-        "market charts missing")
-require("估值与 ERP：结论" in market_logic and "估值与 ERP：结论" not in market_page,
-        "market conclusion must live on the logic page")
-require('href="market-logic.html"' in market_page and 'href="market.html"' in market_logic,
-        "market pages must link to each other")
-require(summary["market"]["date"] in market_page and summary["market"]["date"] in market_logic,
-        "market summary date mismatch")
-require("市场表现" in home_page and 'id="market-all-a"' in home_page,
-        "overview market card missing")
+insight_page = (ROOT / "insight.html").read_text(encoding="utf-8")
+insight_source = json.loads((ROOT / "sources/weekly_insight.json").read_text(encoding="utf-8"))
+require(insight_page.count('class="insight-card"') == len(insight_source["items"]),
+        "insight cards must match the source items")
+require(all(item["title"] in insight_page for item in insight_source["items"]),
+        "insight titles missing from the page")
+require(summary["insight"]["date"] == insight_source["asof"] and summary["insight"]["date"] in insight_page,
+        "insight summary date mismatch")
+require('href="insight.html"' in home_page and 'id="insight-headline"' in home_page,
+        "overview insight card missing")
+require("市场表现" not in home_page and "market.html" not in home_page,
+        "market module must stay removed")
 
 node = shutil.which("node")
 if node:
