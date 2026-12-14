@@ -39,6 +39,13 @@
     text('industry-date',i.date||'—');text('industry-leader',i.leader_name||'—');
     text('industry-leader-score','一级行业得分第一 · '+num(i.leader_score,1)+' 分');
     scoreRanking('industry-top5',i.recommend_top5);scoreRanking('industry-bottom5',i.avoid_top5);
+    var k=s.market||{};
+    text('market-date',k.date||'—');
+    text('market-all-a',sign(k.all_a,2)+'%');color('market-all-a',k.all_a);
+    text('market-hs300',sign(k.hs300,2)+'%');color('market-hs300',k.hs300);
+    text('market-chinext',sign(k.chinext,2)+'%');color('market-chinext',k.chinext);
+    text('market-star50',sign(k.star50,2)+'%');color('market-star50',k.star50);
+    text('market-industry',k.top_industry&&k.bottom_industry?(k.top_industry.name+' '+sign(k.top_industry.chg,2)+'% / '+k.bottom_industry.name+' '+sign(k.bottom_industry.chg,2)+'%'):'—');
     text('global-asof','已载入');
   }
   render(summary);

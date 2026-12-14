@@ -146,7 +146,8 @@ def json_after(text, marker):
 def header(active, title, description, chips, actions=""):
     items = [("home", "index.html", "总览"), ("national", "national.html", "国家队"),
              ("margin", "margin.html", "两融"), ("fund", "fund.html", "公募基金"),
-             ("industry", "industry.html", "行业比较"), ("unlock", "unlock.html", "解禁")]
+             ("industry", "industry.html", "行业比较"), ("unlock", "unlock.html", "解禁"),
+             ("market", "market.html", "市场表现")]
     nav = "".join('<a%s href="%s">%s</a>' % (' class="active"' if key == active else "", url, label)
                   for key, url, label in items)
     chip_html = "".join('<span class="fy-chip%s">%s</span>' % (" live" if i == 0 else "", html.escape(x))
@@ -856,7 +857,119 @@ def pinned_unlock(unlock, pin, today):
     return None
 
 
-def build_summary(national, margin_data, fund, unlock_source, industry_source):
+def market_data(source):
+    match = re.search(r"var W\s*=\s*(\{.*?\});\s*\n", source, re.S)
+    if not match:
+        raise ValueError("市场表现数据 W 未找到")
+    return json.loads(match.group(1))
+
+
+def market_range(source):
+    match = re.search(r"（(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})）", source)
+    if match:
+        return match.group(1), match.group(2)
+    match = re.search(r"估值截至\s*(\d{4}-\d{2}-\d{2})", source)
+    if match:
+        return match.group(1), match.group(1)
+    raise ValueError("市场表现统计区间未找到")
+
+
+def scope_market_css(text):
+    """把报告自带样式限定在 .fy-market-report 容器内，避免污染站点页头页脚。"""
+    def repl(match):
+        css = re.sub(r"/\*.*?\*/", "", match.group(1), flags=re.S)
+        rules = []
+        for chunk in css.split("}"):
+            if not chunk.strip():
+                continue
+            selector, sep, decls = chunk.partition("{")
+            if not sep:
+                rules.append(chunk + "}")
+                continue
+            scoped = []
+            for item in selector.split(","):
+                item = item.strip()
+                if not item:
+                    continue
+                if item in (":root", "body", "html"):
+                    scoped.append(".fy-market-report")
+                elif item == "*":
+                    scoped.append(".fy-market-report *")
+                else:
+                    scoped.append(".fy-market-report " + item)
+            rules.append(",".join(scoped) + "{" + decls + "}")
+        return "<style>" + "".join(rules) + "</style>"
+
+    return re.sub(r"<style[^>]*>(.*?)</style>", repl, text, count=1, flags=re.S)
+
+
+def extract_block(text, marker):
+    start = text.index(marker)
+    depth = 0
+    index = start
+    while index < len(text):
+        if text.startswith("<div", index):
+            depth += 1
+            index = text.index(">", index) + 1
+            continue
+        if text.startswith("</div>", index):
+            depth -= 1
+            index += len("</div>")
+            if depth == 0:
+                return text[start:index]
+            continue
+        index += 1
+    raise ValueError("区块未闭合：" + marker)
+
+
+MARKET_RESIZE_SCRIPT = (
+    "<script>(function(){function fit(){if(!window.echarts)return;"
+    "document.querySelectorAll('.fy-market-report .chart,.fy-market-report .chart-wide,"
+    ".fy-market-report .chart-tall').forEach(function(el){var inst=echarts.getInstanceByDom(el);"
+    "if(inst)inst.resize();});}window.addEventListener('resize',fit);"
+    "window.addEventListener('orientationchange',fit);})();</script>"
+)
+
+
+def build_market(source, mode="main"):
+    start, end = market_range(source)
+    text = scope_market_css(source)
+    text = re.sub(r"<script>\s*/\*\s*\n\s*\*\s*Licensed to the Apache Software Foundation.*?</script>",
+                  '<script src="assets/echarts.min.js"></script>', text, count=1, flags=re.S)
+    meta_match = re.search(r'<div class="meta">(.*?)</div>', text, re.S)
+    meta_html = meta_match.group(1) if meta_match else ""
+    analysis = extract_block(text, '<div class="analysis">')
+    if mode == "logic":
+        style = re.search(r"<style>.*?</style>", text, re.S).group(0)
+        source_note = ('<div class="card"><h2>口径与数据来源</h2><div class="note">' + meta_html + "</div></div>"
+                       if meta_html else "")
+        text = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">' + style + "</head><body>"
+                + '<div class="fy-market-report"><div class="wrap">' + source_note + analysis
+                + "</div></div></body></html>")
+        title = "市场表现｜估值结论与 ERP 测算"
+        desc = "说明全A 估值分位、ERP 相对均值的偏离，以及 ERP 均值回归对应的指数空间测算与边界。"
+        actions = '<a class="fy-btn primary" href="market.html">返回数据展示 →</a>'
+        chips = ["估值结论", "ERP 测算", "口径边界"]
+        auto = '<div class="fy-auto-note"><span><i></i>ERP 空间为静态估值锚测算，不含盈利变化假设。</span></div>'
+        body_class = "fy-source-page fy-market-page fy-market-logic"
+    else:
+        text = re.sub(r"<h1>.*?</h1>", "", text, count=1, flags=re.S)
+        text = text.replace(analysis, "", 1)
+        text = text.replace('<div class="wrap">', '<div class="fy-market-report"><div class="wrap">', 1)
+        text = text.replace("</body>", MARKET_RESIZE_SCRIPT + "</div></body>", 1)
+        title = "市场表现｜宽基、风格与行业涨跌"
+        desc = "展示本周主要宽基、风格与申万行业涨跌，以及指数估值分位、10年期国债与全A 股权风险溢价位置。"
+        actions = '<a class="fy-btn primary" href="market-logic.html">进入核心逻辑 →</a>'
+        chips = [start + "~" + end + " 周度", "宽基 · 风格 · 行业", "估值分位与 ERP"]
+        auto = ('<div class="fy-auto-note"><span><i></i>周频复盘；估值截至 ' + end
+                + "，涨跌为本周逐日与累计。</span></div>")
+        body_class = "fy-source-page fy-market-page fy-market-main"
+    intro = header("market", title, desc, chips, actions)
+    text = re.sub(r"<body>", '<body class="' + body_class + '">' + intro + auto, text, count=1)
+    return finish_page(text, title + "｜FYWATCH")
+
+
+def build_summary(national, margin_data, fund, unlock_source, industry_source, market_source):
     nc = json_after(national, "var NC = ")
     group_returns = {g["label"]: g["pnl_pct"] for g in nc["grp"]}
     groups = json_after(national, "var HJ_GROUPS = ")
@@ -881,6 +994,15 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
     industry = industry_data(industry_source)
     l1_ranked = sorted((x for x in industry["industries"] if x["level"] == "L1"),
                        key=lambda x: x["totalScore"], reverse=True)
+    market = market_data(market_source)
+    market_start, market_end = market_range(market_source)
+    broad = {x["name"]: x["week"] for x in market["broad"]}
+    all_a = broad.get("万得全A", broad.get("市场全A指数"))
+    if all_a is None and market["broad"]:
+        all_a = market["broad"][0]["week"]
+    sw1 = market["sw1_chg"]
+    top_industry = max(sw1, key=lambda r: r[1])
+    bottom_industry = min(sw1, key=lambda r: r[1])
     estimate = margin.get("estimate") or {}
     summary = {
         "generated_at": datetime.now(BJT).strftime("%Y-%m-%d %H:%M:%S"),
@@ -910,7 +1032,12 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source):
                      "l2": sum(x["level"] == "L2" for x in industry["industries"]), "dimensions": 5,
                      "leader_name": l1_ranked[0]["name"], "leader_score": l1_ranked[0]["totalScore"],
                      "recommend_top5": [{"name": x["name"], "value": x["totalScore"]} for x in l1_ranked[:5]],
-                     "avoid_top5": [{"name": x["name"], "value": x["totalScore"]} for x in reversed(l1_ranked[-5:])]}
+                     "avoid_top5": [{"name": x["name"], "value": x["totalScore"]} for x in reversed(l1_ranked[-5:])]},
+        "market": {"date": market_end, "week_start": market_start,
+                   "all_a": all_a, "hs300": broad.get("沪深300"),
+                   "chinext": broad.get("创业板指"), "star50": broad.get("科创50"),
+                   "top_industry": {"name": top_industry[0], "chg": top_industry[1]},
+                   "bottom_industry": {"name": bottom_industry[0], "chg": bottom_industry[1]}}
     }
     write(ROOT / "data/summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     summary_js = "window.FY_SUMMARY = " + json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + ";"
@@ -935,6 +1062,7 @@ def main():
     parser.add_argument("--fund-source")
     parser.add_argument("--unlock-source")
     parser.add_argument("--industry-source")
+    parser.add_argument("--market-source")
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
 
@@ -1038,10 +1166,18 @@ def main():
     write(ROOT / "unlock-logic.html", build_unlock(unlock_source, u_date, "logic"))
     write(ROOT / "industry.html", build_industry(industry_source, i_date, "main"))
     write(ROOT / "industry-logic.html", build_industry(industry_source, i_date, "logic"))
-    summary = build_summary(national, margin_data, fund_data, unlock_source, industry_source)
+
+    market_path = Path(args.market_source) if args.market_source else ROOT / "sources/market_template.html"
+    market_source = sanitize_sources(read(market_path))
+    write(ROOT / "sources/market_template.html", protect_cached_source(market_source))
+    write(ROOT / "market.html", build_market(market_source, "main"))
+    write(ROOT / "market-logic.html", build_market(market_source, "logic"))
+
+    summary = build_summary(national, margin_data, fund_data, unlock_source, industry_source, market_source)
     print(json.dumps({"status": "ok", "national": summary["national"]["date"],
                       "margin": summary["margin"]["official_date"], "fund": summary["fund"]["date"],
-                      "unlock": summary["unlock"]["date"], "industry": summary["industry"]["date"]}, ensure_ascii=False))
+                      "unlock": summary["unlock"]["date"], "industry": summary["industry"]["date"],
+                      "market": summary["market"]["date"]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

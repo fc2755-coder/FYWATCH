@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 21:24:28",
+  "generated_at": "2026-12-14 10:10:36",
   "national": {
     "date": "2026-12-11",
     "pnl_yi": -311.31,
@@ -121,5 +121,21 @@
         "value": 43.23
       }
     ]
+  },
+  "market": {
+    "date": "2026-12-11",
+    "week_start": "2026-12-07",
+    "all_a": 0.69,
+    "hs300": -0.4,
+    "chinext": -1.58,
+    "star50": -0.97,
+    "top_industry": {
+      "name": "美容护理",
+      "chg": 8.84
+    },
+    "bottom_industry": {
+      "name": "通信",
+      "chg": -3.92
+    }
   }
 }
