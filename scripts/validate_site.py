@@ -308,8 +308,10 @@ require(all(item["title"] in insight_page for item in insight_source["items"]),
         "insight titles missing from the page")
 require(summary["insight"]["date"] == insight_source["asof"] and summary["insight"]["date"] in insight_page,
         "insight summary date mismatch")
-require('href="insight.html"' in home_page and 'id="insight-headline"' in home_page,
-        "overview insight card missing")
+require('class="hero-insight-btn"' in home_page and 'href="insight.html"' in home_page,
+        "overview must keep a jump button to the insight page")
+require('id="insight-headline"' not in home_page and 'id="insight-count"' not in home_page,
+        "overview must not carry an insight card")
 require("市场表现" not in home_page and "market.html" not in home_page,
         "market module must stay removed")
 
