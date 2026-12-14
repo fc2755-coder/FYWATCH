@@ -144,10 +144,10 @@ def json_after(text, marker):
 
 
 def header(active, title, description, chips, actions=""):
-    items = [("home", "index.html", "总览"), ("national", "national.html", "国家队"),
-             ("margin", "margin.html", "两融"), ("fund", "fund.html", "公募基金"),
-             ("industry", "industry.html", "行业比较"), ("unlock", "unlock.html", "解禁"),
-             ("insight", "insight.html", "本周解读")]
+    items = [("home", "index.html", "总览"), ("insight", "insight.html", "本周解读"),
+             ("national", "national.html", "国家队"), ("margin", "margin.html", "两融"),
+             ("fund", "fund.html", "公募基金"), ("industry", "industry.html", "行业比较"),
+             ("unlock", "unlock.html", "解禁")]
     nav = "".join('<a%s href="%s">%s</a>' % (' class="active"' if key == active else "", url, label)
                   for key, url, label in items)
     chip_html = "".join('<span class="fy-chip%s">%s</span>' % (" live" if i == 0 else "", html.escape(x))
