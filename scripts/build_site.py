@@ -721,6 +721,10 @@ def build_unlock(source, date, mode="main"):
     text = text.replace('<h1>', '<h1 class="fy-original-header">', 1)
     text = text.replace('<div class="meta">', '<div class="meta fy-original-header">', 1)
     text = text.replace('⚠ ', '')
+    # 行业分布图只统计双创（创业板＋科创板），标题与副标题写明范围，避免与港股结构混淆。
+    text = re.sub(r'<h2>解禁行业分布（区间合计，亿元）</h2>\s*<div class="sub">第三方行业口径</div>',
+                  '<h2>双创解禁行业分布（区间合计，亿元）</h2>\n    '
+                  '<div class="sub">创业板＋科创板，不含港股｜第三方行业口径</div>', text, count=1)
     # 上游脚本从未写入这三处占位，构建期用同源数据静态填充。
     text = text.replace('<b id="m-dec-total"></b>',
                         '<b id="m-dec-total">%s</b>' % format(round(d["dec_total"]), ","), 1)

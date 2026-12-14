@@ -98,6 +98,9 @@ unlock_logic = (ROOT / "unlock-logic.html").read_text(encoding="utf-8")
 require(all('id="%s"></b>' % item not in page for item in ("m-dec-total", "m-dec-cnt", "m-hk-events")
             for page in (unlock, unlock_logic)),
         "unlock summary placeholders must be filled")
+require(all("双创解禁行业分布（区间合计，亿元）" in page and "创业板＋科创板，不含港股" in page
+            for page in (unlock, unlock_logic)),
+        "unlock industry chart must state the dual-innovation scope")
 industry = (ROOT / "industry.html").read_text(encoding="utf-8")
 industry_logic = (ROOT / "industry-logic.html").read_text(encoding="utf-8")
 home_page = (ROOT / "index.html").read_text(encoding="utf-8")
