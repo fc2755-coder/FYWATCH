@@ -846,6 +846,9 @@ def pinned_unlock(unlock, pin, today):
         ("top", 0, 5, 7),
         ("dec_top", 0, 3, 5),
         ("jan_top", 0, 3, 5),
+        # 个股跌出月度 Top10 时，退而取按日分布（金额为当日合计）。
+        ("dec_daily", 0, 2, 1),
+        ("jan_daily", 0, 2, 1),
     )
     year = unlock["cutoff"][:4]
     for key, date_index, name_index, amount_index in layouts:
