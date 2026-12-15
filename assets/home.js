@@ -39,7 +39,15 @@
     text('industry-date',i.date||'—');text('industry-leader',i.leader_name||'—');
     text('industry-leader-score','一级行业得分第一 · '+num(i.leader_score,1)+' 分');
     scoreRanking('industry-top5',i.recommend_top5);scoreRanking('industry-bottom5',i.avoid_top5);
-    text('global-asof','已载入');
+    function md(v){return v?String(v).slice(5):'—'}
+    function todayMD(){var d=new Date(),b=new Date(d.getTime()+(d.getTimezoneOffset()+480)*60000);return (b.getMonth()+1<10?'0':'')+(b.getMonth()+1)+'-'+(b.getDate()<10?'0':'')+b.getDate()}
+    text('upd-fund',md(f.date)+' 周度');
+    text('upd-industry',md(i.date)+' 周度');
+    text('upd-unlock',md(u.date)+' 日度');
+    text('upd-national',md(n.date)+' 日度');
+    text('upd-netbuy',md(m.net_buy_date)+' 日度');
+    text('upd-natlive',todayMD()+' 实时');
+    text('upd-marginlive',todayMD()+' 实时');
   }
   render(summary);
   function refreshSummary(){if(location.protocol.indexOf('http')!==0)return;fetch('data/summary.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(render).catch(function(){})}

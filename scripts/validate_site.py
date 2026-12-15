@@ -122,8 +122,14 @@ nb_dates = json_after(national, "var NB_DATES = ")
 require(summary_data["margin"]["net_buy_date"].endswith(nb_dates[-1]),
         "overview margin net-buy date must match the national net-buy series")
 require("hero-tags" not in home_page, "overview hero module tags must be removed")
-require("国家队盘中收益率" in home_page and "两融盘中平均维保比例" in home_page,
-        "overview refresh rows must include national returns and full margin label")
+require(all(item in home_page for item in
+            ("公募基金", "行业比较", "解禁", "国家队", "两融净买入", "国家队持仓收益率", "两融维保比例推算")),
+        "overview data panel must list the core indicators")
+require(all(item in home_script for item in ("upd-fund", "upd-industry", "upd-unlock", "upd-national",
+                                             "upd-netbuy", "upd-natlive", "upd-marginlive")),
+        "overview data panel must be filled from the summary")
+require("重点检查" not in home_page and "15 秒" not in home_page,
+        "overview data panel must not show refresh intervals")
 require("data/national_live.js" in home_page and "national-live-note" in home_page,
         "overview national live-return module missing")
 require("function liveNational" in home_script and "setInterval(function(){if(tradingNow())liveNational()},15000)" in home_script,
