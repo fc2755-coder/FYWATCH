@@ -993,12 +993,30 @@ def fed_summary(sources):
     }
 
 
+def balance_divs(markup):
+    """丢弃没有对应开标签的 </div>，与浏览器解析行为一致，避免提前闭合外层容器。"""
+    result = []
+    depth = 0
+    index = 0
+    for match in re.finditer(r"<div\b[^>]*>|</div>", markup):
+        token = match.group(0)
+        if token.startswith("</") and depth == 0:
+            result.append(markup[index:match.start()])
+            index = match.end()
+            continue
+        depth += -1 if token.startswith("</") else 1
+        result.append(markup[index:match.end()])
+        index = match.end()
+    result.append(markup[index:])
+    return "".join(result)
+
+
 def build_fed(sources):
     index_html = sources["index"]
     body = index_html[index_html.index("<body"):index_html.index("</body>")]
     start = body.index('<nav class="toc">')
     end = body.index('<script src="echarts.min.js">')
-    content = body[start:end].rstrip()
+    content = balance_divs(body[start:end].rstrip())
     stamp = re.search(r'政策利率\s*<b>([^<]+)</b>\s*·\s*([^<]+)<br>\s*([^<]+)', body)
     chips = []
     if stamp:
