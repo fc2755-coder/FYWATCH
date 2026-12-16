@@ -186,6 +186,11 @@ def finish_page(body, title):
     body = re.sub(r'<meta name="robots"[^>]*>\s*', "", body)
     body = body.replace("</head>", assets_and_refresh(title) + "\n</head>", 1)
     body = body.replace("</body>", DISCLAIMER + '<script src="assets/site.js"></script>\n</body>', 1)
+    # 数据脚本加版本号，避免浏览器沿用旧缓存导致页面显示上一交易日快照。
+    stamp = datetime.now(BJT).strftime("%Y%m%d%H%M%S")
+    for name in ("margin", "national_live"):
+        body = re.sub(r'<script src="data/%s\.js(?:\?v=[^"]*)?"></script>' % name,
+                      '<script src="data/%s.js?v=%s"></script>' % (name, stamp), body)
     return sanitize_sources(ensure_script_ids(body))
 
 
@@ -980,6 +985,12 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source, i
     index_text = read(index_path)
     index_text = re.sub(r'<script id="summaryData">.*?</script>',
                         '<script id="summaryData">' + summary_js + '</script>', index_text, count=1, flags=re.S)
+    # 数据脚本加版本号，避免浏览器沿用旧缓存（例如份额快照停留在上一个交易日）。
+    stamp = summary["generated_at"].replace("-", "").replace(":", "").replace(" ", "")
+    for name in ("margin", "national_live"):
+        index_text = re.sub(r'<script src="data/%s\.js(?:\?v=[^"]*)?"></script>' % name,
+                            '<script src="data/%s.js?v=%s"></script>' % (name, stamp),
+                            index_text, count=1)
     if 'assets/protect.js' not in index_text:
         index_text = index_text.replace(
             '</head>',
