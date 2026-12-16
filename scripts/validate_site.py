@@ -323,11 +323,13 @@ require("市场表现" not in home_page and "market.html" not in home_page,
 
 fed_page = (ROOT / "fed.html").read_text(encoding="utf-8")
 require(all(chart in fed_page for chart in
-            ('id="c_fed_path"', 'id="c_fed_dot"', 'id="c_fed_taylor"', 'id="c_fed_pce"', 'id="c_fed_claims"')),
-        "fed charts missing")
-require(fed_page.count('class="fed-card"') == 4, "fed must render four cards")
-require("CME 利率期货指引加息次数" in fed_page, "fed headline missing")
-require('href="fed.html"' in home_page, "overview nav must link to the fed page")
+            ("c_cme", "c_cumpath", "c_spread", "c_curve", "c_bei", "c_dot", "c_sep",
+             "c_pce", "c_un", "c_dyn", "c_sens", "c_diff", "c_claims", "c_claims2")),
+        "fed port must keep all source charts")
+require('class="verdict"' in fed_page and 'id="memtab"' in fed_page and 'id="live-fedspeak"' in fed_page,
+        "fed port must keep the verdict block and voter sections")
+require('id="fed-hikes"' in home_page and 'href="fed.html"' in home_page,
+        "overview fed card missing")
 
 node = shutil.which("node")
 if node:

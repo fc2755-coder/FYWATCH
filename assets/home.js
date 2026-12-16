@@ -48,6 +48,10 @@
     text('upd-netbuy',md(m.net_buy_date)+' 日度');
     text('upd-natlive',todayMD()+' 实时');
     text('upd-marginlive',todayMD()+' 实时');
+    var fd=s.fed||{},bx=fd.boxes||[];
+    text('fed-date',fd.date||'—');
+    text('fed-hikes',fd.hikes!=null?num(fd.hikes,1)+' 次':'—');
+    ['fed-dot','fed-taylor','fed-diff','fed-claims'].forEach(function(id,i){var b=bx[i];text(id,b?(b.value+b.unit):'—');});
   }
   render(summary);
   function refreshSummary(){if(location.protocol.indexOf('http')!==0)return;fetch('data/summary.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(render).catch(function(){})}

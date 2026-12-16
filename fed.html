@@ -1,57 +1,797 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><script src="assets/echarts.min.js"></script><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/modules.css"><script src="assets/protect.js"></script><title>美联储跟踪｜政策利率与加息指引｜FYWATCH</title>
-</head><body class="fy-source-page fy-fed-page"><header class="fy-header"><div class="fy-header-inner">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>.fy-fed-src{
+  --bg:#f4f5f7;--card:#fff;--ink:#14161a;--ink2:#5a6170;--ink3:#98a0ad;
+  --line:#e7e9ed;--line2:#f3f4f7;
+  --up:#c0392b;--upbg:#fdf1ef;--down:#1e8449;--downbg:#eef8f2;
+  --amber:#b7791f;--amberbg:#fdf6e7;
+  --blue:#1f3a93;--blue2:#4a6bb5;--blue3:#8fa6d4;--bluebg:#eef2fb;
+  --teal:#0e7490;--tealbg:#e8f4f7;
+}.fy-fed-src *{box-sizing:border-box;margin:0;padding:0}.fy-fed-src{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}.fy-fed-src .wrap{max-width:1380px;margin:0 auto;padding:0 18px 50px}.fy-fed-src .red{color:var(--up)}.fy-fed-src .green{color:var(--down)}.fy-fed-src .amber{color:var(--amber)}.fy-fed-src .blue{color:var(--blue)}.fy-fed-src header.top{background:linear-gradient(135deg,#14294f,#1f3a93 55%,#2e5c8a);color:#fff;padding:16px 0 14px}.fy-fed-src .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.fy-fed-src .brand{font-size:11px;letter-spacing:2px;opacity:.7;font-weight:600}.fy-fed-src h1{font-size:20px;font-weight:700;margin-top:2px}.fy-fed-src .stamp{font-size:11px;opacity:.85;text-align:right;line-height:1.65}.fy-fed-src nav.toc{position:sticky;top:0;z-index:50;background:rgba(244,245,247,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin-bottom:14px}.fy-fed-src nav.toc .wrap{display:flex;gap:4px;padding:7px 18px;overflow-x:auto}.fy-fed-src nav.toc a{flex:0 0 auto;font-size:12px;color:var(--ink2);text-decoration:none;padding:4px 10px;border-radius:6px;white-space:nowrap}.fy-fed-src nav.toc a:hover{background:#e5e8ee;color:var(--ink)}.fy-fed-src .verdict{background:var(--card);border-radius:10px;box-shadow:0 1px 3px rgba(16,24,40,.07);padding:14px 18px;margin-bottom:14px}.fy-fed-src .vh{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}.fy-fed-src .vh .tag{background:var(--blue);color:#fff;font-size:10.5px;padding:2px 8px;border-radius:20px}.fy-fed-src .vg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:1180px){.fy-fed-src .vg{grid-template-columns:repeat(2,1fr)}}.fy-fed-src .vc{background:var(--line2);border-radius:8px;padding:10px 12px;border-top:3px solid var(--blue)}.fy-fed-src .vc.r{border-top-color:var(--up)}.fy-fed-src .vc.g{border-top-color:var(--down)}.fy-fed-src .vc.a{border-top-color:var(--amber)}.fy-fed-src .vc .k{font-size:10.5px;color:var(--ink3)}.fy-fed-src .vc .v{font-size:22px;font-weight:700;letter-spacing:-.5px;line-height:1.25;margin:1px 0}.fy-fed-src .vc .v small{font-size:11px;font-weight:500;color:var(--ink2);margin-left:2px}.fy-fed-src .vc .n{font-size:11px;color:var(--ink2);line-height:1.4}.fy-fed-src section.blk{background:var(--card);border-radius:10px;box-shadow:0 1px 3px rgba(16,24,40,.07);padding:16px 18px;margin-bottom:14px}.fy-fed-src .bh{display:flex;align-items:baseline;gap:10px;margin-bottom:3px;flex-wrap:wrap}.fy-fed-src .bh .no{background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;flex:0 0 auto}.fy-fed-src .bh h2{font-size:16px;font-weight:700}.fy-fed-src .bh .sub{font-size:12px;color:var(--ink3)}.fy-fed-src .q{font-size:12.5px;color:var(--ink);margin:0 0 12px;padding:8px 12px;background:var(--bluebg);
+  border-left:3px solid var(--blue);border-radius:0 6px 6px 0;line-height:1.55}.fy-fed-src .q b{font-weight:700}.fy-fed-src .q.r{background:var(--upbg);border-left-color:var(--up)}.fy-fed-src .q.g{background:var(--downbg);border-left-color:var(--down)}.fy-fed-src .q.a{background:var(--amberbg);border-left-color:var(--amber)}.fy-fed-src .q .lbl{font-size:10.5px;font-weight:700;color:var(--blue);letter-spacing:.5px;margin-right:6px}.fy-fed-src .q.r .lbl{color:var(--up)}.fy-fed-src .q.g .lbl{color:var(--down)}.fy-fed-src .q.a .lbl{color:var(--amber)}.fy-fed-src .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fy-fed-src .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fy-fed-src .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.fy-fed-src .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:1040px){.fy-fed-src .g2,.fy-fed-src .g3,.fy-fed-src .g4,.fy-fed-src .g5{grid-template-columns:1fr}}.fy-fed-src .mt{margin-top:14px}.fy-fed-src .pn{background:var(--line2);border-radius:8px;padding:11px 13px}.fy-fed-src .pt{font-size:12.5px;font-weight:600;margin-bottom:2px}.fy-fed-src .pq{font-size:11px;color:var(--ink3);margin-bottom:6px;line-height:1.45}.fy-fed-src .cap{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.5;padding-top:6px;border-top:1px dashed var(--line)}.fy-fed-src .cap b{color:var(--ink)}.fy-fed-src .cap .k{color:var(--ink3);font-weight:600}.fy-fed-src .chart{width:100%;height:260px}.fy-fed-src .chart.sm{height:210px}.fy-fed-src .chart.xs{height:175px}.fy-fed-src .chart.lg{height:300px}.fy-fed-src .kp{background:var(--line2);border-radius:7px;padding:9px 11px;text-align:center}.fy-fed-src .kp .k{font-size:10.5px;color:var(--ink3);margin-bottom:1px}.fy-fed-src .kp .v{font-size:19px;font-weight:700;letter-spacing:-.3px}.fy-fed-src .kp .v small{font-size:10.5px;font-weight:500;color:var(--ink2)}.fy-fed-src .kp .d{font-size:10.5px;color:var(--ink2);margin-top:1px;line-height:1.35}.fy-fed-src table{width:100%;border-collapse:collapse;font-size:12px}.fy-fed-src th,.fy-fed-src td{padding:6px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.fy-fed-src th{font-size:11px;color:var(--ink3);font-weight:600;background:var(--line2);white-space:nowrap}.fy-fed-src tbody tr:hover{background:#fafbfc}.fy-fed-src td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.fy-fed-src .tw{overflow-x:auto}.fy-fed-src .badge{font-size:10.5px;padding:1px 7px;border-radius:20px;font-weight:600;white-space:nowrap;display:inline-block}.fy-fed-src .bh_{background:var(--upbg);color:var(--up)}.fy-fed-src .bd_{background:var(--downbg);color:var(--down)}.fy-fed-src .bm_{background:#eef0f3;color:var(--ink2)}.fy-fed-src .bt_{background:var(--tealbg);color:var(--teal)}.fy-fed-src .mini{font-size:10.5px;color:var(--ink3);display:block;margin-top:1px;line-height:1.35}.fy-fed-src .memtab{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}.fy-fed-src .memtab th{background:var(--line2);font-size:10.5px;padding:6px 3px;text-align:center;white-space:nowrap}.fy-fed-src .memtab th.nm{text-align:left;padding-left:9px;min-width:132px}.fy-fed-src .memtab td{padding:4px 3px;text-align:center;border-bottom:1px solid var(--line2)}.fy-fed-src .memtab td.nm{text-align:left;padding-left:9px;white-space:nowrap}.fy-fed-src .memtab td.nm b{font-size:12px}.fy-fed-src .memtab td.say{text-align:left;font-size:11.5px;color:var(--ink2);line-height:1.45;padding-left:9px}.fy-fed-src .memtab tr.out td{background:#fbfcfd}.fy-fed-src .memtab tr.out td.nm b{color:var(--ink2)}.fy-fed-src .cell{display:inline-block;width:24px;height:18px;border-radius:4px;line-height:18px;font-size:9.5px;font-weight:700}.fy-fed-src .c3{background:#1f3a93;color:#fff}.fy-fed-src .c2{background:#5a7fc4;color:#fff}.fy-fed-src .c1{background:#b9c9e6;color:#1f3a93}.fy-fed-src .c0{background:#eef0f3;color:var(--ink3)}.fy-fed-src .cx{background:#f7f8fa;color:#c5c9d1;border:1px dashed #dfe2e7}.fy-fed-src .leg{display:flex;gap:14px;align-items:center;font-size:11px;color:var(--ink3);margin-top:9px;flex-wrap:wrap}.fy-fed-src .leg i{display:inline-block;width:15px;height:11px;border-radius:3px;vertical-align:middle;margin-right:4px}.fy-fed-src .leg .sep{width:1px;height:12px;background:var(--line)}.fy-fed-src .mech{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:1040px){.fy-fed-src .mech{grid-template-columns:1fr}}.fy-fed-src .mc{border-radius:8px;padding:12px 14px;border-top:3px solid var(--blue3);background:var(--line2)}.fy-fed-src .mc.r{border-top-color:var(--up);background:var(--upbg)}.fy-fed-src .mc.g{border-top-color:var(--down);background:var(--downbg)}.fy-fed-src .mc.b{border-top-color:var(--blue);background:var(--bluebg)}.fy-fed-src .mc.t{border-top-color:var(--teal);background:var(--tealbg)}.fy-fed-src .mc .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.fy-fed-src .mc .t{font-size:13px;font-weight:700}.fy-fed-src .mc .p{font-size:12px;font-weight:700;white-space:nowrap}.fy-fed-src .mc .r{font-size:11.5px;color:var(--ink2);line-height:1.55}.fy-fed-src .mc .r b{color:var(--ink)}.fy-fed-src .mc .tm{font-size:11px;color:var(--ink3);margin-top:7px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.12)}.fy-fed-src .mc .tm b{color:var(--ink)}.fy-fed-src .rot{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:1040px){.fy-fed-src .rot{grid-template-columns:1fr}}.fy-fed-src .rotc{border-radius:8px;padding:12px 14px}.fy-fed-src .rotc.out{background:#f7f8fa;border:1px solid var(--line)}.fy-fed-src .rotc.in{background:var(--bluebg);border:1px solid #d5deef}.fy-fed-src .rotc .rh{font-size:12.5px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}.fy-fed-src .rotc .rh span{font-size:11px;font-weight:600;color:var(--ink3)}.fy-fed-src .roti{padding:7px 0;border-bottom:1px dashed rgba(0,0,0,.09)}.fy-fed-src .roti:last-child{border-bottom:none}.fy-fed-src .roti .n{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.fy-fed-src .roti .n .score{font-size:10.5px;font-weight:700;padding:0 6px;border-radius:10px}.fy-fed-src .roti .x{font-size:11.5px;color:var(--ink2);line-height:1.5;margin-top:2px}.fy-fed-src .roti .x b{color:var(--ink)}.fy-fed-src .tl{position:relative;padding-left:22px}.fy-fed-src .tl:before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}.fy-fed-src .tli{position:relative;padding:7px 0 7px 4px}.fy-fed-src .tli:before{content:'';position:absolute;left:-19px;top:12px;width:9px;height:9px;border-radius:50%;
+  background:#fff;border:2.5px solid var(--blue)}.fy-fed-src .tli.now:before{border-color:var(--up);background:var(--up)}.fy-fed-src .tli .d{font-size:11px;color:var(--ink3);font-weight:600}.fy-fed-src .tli .t{font-size:12.5px;font-weight:600;margin:1px 0 2px}.fy-fed-src .tli .x{font-size:11.5px;color:var(--ink2);line-height:1.5}.fy-fed-src .tli .x b{color:var(--ink)}.fy-fed-src .foot{font-size:11px;color:var(--ink3);line-height:1.7;padding:4px 2px}.fy-fed-src .foot b{color:var(--ink2)}.fy-fed-src .part{margin:22px 0 12px}.fy-fed-src .part-h{display:flex;align-items:baseline;gap:12px;padding:10px 16px;border-radius:9px;
+  background:linear-gradient(90deg,#14294f,#1f3a93);color:#fff}.fy-fed-src .part-h .pno{font-size:13px;font-weight:700;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:5px}.fy-fed-src .part-h .psub{font-size:12px;opacity:.82;margin-left:auto}.fy-fed-src .cmeleg{display:flex;gap:12px;align-items:center;justify-content:center;
+  font-size:11px;color:var(--ink3);margin-top:4px;flex-wrap:wrap}.fy-fed-src .cmeleg span{display:inline-flex;align-items:center;gap:4px}.fy-fed-src .cmeleg .cl{font-weight:600;color:var(--ink2)}.fy-fed-src .cmeleg i{display:inline-block;width:16px;height:12px;border-radius:3px}</style><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/modules.css"><script src="assets/protect.js"></script><title>美联储跟踪｜政策利率与加息指引｜FYWATCH</title>
+</head><body class="fy-fed-page"><header class="fy-header"><div class="fy-header-inner">
 <a class="fy-brand" href="index.html"><span class="fy-logo">FY</span><span class="fy-brand-text">FYWATCH<small>市场仪表盘</small></span></a>
 <nav class="fy-nav" aria-label="主导航"><a href="index.html">总览</a><a href="insight.html">本周解读</a><a href="national.html">国家队</a><a href="margin.html">两融</a><a href="fund.html">公募基金</a><a href="industry.html">行业比较</a><a href="unlock.html">解禁</a><a class="active" href="fed.html">美联储</a></nav>
 <div class="fy-header-status"><i class="fy-status-dot"></i><span>盘中自动跟踪</span><span class="fy-clock" data-fy-clock>--:--:--</span></div>
 </div></header>
-<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET DASHBOARD</div><h1>美联储跟踪｜政策利率与加息指引</h1><p>CME 利率期货隐含的加息次数，与点阵图、泰勒规则、通胀扩散指数和就业数据对照。</p><div class="fy-chip-row"><span class="fy-chip live">2026-12-16 CME</span><span class="fy-chip">政策利率上沿 4.25%</span><span class="fy-chip">点阵图 · 泰勒规则 · PCE · 初请</span></div></div><div class="fy-module-actions"></div></section><div class="fy-auto-note"><span><i></i>数据来源 FYFEDWATCH；CME 期货为人工录入，点阵图与泰勒规则为最近一次 SEP 与模型口径。</span></div><div class="fed-wrap"><section class="fed-hero"><div class="fed-big"><div class="fed-big-value">2.0<small>次</small></div><div class="fed-big-label">CME 利率期货指引加息次数（2027 峰值）</div><div class="fed-big-sub">峰值 +50.8bp（6/9 会议），年末回落至 +36.9bp（约 1.5 次）</div><div class="fed-big-note">6/9见顶，年末回落至+37bp｜已在定价2027下半年降息</div></div><div class="fed-hero-chart"><div class="fed-mini-title">CME 隐含累计加息路径（bp）</div><div class="fed-chart" id="c_fed_path"></div></div></section><section class="fed-grid"><article class="fed-card"><div class="fed-card-head"><span class="fed-label">美联储点阵图指引</span></div><div class="fed-value">+50~75<small>bp</small></div><div class="fed-hikes">指引加息 <b>2.0 / 3.0</b> 次</div><div class="fed-note">2028年才降息｜与CME冲突</div><div class="fed-mini-title">点阵图分布（人数）</div><div class="fed-mini" id="c_fed_dot"></div></article><article class="fed-card"><div class="fed-card-head"><span class="fed-label">泰勒规则基准指引</span></div><div class="fed-value">+114<small>bp</small></div><div class="fed-hikes">指引加息 <b>4.6</b> 次</div><div class="fed-note">r*=1.4% → 合理利率5.39%｜当前上沿4.25%</div><div class="fed-mini-title">当前上沿 vs 泰勒合理利率（%）</div><div class="fed-mini" id="c_fed_taylor"></div></article><article class="fed-card"><div class="fed-card-head"><span class="fed-label">通胀：PCE通胀扩散指数</span></div><div class="fed-value">52<small>%</small></div><div class="fed-note">199个PCE分项涨幅超3%｜疫情前32%</div><div class="fed-mini-title">核心 PCE 同比（%）</div><div class="fed-mini" id="c_fed_pce"></div></article><article class="fed-card"><div class="fed-card-head"><span class="fed-label">就业：初请四周均值</span></div><div class="fed-value">19.2<small>万</small></div><div class="fed-note">2018年以来最低｜就业不构成制约</div><div class="fed-mini-title">初请四周均值（万人）</div><div class="fed-mini" id="c_fed_claims"></div></article></section><div class="fed-source">口径：加息次数按 25bp 折算；CME 峰值取逐次会议期望累计加息最大值，年末为最后一次会议读数。数据日期：CME 2026-12-16、初请 2026-12-05、核心 PCE 2026-10-01。</div></div><script>
+<section class="fy-module-intro"><div class="fy-module-heading"><div class="fy-eyebrow">FYWATCH / MARKET DASHBOARD</div><h1>美联储跟踪｜政策利率与加息指引</h1><p>CME 利率期货与机构定价、美债定价，以及点阵图、泰勒规则、初请与扩散指数、票委态度。</p><div class="fy-chip-row"><span class="fy-chip live">政策利率 4.00%–4.25%</span><span class="fy-chip">CME 2026-12-16</span><span class="fy-chip">CME · 点阵图 · 泰勒规则 · 初请</span></div></div><div class="fy-module-actions"></div></section><div class="fy-auto-note"><span><i></i>数据来源 FYFEDWATCH；CME 期货为人工录入，点阵图与泰勒规则为最近一次 SEP 与模型口径。</span></div><div class="fy-fed-src"><nav class="toc"><div class="wrap">
+  <a href="#p1"><b>一、市场预期</b></a>
+  <a href="#s11">1.1 CME加息预期</a><a href="#s12">1.2 机构定价</a>
+  <a href="#s13">1.3 美债定价</a>
+  <a href="#p2"><b>二、美联储情况</b></a>
+  <a href="#s21">2.1 点阵图</a><a href="#s22">2.2 泰勒规则</a>
+  <a href="#s23">2.3 初请·扩散</a><a href="#s24">2.4 票委态度</a>
+</div></nav>
+
+<div class="wrap">
+
+<div class="verdict">
+  <div class="vh"><span class="tag">核心分歧</span>市场与联储对"终点在哪"给出不同答案</div>
+  <div class="vg">
+    <div class="vc a"><div class="k">CME 2027峰值</div><div class="v amber">+51<small>bp</small></div>
+      <div class="n">6/9见顶，年末回落至+37bp<br><b>已在定价2027下半年降息</b></div></div>
+    <div class="vc r"><div class="k">点阵图 2027</div><div class="v red">+50~75<small>bp</small></div>
+      <div class="n">2028年才降息<br><b>与CME冲突</b></div></div>
+    <div class="vc r"><div class="k">泰勒规则基准</div><div class="v red">+114<small>bp</small></div>
+      <div class="n">r*=1.4% → 合理利率5.39%<br>当前上沿4.25%</div></div>
+    <div class="vc r"><div class="k">通胀扩散指数</div><div class="v red">52<small>%</small></div>
+      <div class="n">199个PCE分项涨幅超3%<br>疫情前32%</div></div>
+    <div class="vc g"><div class="k">初请四周均值</div><div class="v green">19.2<small>万</small></div>
+      <div class="n">2018年以来最低<br>就业不构成制约</div></div>
+  </div>
+</div>
+
+<!-- ================= 一、市场预期 ================= -->
+<div class="part" id="p1">
+  <div class="part-h"><span class="pno">一</span>市场预期
+    <span class="psub">市场真金白银在定价什么 · 4个层次</span></div>
+</div>
+
+<!-- 1.1 CME -->
+<section class="blk" id="s11">
+  <div class="bh"><span class="no">1.1</span><h2>CME 加息预期</h2><span class="sub">联邦基金期货隐含概率分布</span></div>
+  <div class="q a"><span class="lbl">回答</span>市场认为每次会议加到多少？<b>概率最高区间从1月的425-450，3月起稳定在450-475（即累计加息2次）</b>。</div>
+
+  <div class="pn"><div class="pt">各次会议的利率区间概率分布</div>
+    <div class="pq">横轴为政策利率目标区间，纵轴为会议日期。颜色越深概率越高。<b>当前区间 400-425</b></div>
+    <div id="c_cme" class="chart lg"></div>
+    <div class="cmeleg">
+      <span><i style="background:#bfe3f5;border:1px solid #8fc9e6"></i><b>蓝色 = 该次会议政策利率大概率的目标区间</b></span>
+      <span><i style="background:#fff;border:1px solid #e3e6ea"></i>其他区间</span>
+    </div>
+    <div class="cap"><span class="k">读法</span> 1月会议 82.7% 落在 <b>425-450</b>（加息1次）；3月 53.9% 落在 <b>450-475</b>（累计2次）；此后众数区间<b>不再上移</b>——市场定价<b>3月后停止加息</b></div>
+  </div>
+
+  <div class="g2 mt">
+    <div class="pn"><div class="pt">CME 隐含的加息路径（期望值）</div>
+      <div class="pq">按概率加权计算的期望政策利率，减去当前中值4.125%</div>
+      <div id="c_cumpath" class="chart"></div>
+      <div class="cap"><span class="k">关键发现</span> <b>驼峰形态</b>：6/9见顶 <b class="red">+50.8bp</b>，随后回落至11/17的 <b class="amber">+36.9bp</b>。<b>市场已在定价2027下半年降息约0.5次</b>——这与点阵图"2028年才降息"直接冲突</div></div>
+    <div class="pn"><div class="pt">逐次会议关键读数</div>
+      <div class="pq">概率最高区间 + 期望累计加息</div>
+      <div class="tw"><table>
+        <thead><tr><th>会议</th><th>众数区间</th><th class="num">概率</th><th class="num">期望累计</th></tr></thead>
+        <tbody>
+          <tr><td><b>1/27/2027</b></td><td>425-450</td><td class="num">82.7%</td><td class="num red">+20.7bp</td></tr>
+          <tr><td><b>3/17/2027</b></td><td>450-475</td><td class="num">53.9%</td><td class="num red">+37.0bp</td></tr>
+          <tr><td><b>4/28/2027</b></td><td>450-475</td><td class="num">50.2%</td><td class="num red">+43.7bp</td></tr>
+          <tr style="background:var(--amberbg)"><td><b>6/9/2027</b></td><td>450-475</td><td class="num">44.7%</td><td class="num red"><b>+50.8bp 峰值</b></td></tr>
+          <tr><td><b>7/28/2027</b></td><td>450-475</td><td class="num">43.8%</td><td class="num">+49.7bp</td></tr>
+          <tr><td><b>9/15/2027</b></td><td>450-475</td><td class="num">41.4%</td><td class="num amber">+46.7bp</td></tr>
+          <tr><td><b>11/17/2027</b></td><td>450-475</td><td class="num">33.5%</td><td class="num amber">+36.9bp</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cap"><span class="k">信号</span> 11/17出现 <b>3.1%</b> 的降息概率（350-375/375-400区间），且400-425概率回升至14.4%——<b>市场预期年内转向</b></div></div>
+  </div>
+</section>
+
+<!-- 1.2 机构 -->
+<section class="blk" id="s12">
+  <div class="bh"><span class="no">1.2</span><h2>外资机构观点</h2><span class="sub">2027年加息幅度 · 终点时点 · 观点变化</span></div>
+  <div class="q"><span class="lbl">回答</span>机构怎么看？<b>分歧很大</b>：从花旗的"2027年转降息"到摩根士丹利的"连加三次"，跨度超过125bp。<b>注意观点的时点与变化方向</b>。</div>
+
+  <div class="pn"><div class="pt">机构观点明细：最新时点与相较过去的变化</div>
+    <div class="pq">按鹰鸽排序。<b>"变化"列是判断机构是否在转向的关键</b></div>
+    <div class="tw"><table>
+      <thead><tr><th>机构</th><th class="num">2027加息</th><th>终点时点</th><th>观点时间</th><th>相较过去的变化</th><th>核心逻辑</th></tr></thead>
+      <tbody>
+        <tr><td><b>摩根士丹利</b></td><td class="num red"><b>+75bp</b></td><td>1月、3月、4月连加三次</td><td>2026-12-11</td><td><span class="badge bh_">维持最鹰</span> 全场唯一看三次加息</td><td>认为通胀黏性被低估</td></tr>
+        <tr style="background:var(--amberbg)"><td><b>高盛</b></td><td class="num red">+50bp</td><td><b>最后一次加息提前至1月</b></td><td><b>2026-12-16</b></td><td><span class="badge bh_">终点前移</span> 从3月→1月<br><span class="mini">幅度未变，但节奏判断改变</span></td><td>因威廉姆斯暗示<b>不太可能维持渐进式加息节奏</b>，故提前终点</td></tr>
+        <tr><td><b>德意志银行</b></td><td class="num">+50bp</td><td>1月、3月各25bp</td><td>2026-12-14</td><td><span class="badge bm_">交易止损</span> 因10Y-2Y收窄至11.7bp<br><span class="mini">已退出陡峭化交易</span></td><td>曲线形态不支持继续陡峭化</td></tr>
+        <tr><td><b>瑞银</b></td><td class="num">+50bp</td><td>1月、3月各25bp</td><td>2026-12-10</td><td><span class="badge bh_">上调</span> 此前仅预测3月一次<br><span class="mini">本次新增1月加息</span></td><td>通胀黏性超预期</td></tr>
+        <tr><td><b>荷兰国际集团</b></td><td class="num">+25bp</td><td>1月加息后转向</td><td>2026-12-15</td><td><span class="badge bm_">维持</span></td><td>"债券市场需要的不仅是通胀见顶，更是通胀放缓"</td></tr>
+        <tr><td><b>美银（调查）</b></td><td class="num">—</td><td><b>59%→2027Q1</b>；85%→7月前</td><td>2026-12-15</td><td><span class="badge bm_">月度调查</span> 38%选3月、21%选1月、14%选4月</td><td>买方共识比点阵图更接近CME</td></tr>
+        <tr><td><b>东方汇理</b></td><td class="num">—</td><td>—</td><td>2026-12-15</td><td><span class="badge bm_">警示</span></td><td>"市场或再度低估通胀"，看好长期通胀挂钩债券</td></tr>
+        <tr><td><b>SoFi</b></td><td class="num">—</td><td>谨慎推进</td><td>2026-12-15</td><td><span class="badge bm_">警示</span></td><td>"美联储如履薄冰"，需避免引发衰退</td></tr>
+        <tr style="background:var(--downbg)"><td><b>花旗</b></td><td class="num green">转降</td><td>预计2027年中后期降息</td><td>2026-12-11</td><td><span class="badge bd_">反向</span> 唯一看降息<br><span class="mini">认为政策利率预测下行风险大于上行</span></td><td>认为本轮是<b>"信号型"加息</b>而非"抑制型"，通胀降下来后可撤回</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">关键变化</span> <b>高盛12/16把终点从3月提前到1月</b>（幅度未变、节奏改变）——这是最新且最重要的机构转向信号，触发因素是威廉姆斯当天的讲话</div>
+  </div>
+</section>
+
+<!-- 1.3 美债 -->
+<section class="blk" id="s13">
+  <div class="bh"><span class="no">1.3</span><h2>美债对加息的定价</h2><span class="sub">2Y vs 政策利率上沿 · 10Y-2Y 曲线</span></div>
+  <div class="q"><span class="lbl">回答</span>债券市场怎么定价？<b>2Y利差+47bp（定价继续加息），10Y-2Y仅+14bp（距倒挂一步之遥）</b>——两者都指向"接近尾声"。</div>
+
+  <div class="g2">
+    <div class="pn"><div class="pt">2Y美债 vs 政策利率上沿</div>
+      <div class="pq"><b>这张图回答：市场认为政策利率还会往哪走？</b>利差&gt;0 = 定价继续加息；&lt;0 = 定价降息</div>
+      <div id="c_spread" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 当前 <b>+47bp</b>（年内高点9月+88bp）。<b>收窄是因为2Y在跌、不是政策利率在降</b>——市场在把加息终点往前挪，而非转向降息</div></div>
+    <div class="pn"><div class="pt">曲线形态：10Y-2Y 利差</div>
+      <div class="pq"><b>这张图回答：加息周期走到哪一步？</b>历史上每次加息终点都对应曲线倒挂或接近倒挂</div>
+      <div id="c_curve" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 仅 <b>+14bp</b>（德银12/14报11.7bp，两年最低）。<b>再加息1–2次大概率倒挂</b>，对应周期尾声</div></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">10Y 盈亏平衡通胀率（T10YIE）——通胀预期的市场定价</div>
+    <div class="pq"><b>这张图回答：市场认为未来10年通胀会是多少？</b>它由名义国债减去同期TIPS得出，是市场用真金白银投出的通胀预期</div>
+    <div id="c_bei" class="chart"></div>
+    <div class="cap"><span class="k">怎么读</span> ① <b>看绝对水平</b>：2.07% 略高于2%目标，说明市场认为通胀会长期略高于目标，但<b>没有脱锚</b>（脱锚通常指&gt;2.5%）；② <b>看方向</b>：从2026年高点回落说明市场对通胀的担忧在缓解；③ <b>看与政策的配合</b>：沃什反复引用此指标为"积极信号"，因为预期锚定是加息有效的前提——<b>若盈亏平衡持续上行，说明加息尚未奏效</b></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">美债端关键指标</div>
+    <div class="tw"><table>
+      <thead><tr><th>指标</th><th class="num">当前</th><th>隐含定价</th><th>与CME是否一致</th></tr></thead>
+      <tbody>
+        <tr><td><b>2Y美债</b></td><td class="num">4.72%</td><td>相对上沿+47bp → 定价继续加息约2次</td><td><span class="badge bd_">一致</span> CME峰值+50.8bp</td></tr>
+        <tr><td><b>10Y-2Y利差</b></td><td class="num">+14bp</td><td>距倒挂1–2次加息 → 周期尾声</td><td><span class="badge bd_">一致</span> 支持"3月后停止"</td></tr>
+        <tr><td><b>10Y美债</b></td><td class="num">4.86%</td><td>长端未大幅上行，反映长期增长预期平稳</td><td><span class="badge bm_">中性</span></td></tr>
+        <tr><td><b>10Y实际利率</b></td><td class="num">2.78%</td><td>名义利率4.86% − 盈亏平衡2.07%。<b>实际利率高企压制风险资产</b>，且已高于r*1.4%达138bp</td><td><span class="badge bh_">偏鹰</span></td></tr>
+        <tr><td><b>10Y盈亏平衡通胀</b></td><td class="num">2.07%</td><td>市场定价未来10年通胀2.07%，<b>略高于目标但未脱锚</b>。沃什反复引用为积极信号</td><td><span class="badge bd_">偏鸽</span></td></tr>
+        <tr><td><b>30Y美债</b></td><td class="num">5.24%</td><td>曲线长端陡峭，反映期限溢价与财政担忧</td><td><span class="badge bm_">中性</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">交叉验证</span> 美债端与CME<b>高度一致</b>：都定价"再加息约2次后停止"。<b>分歧不在债市内部，而在债市与点阵图之间</b></div>
+  </div>
+</section>
+
+<!-- ================= 二、美联储情况 ================= -->
+<div class="part" id="p2">
+  <div class="part-h"><span class="pno">二</span>美联储情况
+    <span class="psub">联储自己在想什么 · 4个层次</span></div>
+</div>
+
+<!-- 2.1 点阵图 -->
+<section class="blk" id="s21">
+  <div class="bh"><span class="no">2.1</span><h2>最新点阵图与前一次对比</h2><span class="sub">12月 vs 9月 SEP</span></div>
+  <div class="q r"><span class="lbl">回答</span>联储官员怎么预期？<b>三个月内近乎翻转</b>：主张2027加息者从8人增至17人，按兵不动或降息者从10人降至1人。</div>
+
+  <div class="g2">
+    <div class="pn"><div class="pt">点阵图：2027年加息次数分布（9月 vs 12月）</div>
+      <div class="pq">18人提交（沃什不提交点）。这是<b>官员主观预测</b>，非政策承诺</div>
+      <div id="c_dot" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 主张加息者 <b>8人→17人</b>；按兵不动或降息者 <b>10人→1人</b>。<b>12月无人主张"只加1次"</b></div></div>
+    <div class="pn"><div class="pt">SEP 经济预测中值（9月 vs 12月）</div>
+      <div class="pq">同一批指标的上修方向</div>
+      <div id="c_sep" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> GDP、核心PCE、中性利率<b>三向齐升</b>。唯一偏鸽是失业率小幅上调（4.1%→4.2%）。18人中<b>17人</b>认为核心通胀有上行风险</div></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">点阵图关键读数变化</div>
+    <div class="tw"><table>
+      <thead><tr><th>指标</th><th class="num">9月</th><th class="num">12月</th><th class="num">变化</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><b>2027年底政策利率</b></td><td class="num">4.1%</td><td class="num red"><b>4.6%</b></td><td class="num red"><b>+50bp</b></td><td>隐含2027年再加息2次</td></tr>
+        <tr><td><b>2028年底</b></td><td class="num">3.9%</td><td class="num">4.1%</td><td class="num red">+20bp</td><td>隐含2028年降息2次</td></tr>
+        <tr><td><b>2029年底</b></td><td class="num">3.6%</td><td class="num">3.6%</td><td class="num">0</td><td>未变</td></tr>
+        <tr><td><b>长期中性利率</b></td><td class="num">3.2%</td><td class="num red">3.4%</td><td class="num red">+20bp</td><td><b>限制性区间比历史周期窄</b></td></tr>
+        <tr><td><b>2027核心PCE</b></td><td class="num">2.5%</td><td class="num red">2.7%</td><td class="num red">+20bp</td><td>高于多数华尔街预测（高盛/大摩2.6%）</td></tr>
+        <tr><td><b>2027失业率</b></td><td class="num">4.1%</td><td class="num">4.2%</td><td class="num green">+10bp</td><td>偏鸽，但结合仍加息=重心完全偏向抗通胀</td></tr>
+        <tr><td><b>2026 GDP</b></td><td class="num">2.3%</td><td class="num red">2.9%</td><td class="num red">+60bp</td><td>生产率提升逻辑已纳入官方预测</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">与CME的冲突</span> 点阵图定价2027年<b>+50~75bp且2028年才降息</b>；CME定价峰值<b>+51bp但年末已回落至+37bp</b>。<b>市场认为联储会提前转向</b></div>
+  </div>
+</section>
+
+<!-- 2.2 泰勒规则 -->
+<section class="blk" id="s22">
+  <div class="bh"><span class="no">2.2</span><h2>泰勒规则下的目标利率</h2><span class="sub">含核心PCE与失业率两个输入</span></div>
+  <div class="q r"><span class="lbl">回答</span>按当前数据，政策利率应该在哪？<b>基准测算5.39%，比当前上沿高114bp</b>。但这完全取决于核心PCE用哪个数。</div>
+
+  <div class="g4" style="margin-bottom:14px">
+    <div class="kp"><div class="k">核心PCE同比（10月）</div><div class="v red">3.26<small>%</small></div><div class="d">近三年新高 · 11月预估3.4%</div></div>
+    <div class="kp"><div class="k">失业率（11月）</div><div class="v green">4.0<small>%</small></div><div class="d">低于SEP长期假设4.2%</div></div>
+    <div class="kp"><div class="k">r* 实际中性利率</div><div class="v blue">1.4<small>%</small></div><div class="d">= SEP名义中性3.4% − 2%</div></div>
+    <div class="kp"><div class="k">泰勒规则目标利率</div><div class="v red">5.39<small>%</small></div><div class="d">vs 当前上沿4.25% → +114bp</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="pn"><div class="pt">核心PCE：同比 / 6个月年化 / 3个月年化</div>
+      <div class="pq">泰勒规则的通胀输入项。沃什的"改善论据"在6个月口径</div>
+      <div id="c_pce" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 6个月年化 3.86%→<b>2.98%</b>（沃什引用）；但3个月年化从2.20%反弹至 <b class="red">3.63%</b>。<b>短期动能重新加速</b></div></div>
+    <div class="pn"><div class="pt">失业率：当前 vs SEP长期假设</div>
+      <div class="pq">泰勒规则的就业输入项。u*−u 缺口决定政策方向</div>
+      <div id="c_un" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 4.0% <b class="green">低于</b> SEP长期4.2%。泰勒规则中 u*−u = +0.2pct 的正贡献，<b>指向加息而非降息</b></div></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">泰勒规则测算：i = r* + π + 0.5(π−2) + 0.5(u*−u)</div>
+    <div class="pq">关键：<b>r* 用实际中性利率，不是名义中性利率</b>。SEP长期联邦基金利率3.4%是名义中性 = r* + 通胀目标2%</div>
+    <div class="tw"><table>
+      <thead><tr><th>情景</th><th class="num">r*</th><th class="num">u*</th><th class="num">核心PCE</th><th class="num">失业率</th><th class="num">泰勒利率</th><th class="num">隐含加息</th><th>定位</th></tr></thead>
+      <tbody>
+        <tr style="background:var(--bluebg)"><td><b>基准（推荐）</b></td><td class="num"><b>1.4%</b></td><td class="num"><b>4.2%</b></td><td class="num"><b>3.26%</b></td><td class="num"><b>4.0%</b></td><td class="num blue"><b>5.39%</b></td><td class="num red"><b>+114bp</b></td><td><span class="badge bt_">基准</span> 参数全部由SEP推导，无自由度</td></tr>
+        <tr><td>低r*边界</td><td class="num">1.0%</td><td class="num">4.0%</td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">4.89%</td><td class="num red">+64bp</td><td><span class="badge bm_">下界</span> 保守估计</td></tr>
+        <tr><td>高r*边界</td><td class="num">1.5%</td><td class="num">4.4%</td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">5.59%</td><td class="num red">+134bp</td><td><span class="badge bm_">上界</span> 鹰派估计</td></tr>
+        <tr style="background:var(--amberbg)"><td><b>按SEP 2027预测通胀</b></td><td class="num">1.4%</td><td class="num">4.2%</td><td class="num"><b>2.70%</b></td><td class="num">4.2%</td><td class="num amber">4.55%</td><td class="num amber"><b>+30bp</b></td><td><span class="badge bm_">关键对照</span> 通胀如期回落则只需1次</td></tr>
+        <tr><td>按SEP 2027·低r*</td><td class="num">1.0%</td><td class="num">4.2%</td><td class="num">2.70%</td><td class="num">4.2%</td><td class="num green">4.05%</td><td class="num green">−20bp</td><td><span class="badge bd_">转向</span> 已指向降息</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">易错点</span> 若把SEP长期名义中性 3.4% 直接当 r* 代入，会<b>重复计入通胀</b>，得出7.39%（虚高，已废弃）。<b>加息上限看"基准"那行：+114bp（约4–5次）</b></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">动态推演：加息路径的自我收敛（含明确时点）</div>
+    <div class="pq"><b>静态基准 +114bp 是"通胀不变"的机械结果。但加息本身会压低通胀、推高失业率，缺口会内生收敛。</b>关键：政策传导有 12–18 个月滞后，而基数效应无滞后但只在特定月份生效——<b>两者时间线不同，必须分开算</b></div>
+
+    <div id="c_dyn" class="chart sm"></div>
+    <div class="tw"><table>
+      <thead><tr><th>情景</th><th>时点</th><th class="num">核心PCE</th><th class="num">失业率</th><th class="num">政策利率</th><th class="num">泰勒目标</th><th class="num">缺口</th><th>该时点发生了什么</th></tr></thead>
+      <tbody>
+        <tr style="background:var(--bluebg)"><td><b>静态基准</b></td><td>2026-12<br><span class="mini">当前</span></td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">4.25%</td><td class="num blue"><b>5.39%</b></td><td class="num red"><b>+114bp</b></td><td>传导尚未开始（9月首次加息仅3个月）</td></tr>
+
+        <tr><td rowspan="3"><b>A · 加息1次</b><br><span class="mini">1月加至4.50%</span></td><td>2027-01</td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">4.50%</td><td class="num">5.39%</td><td class="num red">+89bp</td><td>加息当月，<b>传导为零</b>；Q1油价同比仍+32.8%/+21.9%/+0.8%推升</td></tr>
+        <tr><td>2027-06</td><td class="num">2.96%</td><td class="num">4.1%</td><td class="num">4.50%</td><td class="num">4.89%</td><td class="num amber">+39bp</td><td><b>基数效应先行</b>：油价4月起同比转负（−25.5%）→ 核心PCE −0.3pct；9月加息传导初显（−0.1/+0.1）</td></tr>
+        <tr><td>2027-12</td><td class="num">2.81%</td><td class="num">4.2%</td><td class="num">4.50%</td><td class="num">4.62%</td><td class="num amber">+12bp</td><td>1月加息满12个月，传导显现（−0.15/+0.25）</td></tr>
+
+        <tr style="background:var(--downbg)"><td rowspan="4"><b>B · 加息2次</b><br><span class="mini">1月+3月加至4.75%</span></td><td>2027-03</td><td class="num">3.26%</td><td class="num">4.0%</td><td class="num">4.75%</td><td class="num">5.39%</td><td class="num red">+64bp</td><td>第2次加息当月，<b>传导仍为零</b></td></tr>
+        <tr style="background:var(--downbg)"><td>2027-06</td><td class="num">2.96%</td><td class="num">4.1%</td><td class="num">4.75%</td><td class="num">4.89%</td><td class="num amber">+14bp</td><td>基数效应先行，缺口快速收窄</td></tr>
+        <tr style="background:var(--downbg)"><td><b>2027-09</b></td><td class="num">2.76%</td><td class="num">4.3%</td><td class="num">4.75%</td><td class="num">4.49%</td><td class="num green"><b>−26bp</b></td><td><b>9月加息满12个月</b>，传导充分显现（−0.2/+0.3）</td></tr>
+        <tr style="background:var(--downbg)"><td><b>2027-12</b></td><td class="num">2.70%</td><td class="num">4.2%</td><td class="num">4.75%</td><td class="num">4.45%</td><td class="num green"><b>−30bp</b></td><td>通胀如期至SEP预测2.7%</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cap"><span class="k">传导假设</span> ① <b>政策滞后12–18个月</b>：9月首次加息的效果要到2027年Q3才充分显现；② 100bp紧缩 → 失业率+0.5pp、核心PCE−0.5pp（FRB/US模型常用量级）；③ <b>基数效应无滞后</b>：WTI 2027年1–3月同比+32.8%/+21.9%/+0.8%仍推升，<b>4月起转负（−25.5%）</b>，对核心PCE约−0.3pct（美联储研究：炼油产品已推高核心PCE约0.4pct）</div>
+    <div class="cap"><span class="k">结论</span> <b>加息2次后，缺口在2027年9月由 +114bp 转为 −26bp</b>——泰勒规则开始指向降息。<b>这从模型上证明：再加2次（至4.75%）就是终点</b>，与CME峰值+50.8bp、点阵图+50~75bp相互印证。<b>时间点至关重要</b>：2027年上半年缺口仍为正（传导未到），下半年才转负——这正好解释了市场为何定价Q1连加、Q2后观望</div>
+  </div>
+  </div>
+
+  <div class="pn"><div class="pt">通胀每降0.1pct，合理利率缺口如何变化（静态敏感性）</div>
+    <div class="pq">固定 r*=1.4%、u*=4.2%、u=4.0%，只变核心PCE输入。<b>注：静态口径，未考虑加息本身的传导反馈</b></div>
+    <div id="c_sens" class="chart sm"></div>
+    <div class="cap"><span class="k">读法</span> 核心PCE 3.26%→<b class="red">+114bp</b>；3.0%→+75bp；2.7%→<b class="amber">+30bp</b>；2.5%→<b class="green">0bp</b></div>
+  </div>
+
+
+</section>
+
+<!-- 2.3 初请·扩散 -->
+<section class="blk" id="s23">
+  <div class="bh"><span class="no">2.3</span><h2>沃什最关注的两个指标</h2><span class="sub">就业中的初请失业金 · 通胀中的扩散指数</span></div>
+  <div class="q r"><span class="lbl">回答</span>沃什盯什么？12/9记者会原话：<b>"衡量劳动力市场潜在实力的最佳指标是初请失业金人数"</b>；<b>"199个PCE分项中52%涨幅超3%，远高于疫情前32%"</b>。</div>
+
+  <div class="g2">
+    <div class="pn"><div class="pt">通胀扩散指数：PCE分项涨幅超3%的占比</div>
+      <div class="pq">沃什亲自选定的指标。传统核心PCE只告诉你"平均涨多少"，这个告诉你"涨得有多普遍"</div>
+      <div id="c_diff" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> <b>52%</b> 意味着过半商品服务以超3%速度涨价 = 通胀<b>固化</b>而非局部冲击。疫情前20年均值32%。转向阈值 <b>40%</b></div></div>
+    <div class="pn"><div class="pt">周初请失业金与四周移动平均</div>
+      <div class="pq">沃什："四周移动平均值通常能告诉我们真实趋势，所以我很依赖这个指标"</div>
+      <div id="c_claims" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 采用<b>对数坐标</b>：既能保留疫情峰值（528万），又能看清非疫情期的细节波动。<b>红虚线为2018年以来中位数22.2万</b>——当前19.2万低于中位约3万</div>
+    </div>
+    <div class="pn"><div class="pt">放大视图：剔除疫情异常期（2020-03～2021-06）</div>
+      <div class="pq">线性坐标、聚焦 <b>16–46 万</b> 区间。<b>这张图回答：除疫情外，初请到底在什么位置？</b></div>
+      <div id="c_claims2" class="chart"></div>
+      <div class="cap"><span class="k">读法</span> 剔除疫情后可见：<b>2022年加息期约25万</b>（上一轮紧缩的参照），2023–2025年稳定在20–23万，<b>2026年下探至19.2万的历史最低</b>。这意味着当前就业比疫情前、2022年加息期都更紧</div>
+    </div>
+      </div>
+  </div>
+
+  <div class="pn mt"><div class="pt">两个指标对政策的合成含义</div>
+    <div class="tw"><table>
+      <thead><tr><th>指标</th><th class="num">当前</th><th>历史参照</th><th>距转向阈值</th><th>信号</th></tr></thead>
+      <tbody>
+        <tr><td><b>通胀扩散指数</b><span class="mini">199个PCE分项中12M涨幅&gt;3%占比</span></td><td class="num red"><b>52%</b></td><td>疫情前20年均值 32%</td><td class="num">需降至 <b>40%</b><span class="mini">差12pct</span></td><td><span class="badge bh_">不支持停手</span></td></tr>
+        <tr><td><b>初请四周均值</b><span class="mini">周初请4周移动平均</span></td><td class="num green"><b>19.18万</b></td><td>2018年以来<b>最低</b>（0.2%分位）</td><td class="num">需升至 <b>25万</b><span class="mini">差5.8万</span></td><td><span class="badge bh_">不支持停手</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="cap"><span class="k">合成判断</span> 组合为 <b>"通胀广度高 + 就业极强"</b>——恰是最需继续收紧的组合。沃什的判断标准是"确证通胀明确且足够快回落"，<b>两个指标都未给出这个确证</b></div>
+  </div>
+</section>
+
+<!-- 2.4 票委 -->
+<section class="blk" id="s24">
+  <div class="bh"><span class="no">2.4</span><h2>票委态度</h2><span class="sub">现任投票委员 + 2027年换届委员</span></div>
+  <div class="q r"><span class="lbl">回答</span>委员们怎么想？<b>方向已完全一致（12:0全票加息），分歧只在节奏与幅度</b>。颜色越深越鹰。</div>
+
+  <div class="tw"><table class="memtab" id="memtab"></table></div>
+  <div class="leg">
+    <span><i class="c3"></i>极鹰 主张立即/连续加息</span>
+    <span><i class="c2"></i>偏鹰 条件触发</span>
+    <span><i class="c1"></i>温和鹰</span>
+    <span><i class="c0"></i>中立/未表态</span>
+    <span><i class="cx"></i>尚无记录</span>
+    <span class="sep"></span>
+    <span>格内数字为鹰鸽分值（3最鹰）· 浅灰底=2027年退出投票席</span>
+  </div>
+
+  <div class="pn mt"><div class="pt">实时票委表态（金十数据自动抓取）</div>
+    <div class="pq">每 15 分钟自动更新。按票委分组，标注 2026/2027 投票权。<b>数据源：金十数据 MCP</b></div>
+    <div id="live-fedspeak"></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">今日(12/16)威廉姆斯讲话要点</div>
+    <div class="pq">金十数据 · 威廉姆斯"比任何人都更清楚阐述了美联储近几个月的鹰派转变"（Timiraos）</div>
+    <div class="g2" style="gap:10px">
+      <div style="font-size:11.5px;line-height:1.75;color:var(--ink2)">
+        <b style="color:var(--ink)">通胀：</b>"上周促使加息的数据<b>非常明确</b>"；AI热潮已<b>明显成为持续性通胀推手</b>，PPI同样显示AI领域压力加剧；<b>供应冲击传导所需时间比此前认为的更长</b>；核心服务通胀降温<b>已停滞</b>；预计2027年通胀2.5%、2029年回2%<br>
+        <b style="color:var(--ink)">就业：</b>"劳动力市场稳健，但<b>完全没有增长</b>"；<b>劳动力规模零增长</b>使盈亏平衡点尚不明确；自然失业率略低于4%；从工资增长看就业市场并不紧张；预计未来几年失业率降至3.75%
+      </div>
+      <div style="font-size:11.5px;line-height:1.75;color:var(--ink2)">
+        <b style="color:var(--ink)">政策：</b>明年可能需<b>进一步收紧</b>；<b>现在不是提供前瞻性指引的时候</b>，政策需依数据反应；<b>数据流将决定未来行动节奏</b>；不认为在降通胀方面落后于形势<br>
+        <b style="color:var(--ink)">其他：</b>关税推高的是<b>美国</b>通胀而非他国；货币政策关键在于<b>限制供给冲击的传导</b>；金融状况指数难以捕捉所需细微差别；股市走势反映围绕AI的不确定性
+      </div>
+    </div>
+    <div class="cap"><span class="k">市场解读</span> 高盛据此判断威廉姆斯暗示<b>不太可能维持渐进式加息节奏</b>，故把最后一次加息预期从3月<b>提前至1月</b></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">12/9会后票委发言时间线</div>
+    <div class="pq">按发言时间倒序 · 金十数据</div>
+    <div class="tw"><table>
+      <thead><tr><th>时间</th><th>票委</th><th>鹰鸽</th><th>核心表态</th></tr></thead>
+      <tbody>
+        <tr><td>12-16</td><td><b>威廉姆斯</b><span class="mini">纽约联储·FOMC副主席</span></td><td><span class="badge bh_">最鹰</span></td><td>"数据非常明确"；AI成持续通胀推手；供应冲击传导比此前认为更长；"劳动力市场稳健但完全没有增长"；<b>现在不是提供前瞻指引的时候</b></td></tr>
+        <tr><td>12-15</td><td><b>威廉姆斯</b><span class="mini">纽约联储·FOMC副主席</span></td><td><span class="badge bh_">转鹰</span></td><td>明年可能需进一步收紧；通胀回2%时点从2028<b>推迟至2029</b>；核心服务通胀降温已停滞</td></tr>
+        <tr><td>12-15</td><td><b>鲍曼</b><span class="mini">监管副主席·常任票委</span></td><td><span class="badge bm_">中立</span></td><td>国会证词<b>未就货币政策置评</b>（聚焦AI网络风险、银行监管门槛）</td></tr>
+        <tr><td>12-14</td><td><b>穆萨莱姆</b><span class="mini">圣路易斯联储·非票委</span></td><td><span class="badge bh_">鹰</span></td><td>加息<b>数次直至2027春季</b>；核心通胀近3.5%且基础广泛；金融条件尚不具限制性；9月和12月加息旨在"取消宽松"</td></tr>
+        <tr><td>12-13</td><td><b>卡什卡里</b><span class="mini">明尼阿波利斯·轮值票委</span></td><td><span class="badge bh_">鹰</span></td><td>通胀已高企五年、即将第六年；"美联储有任务要完成，我们会完成它"；多数人预计明年至少再加两次</td></tr>
+        <tr><td>12-12</td><td><b>库克</b><span class="mini">理事·常任票委</span></td><td><span class="badge bh_">鹰</span></td><td>通胀已<b>扩大至更广泛领域</b>，迄今加息幅度<b>仍不够</b>，至少还应<b>两到三次</b>；最大担忧是通胀预期失去锚定</td></tr>
+        <tr><td>12-12</td><td><b>沃勒</b><span class="mini">理事·常任票委</span></td><td><span class="badge bh_">鹰（软化）</span></td><td>点阵图已释放适当鹰派信号故未提异议；12月+1月各25bp优于一次50bp；月均就业0–5万或是"新常态"</td></tr>
+        <tr><td>12-11</td><td><b>古尔斯比</b><span class="mini">芝加哥·2027票委</span></td><td><span class="badge bh_">偏鹰</span></td><td>支持加息，因通胀<b>可能正朝错误方向发展</b>；服务通胀驱动已从供给冲击转向<b>需求过热</b></td></tr>
+        <tr><td>12-11</td><td><b>巴尔金</b><span class="mini">里士满·2027票委</span></td><td><span class="badge bm_">中偏鹰</span></td><td>倾向渐进加息；怀疑<b>Q1企业将大幅提价</b>（汽油、柴油、航运、建材、芯片、钢铁、铝、医保）</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="pn mt"><div class="pt">2027年票委轮换：新老进出与各自观点</div>
+    <div class="pq">2027年1月生效。<b>退出投票席者仍保留点阵图投票权</b></div>
+    <div class="rot">
+      <div class="rotc out">
+        <div class="rh">退出投票席<span>仍保留点阵图投票权</span></div>
+        <div class="roti"><div class="n">哈马克<span class="score c3">鹰鸽 3</span><span class="badge bh_">极鹰</span></div>
+          <div class="x">克利夫兰联储。<b>本轮最坚定的加息派</b>——2026年7月即投反对票主张加息。主张"小幅多次"连续加息；认为现行政策"未适当限制经济"；强调企业反馈显示<b>涨价压力正在扩散而非消退</b>。</div></div>
+        <div class="roti"><div class="n">卡什卡里<span class="score c3">鹰鸽 3</span><span class="badge bh_">极鹰</span></div>
+          <div class="x">明尼阿波利斯联储。风险管理逻辑：<b>与其等待通胀恶化后被迫大幅紧缩，不如先小幅加息</b>。12/13称通胀已高企五年、即将第六年。</div></div>
+        <div class="roti"><div class="n">洛根<span class="score c3">鹰鸽 3</span><span class="badge bh_">极鹰</span></div>
+          <div class="x">达拉斯联储。主张<b>至少再加息两次25bp</b>，当前利率比"温和限制"位置至少低50bp。认为单次加息时点对长期利率影响有限——<b>市场更该盯大方向</b>。</div></div>
+        <div class="roti"><div class="n">保尔森<span class="score c2">鹰鸽 2</span><span class="badge bm_">中偏鹰</span></div>
+          <div class="x">费城联储。<b>"方向非常明确，利率需要进一步上升"</b>，但不预设节奏（不认定必须隔次会议或每次都加）。愿意考虑连续加息。</div></div>
+      </div>
+      <div class="rotc in">
+        <div class="rh">进入投票席<span>2027年1月首次行使</span></div>
+        <div class="roti"><div class="n">古尔斯比<span class="score c2">鹰鸽 2</span><span class="badge bh_">偏鹰</span></div>
+          <div class="x">芝加哥联储。<b>并不比退出者温和多少</b>——12/11称通胀"可能正朝错误方向发展"，服务通胀驱动已从供给冲击转向<b>需求过热</b>，未排除加息幅度高于通常水平。</div></div>
+        <div class="roti"><div class="n">巴尔金<span class="score c1">鹰鸽 1</span><span class="badge bm_">中偏鹰</span></div>
+          <div class="x">里士满联储。倾向<b>"缓慢而稳定"</b>；认为市场波动不足以否定加息决定；<b>怀疑Q1企业将大幅提价</b>。</div></div>
+        <div class="roti"><div class="n">戴利<span class="score c1">鹰鸽 1</span><span class="badge bm_">中偏鸽</span></div>
+          <div class="x">旧金山联储。11月表态仍需进一步收紧，但立场相对温和。<b>是四人中相对最鸽的</b>。</div></div>
+        <div class="roti"><div class="n">维纳布尔<span class="score c1">鹰鸽 1</span><span class="badge bm_">待定</span></div>
+          <div class="x">亚特兰大联储<b>代理主席</b>。正式主席人选尚未敲定，<b>立场存在不确定性</b>——未必延续前任博斯蒂克的鹰派色彩。</div></div>
+      </div>
+    </div>
+    <div class="cap"><span class="k">净影响</span> 鹰派席位 3席极鹰→约1席偏鹰，<b>提高</b>了2027年停止加息的门槛。<b>但不足以单独构成停止理由</b>：点阵图构成不变、鹰派仍有发声渠道、古尔斯比并不温和、亚特兰大人选未定。<b>真正决定变量仍是通胀</b></div>
+  </div>
+</section>
+
+<div class="foot">
+  <b>数据来源：</b>CME FedWatch（2026-12-16）、美联储官网（12月FOMC声明/SEP点阵图/沃什记者会实录PDF）、FRED、BLS、BEA、金十数据（票委发言/机构预测）、NYMEX期货结算价。　
+  <b>截止：</b>CME 2026-12-16；市场数据 2026-12-15 收盘；核心PCE 2026-10；失业率 2026-11；初请 2026-12-05周。<br>
+  <b>口径：</b>CME期望利率 = Σ(概率×区间中值)；泰勒规则 i = r*+π+0.5(π−2)+0.5(u*−u)，<b>r* 取实际中性利率 = SEP长期名义中性3.4% − 通胀目标2% = 1.4%</b>；2Y-上沿利差用FRED DGS2与DFEDTARU共同交易日。　
+  <b>免责：</b>研究分析用途，不构成投资建议。
+</div>
+
+</div></div><script src="assets/echarts.min.js"></script><script>window.CME={"meetings": ["1/27", "3/17", "4/28", "6/9", "7/28", "9/15", "11/17"], "ranges": ["350-375", "375-400", "400-425", "425-450", "450-475", "475-500", "500-525"], "mid": [3.625, 3.875, 4.125, 4.375, 4.625, 4.875, 5.125], "prob": [[0, 0, 17.3, 82.7, 0, 0, 0], [0, 0, 6.0, 40.1, 53.9, 0, 0], [0, 0, 4.4, 30.9, 50.2, 14.4, 0], [0, 0, 3.2, 23.4, 44.7, 24.6, 4.1], [0, 0.1, 4.1, 24.3, 43.8, 23.7, 3.9], [0, 0.6, 6.5, 26.7, 41.4, 21.3, 3.5], [0.2, 2.9, 14.4, 32.5, 33.5, 14.3, 2.1]], "expected": [4.332, 4.495, 4.562, 4.633, 4.622, 4.592, 4.494], "cum": [20.7, 37.0, 43.7, 50.8, 49.7, 46.7, 36.9], "updated": "2026-12-16", "note": "CME官网封禁爬虫(403)，此数据为人工录入自CME FedWatch工具"};</script><script>window.FED={"spread": {"date": ["2026-01-02", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06", "2026-02-09", "2026-02-10", "2026-02-11", "2026-02-12", "2026-02-13", "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-20", "2026-02-23", "2026-02-24", "2026-02-25", "2026-02-26", "2026-02-27", "2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-23", "2026-03-24", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-27", "2026-04-28", "2026-04-29", "2026-04-30", "2026-05-01", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"], "v": [-0.28, -0.29, -0.28, -0.28, -0.26, -0.21, -0.21, -0.22, -0.24, -0.19, -0.16, -0.15, -0.15, -0.14, -0.15, -0.19, -0.22, -0.19, -0.22, -0.23, -0.18, -0.18, -0.18, -0.28, -0.25, -0.27, -0.3, -0.23, -0.28, -0.35, -0.32, -0.28, -0.28, -0.27, -0.32, -0.32, -0.3, -0.33, -0.37, -0.28, -0.24, -0.21, -0.18, -0.19, -0.19, -0.18, -0.11, 0.01, -0.02, -0.07, -0.07, 0.01, 0.04, 0.13, 0.08, 0.15, 0.09, 0.21, 0.13, 0.07, 0.04, 0.06, 0.04, 0.09, 0.09, 0.06, 0.04, 0.03, 0.06, 0.03, 0.01, 0.01, 0.03, -0.04, -0.03, 0.03, 0.04, 0.08, 0.03, 0.03, 0.09, 0.17, 0.13, 0.13, 0.2, 0.18, 0.12, 0.17, 0.15, 0.2, 0.25, 0.23, 0.25, 0.34, 0.32, 0.38, 0.29, 0.33, 0.38, 0.26, 0.25, 0.24, 0.23, 0.3, 0.3, 0.33, 0.3, 0.42, 0.4, 0.38, 0.38, 0.3, 0.34, 0.32, 0.3, 0.45, 0.44, 0.49, 0.41, 0.36, 0.34, 0.32, 0.35, 0.39, 0.42, 0.39, 0.38, 0.44, 0.46, 0.41, 0.46, 0.51, 0.43, 0.38, 0.41, 0.43, 0.46, 0.51, 0.56, 0.62, 0.58, 0.56, 0.51, 0.47, 0.48, 0.53, 0.5, 0.45, 0.43, 0.5, 0.44, 0.5, 0.47, 0.45, 0.4, 0.42, 0.44, 0.44, 0.44, 0.44, 0.49, 0.49, 0.42, 0.44, 0.45, 0.59, 0.59, 0.64, 0.64, 0.59, 0.62, 0.64, 0.68, 0.81, 0.88, 0.9, 0.92, 0.99, 0.67, 0.76, 0.76, 0.71, 0.85, 0.87, 0.81, 0.92, 0.89, 0.88, 0.78, 0.83, 0.84, 0.79, 0.77, 0.75, 0.8, 0.79, 0.82, 0.77, 0.74, 0.77, 0.79, 0.81, 0.65, 0.69, 0.68, 0.7, 0.67, 0.61, 0.56, 0.59, 0.61, 0.58, 0.46, 0.51, 0.56, 0.73, 0.86, 0.88, 0.83, 0.8, 0.8, 0.76, 0.63, 0.63, 0.63, 0.61, 0.69, 0.74, 0.84, 0.86, 0.86, 0.79, 0.79, 0.83, 0.78, 0.53, 0.49, 0.47], "y2": [3.47, 3.46, 3.47, 3.47, 3.49, 3.54, 3.54, 3.53, 3.51, 3.56, 3.59, 3.6, 3.6, 3.61, 3.6, 3.56, 3.53, 3.56, 3.53, 3.52, 3.57, 3.57, 3.57, 3.47, 3.5, 3.48, 3.45, 3.52, 3.47, 3.4, 3.43, 3.47, 3.47, 3.48, 3.43, 3.43, 3.45, 3.42, 3.38, 3.47, 3.51, 3.54, 3.57, 3.56, 3.56, 3.57, 3.64, 3.76, 3.73, 3.68, 3.68, 3.76, 3.79, 3.88, 3.83, 3.9, 3.84, 3.96, 3.88, 3.82, 3.79, 3.81, 3.79, 3.84, 3.84, 3.81, 3.79, 3.78, 3.81, 3.78, 3.76, 3.76, 3.78, 3.71, 3.72, 3.78, 3.79, 3.83, 3.78, 3.78, 3.84, 3.92, 3.88, 3.88, 3.95, 3.93, 3.87, 3.92, 3.9, 3.95, 4.0, 3.98, 4.0, 4.09, 4.07, 4.13, 4.04, 4.08, 4.13, 4.01, 4.0, 3.99, 3.98, 4.05, 4.05, 4.08, 4.05, 4.17, 4.15, 4.13, 4.13, 4.05, 4.09, 4.07, 4.05, 4.2, 4.19, 4.24, 4.16, 4.11, 4.09, 4.07, 4.1, 4.14, 4.17, 4.14, 4.13, 4.19, 4.21, 4.16, 4.21, 4.26, 4.18, 4.13, 4.16, 4.18, 4.21, 4.26, 4.31, 4.37, 4.33, 4.31, 4.26, 4.22, 4.23, 4.28, 4.25, 4.2, 4.18, 4.25, 4.19, 4.25, 4.22, 4.2, 4.15, 4.17, 4.19, 4.19, 4.19, 4.19, 4.24, 4.24, 4.17, 4.19, 4.2, 4.34, 4.34, 4.39, 4.39, 4.34, 4.37, 4.39, 4.43, 4.56, 4.63, 4.65, 4.67, 4.74, 4.67, 4.76, 4.76, 4.71, 4.85, 4.87, 4.81, 4.92, 4.89, 4.88, 4.78, 4.83, 4.84, 4.79, 4.77, 4.75, 4.8, 4.79, 4.82, 4.77, 4.74, 4.77, 4.79, 4.81, 4.65, 4.69, 4.68, 4.7, 4.67, 4.61, 4.56, 4.59, 4.61, 4.58, 4.46, 4.51, 4.56, 4.73, 4.86, 4.88, 4.83, 4.8, 4.8, 4.76, 4.63, 4.63, 4.63, 4.61, 4.69, 4.74, 4.84, 4.86, 4.86, 4.79, 4.79, 4.83, 4.78, 4.78, 4.74, 4.72], "up": [3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.25, 4.25, 4.25], "y10": [4.19, 4.17, 4.18, 4.15, 4.19, 4.18, 4.19, 4.18, 4.15, 4.17, 4.24, 4.3, 4.26, 4.26, 4.24, 4.22, 4.24, 4.26, 4.24, 4.26, 4.29, 4.28, 4.29, 4.21, 4.22, 4.22, 4.16, 4.18, 4.09, 4.04, 4.05, 4.09, 4.08, 4.08, 4.03, 4.04, 4.05, 4.02, 3.97, 4.05, 4.06, 4.09, 4.13, 4.15, 4.12, 4.15, 4.21, 4.27, 4.28, 4.23, 4.2, 4.26, 4.25, 4.39, 4.34, 4.39, 4.33, 4.42, 4.44, 4.35, 4.3, 4.33, 4.31, 4.35, 4.34, 4.33, 4.29, 4.29, 4.31, 4.3, 4.26, 4.29, 4.32, 4.26, 4.26, 4.3, 4.3, 4.34, 4.31, 4.35, 4.36, 4.42, 4.4, 4.39, 4.45, 4.43, 4.36, 4.41, 4.38, 4.42, 4.46, 4.46, 4.47, 4.59, 4.61, 4.67, 4.57, 4.57, 4.56, 4.5, 4.48, 4.45, 4.45, 4.47, 4.46, 4.49, 4.47, 4.55, 4.56, 4.53, 4.55, 4.45, 4.48, 4.47, 4.43, 4.49, 4.46, 4.51, 4.5, 4.41, 4.4, 4.38, 4.38, 4.44, 4.48, 4.49, 4.48, 4.55, 4.56, 4.54, 4.56, 4.62, 4.58, 4.55, 4.57, 4.55, 4.6, 4.63, 4.67, 4.71, 4.69, 4.65, 4.61, 4.67, 4.68, 4.75, 4.7, 4.63, 4.63, 4.69, 4.65, 4.72, 4.7, 4.68, 4.63, 4.68, 4.72, 4.71, 4.65, 4.69, 4.74, 4.7, 4.64, 4.66, 4.67, 4.73, 4.75, 4.79, 4.79, 4.77, 4.78, 4.8, 4.83, 4.95, 4.96, 4.97, 5.0, 5.01, 4.94, 5.01, 4.96, 4.96, 5.11, 5.18, 5.17, 5.24, 5.26, 5.29, 5.24, 5.28, 5.31, 5.27, 5.28, 5.22, 5.24, 5.21, 5.19, 5.1, 5.09, 5.15, 5.12, 5.13, 4.96, 5.0, 5.0, 4.99, 5.05, 4.98, 4.94, 4.91, 4.95, 4.9, 4.84, 4.86, 4.88, 4.98, 5.1, 5.15, 5.12, 5.1, 5.07, 5.04, 4.92, 4.92, 4.91, 4.85, 4.94, 4.93, 5.06, 5.07, 5.08, 5.01, 5.01, 5.01, 4.92, 4.93, 4.88, 4.86]}, "spread_hist": {"date": ["2018-01-02", "2018-02-01", "2018-03-01", "2018-04-02", "2018-05-01", "2018-06-01", "2018-07-02", "2018-08-01", "2018-09-04", "2018-10-01", "2018-11-01", "2018-12-03", "2019-01-02", "2019-02-01", "2019-03-01", "2019-04-01", "2019-05-01", "2019-06-03", "2019-07-01", "2019-08-01", "2019-09-03", "2019-10-01", "2019-11-01", "2019-12-02", "2020-01-02", "2020-02-03", "2020-03-02", "2020-04-01", "2020-05-01", "2020-06-01", "2020-07-01", "2020-08-03", "2020-09-01", "2020-10-01", "2020-11-02", "2020-12-01", "2021-01-04", "2021-02-01", "2021-03-01", "2021-04-01", "2021-05-03", "2021-06-01", "2021-07-01", "2021-08-02", "2021-09-01", "2021-10-01", "2021-11-01", "2021-12-01", "2022-01-03", "2022-02-01", "2022-03-01", "2022-04-01", "2022-05-02", "2022-06-01", "2022-07-01", "2022-08-01", "2022-09-01", "2022-10-03", "2022-11-01", "2022-12-01", "2023-01-03", "2023-02-01", "2023-03-01", "2023-04-03", "2023-05-01", "2023-06-01", "2023-07-03", "2023-08-01", "2023-09-01", "2023-10-02", "2023-11-01", "2023-12-01", "2024-01-02", "2024-02-01", "2024-03-01", "2024-04-01", "2024-05-01", "2024-06-03", "2024-07-01", "2024-08-01", "2024-09-03", "2024-10-01", "2024-11-01", "2024-12-02", "2025-01-02", "2025-02-03", "2025-03-03", "2025-04-01", "2025-05-01", "2025-06-02", "2025-07-01", "2025-08-01", "2025-09-02", "2025-10-01", "2025-11-03", "2025-12-01", "2026-01-02", "2026-02-02", "2026-03-02", "2026-04-01", "2026-05-01", "2026-06-01", "2026-07-01", "2026-08-03", "2026-09-01", "2026-10-01", "2026-11-02", "2026-12-01"], "v": [0.42, 0.66, 0.72, 0.5, 0.75, 0.72, 0.57, 0.67, 0.66, 0.57, 0.59, 0.58, 0.0, 0.02, 0.05, -0.17, -0.19, -0.68, -0.72, -0.52, -0.78, -0.44, -0.19, -0.14, -0.17, -0.39, -0.91, -0.02, -0.05, -0.11, -0.08, -0.14, -0.12, -0.11, -0.09, -0.08, -0.14, -0.14, -0.12, -0.08, -0.09, -0.09, 0.0, -0.08, -0.05, 0.02, 0.25, 0.31, 0.53, 0.93, 1.06, 1.94, 2.23, 1.66, 1.09, 0.4, 1.01, 0.87, 1.29, 0.25, -0.1, -0.41, 0.14, -1.03, -0.86, -0.92, -0.31, -0.58, -0.63, -0.38, -0.55, -0.94, -1.17, -1.3, -0.96, -0.78, -0.54, -0.68, -0.73, -1.34, -1.62, -1.39, -0.79, -0.58, -0.25, -0.24, -0.54, -0.63, -0.8, -0.56, -0.72, -0.81, -0.84, -0.7, -0.4, -0.46, -0.28, -0.18, -0.28, 0.06, 0.13, 0.3, 0.42, 0.5, 0.64, 0.78, 0.59, 0.84], "up": [1.5, 1.5, 1.5, 1.75, 1.75, 1.75, 2.0, 2.0, 2.0, 2.25, 2.25, 2.25, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.25, 2.25, 2.0, 1.75, 1.75, 1.75, 1.75, 1.75, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 1.0, 1.75, 2.5, 2.5, 3.25, 3.25, 4.0, 4.5, 4.5, 4.75, 5.0, 5.0, 5.25, 5.25, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.0, 5.0, 4.75, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.25, 4.0, 4.0, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 4.0, 4.0, 4.0]}, "claims": {"date": ["2018-01-06", "2018-01-13", "2018-01-20", "2018-01-27", "2018-02-03", "2018-02-10", "2018-02-17", "2018-02-24", "2018-03-03", "2018-03-10", "2018-03-17", "2018-03-24", "2018-03-31", "2018-04-07", "2018-04-14", "2018-04-21", "2018-04-28", "2018-05-05", "2018-05-12", "2018-05-19", "2018-05-26", "2018-06-02", "2018-06-09", "2018-06-16", "2018-06-23", "2018-06-30", "2018-07-07", "2018-07-14", "2018-07-21", "2018-07-28", "2018-08-04", "2018-08-11", "2018-08-18", "2018-08-25", "2018-09-01", "2018-09-08", "2018-09-15", "2018-09-22", "2018-09-29", "2018-10-06", "2018-10-13", "2018-10-20", "2018-10-27", "2018-11-03", "2018-11-10", "2018-11-17", "2018-11-24", "2018-12-01", "2018-12-08", "2018-12-15", "2018-12-22", "2018-12-29", "2019-01-05", "2019-01-12", "2019-01-19", "2019-01-26", "2019-02-02", "2019-02-09", "2019-02-16", "2019-02-23", "2019-03-02", "2019-03-09", "2019-03-16", "2019-03-23", "2019-03-30", "2019-04-06", "2019-04-13", "2019-04-20", "2019-04-27", "2019-05-04", "2019-05-11", "2019-05-18", "2019-05-25", "2019-06-01", "2019-06-08", "2019-06-15", "2019-06-22", "2019-06-29", "2019-07-06", "2019-07-13", "2019-07-20", "2019-07-27", "2019-08-03", "2019-08-10", "2019-08-17", "2019-08-24", "2019-08-31", "2019-09-07", "2019-09-14", "2019-09-21", "2019-09-28", "2019-10-05", "2019-10-12", "2019-10-19", "2019-10-26", "2019-11-02", "2019-11-09", "2019-11-16", "2019-11-23", "2019-11-30", "2019-12-07", "2019-12-14", "2019-12-21", "2019-12-28", "2020-01-04", "2020-01-11", "2020-01-18", "2020-01-25", "2020-02-01", "2020-02-08", "2020-02-15", "2020-02-22", "2020-02-29", "2020-03-07", "2020-03-14", "2020-03-21", "2020-03-28", "2020-04-04", "2020-04-11", "2020-04-18", "2020-04-25", "2020-05-02", "2020-05-09", "2020-05-16", "2020-05-23", "2020-05-30", "2020-06-06", "2020-06-13", "2020-06-20", "2020-06-27", "2020-07-04", "2020-07-11", "2020-07-18", "2020-07-25", "2020-08-01", "2020-08-08", "2020-08-15", "2020-08-22", "2020-08-29", "2020-09-05", "2020-09-12", "2020-09-19", "2020-09-26", "2020-10-03", "2020-10-10", "2020-10-17", "2020-10-24", "2020-10-31", "2020-11-07", "2020-11-14", "2020-11-21", "2020-11-28", "2020-12-05", "2020-12-12", "2020-12-19", "2020-12-26", "2021-01-02", "2021-01-09", "2021-01-16", "2021-01-23", "2021-01-30", "2021-02-06", "2021-02-13", "2021-02-20", "2021-02-27", "2021-03-06", "2021-03-13", "2021-03-20", "2021-03-27", "2021-04-03", "2021-04-10", "2021-04-17", "2021-04-24", "2021-05-01", "2021-05-08", "2021-05-15", "2021-05-22", "2021-05-29", "2021-06-05", "2021-06-12", "2021-06-19", "2021-06-26", "2021-07-03", "2021-07-10", "2021-07-17", "2021-07-24", "2021-07-31", "2021-08-07", "2021-08-14", "2021-08-21", "2021-08-28", "2021-09-04", "2021-09-11", "2021-09-18", "2021-09-25", "2021-10-02", "2021-10-09", "2021-10-16", "2021-10-23", "2021-10-30", "2021-11-06", "2021-11-13", "2021-11-20", "2021-11-27", "2021-12-04", "2021-12-11", "2021-12-18", "2021-12-25", "2022-01-01", "2022-01-08", "2022-01-15", "2022-01-22", "2022-01-29", "2022-02-05", "2022-02-12", "2022-02-19", "2022-02-26", "2022-03-05", "2022-03-12", "2022-03-19", "2022-03-26", "2022-04-02", "2022-04-09", "2022-04-16", "2022-04-23", "2022-04-30", "2022-05-07", "2022-05-14", "2022-05-21", "2022-05-28", "2022-06-04", "2022-06-11", "2022-06-18", "2022-06-25", "2022-07-02", "2022-07-09", "2022-07-16", "2022-07-23", "2022-07-30", "2022-08-06", "2022-08-13", "2022-08-20", "2022-08-27", "2022-09-03", "2022-09-10", "2022-09-17", "2022-09-24", "2022-10-01", "2022-10-08", "2022-10-15", "2022-10-22", "2022-10-29", "2022-11-05", "2022-11-12", "2022-11-19", "2022-11-26", "2022-12-03", "2022-12-10", "2022-12-17", "2022-12-24", "2022-12-31", "2023-01-07", "2023-01-14", "2023-01-21", "2023-01-28", "2023-02-04", "2023-02-11", "2023-02-18", "2023-02-25", "2023-03-04", "2023-03-11", "2023-03-18", "2023-03-25", "2023-04-01", "2023-04-08", "2023-04-15", "2023-04-22", "2023-04-29", "2023-05-06", "2023-05-13", "2023-05-20", "2023-05-27", "2023-06-03", "2023-06-10", "2023-06-17", "2023-06-24", "2023-07-01", "2023-07-08", "2023-07-15", "2023-07-22", "2023-07-29", "2023-08-05", "2023-08-12", "2023-08-19", "2023-08-26", "2023-09-02", "2023-09-09", "2023-09-16", "2023-09-23", "2023-09-30", "2023-10-07", "2023-10-14", "2023-10-21", "2023-10-28", "2023-11-04", "2023-11-11", "2023-11-18", "2023-11-25", "2023-12-02", "2023-12-09", "2023-12-16", "2023-12-23", "2023-12-30", "2024-01-06", "2024-01-13", "2024-01-20", "2024-01-27", "2024-02-03", "2024-02-10", "2024-02-17", "2024-02-24", "2024-03-02", "2024-03-09", "2024-03-16", "2024-03-23", "2024-03-30", "2024-04-06", "2024-04-13", "2024-04-20", "2024-04-27", "2024-05-04", "2024-05-11", "2024-05-18", "2024-05-25", "2024-06-01", "2024-06-08", "2024-06-15", "2024-06-22", "2024-06-29", "2024-07-06", "2024-07-13", "2024-07-20", "2024-07-27", "2024-08-03", "2024-08-10", "2024-08-17", "2024-08-24", "2024-08-31", "2024-09-07", "2024-09-14", "2024-09-21", "2024-09-28", "2024-10-05", "2024-10-12", "2024-10-19", "2024-10-26", "2024-11-02", "2024-11-09", "2024-11-16", "2024-11-23", "2024-11-30", "2024-12-07", "2024-12-14", "2024-12-21", "2024-12-28", "2025-01-04", "2025-01-11", "2025-01-18", "2025-01-25", "2025-02-01", "2025-02-08", "2025-02-15", "2025-02-22", "2025-03-01", "2025-03-08", "2025-03-15", "2025-03-22", "2025-03-29", "2025-04-05", "2025-04-12", "2025-04-19", "2025-04-26", "2025-05-03", "2025-05-10", "2025-05-17", "2025-05-24", "2025-05-31", "2025-06-07", "2025-06-14", "2025-06-21", "2025-06-28", "2025-07-05", "2025-07-12", "2025-07-19", "2025-07-26", "2025-08-02", "2025-08-09", "2025-08-16", "2025-08-23", "2025-08-30", "2025-09-06", "2025-09-13", "2025-09-20", "2025-09-27", "2025-10-04", "2025-10-11", "2025-10-18", "2025-10-25", "2025-11-01", "2025-11-08", "2025-11-15", "2025-11-22", "2025-11-29", "2025-12-06", "2025-12-13", "2025-12-20", "2025-12-27", "2026-01-03", "2026-01-10", "2026-01-17", "2026-01-24", "2026-01-31", "2026-02-07", "2026-02-14", "2026-02-21", "2026-02-28", "2026-03-07", "2026-03-14", "2026-03-21", "2026-03-28", "2026-04-04", "2026-04-11", "2026-04-18", "2026-04-25", "2026-05-02", "2026-05-09", "2026-05-16", "2026-05-23", "2026-05-30", "2026-06-06", "2026-06-13", "2026-06-20", "2026-06-27", "2026-07-04", "2026-07-11", "2026-07-18", "2026-07-25", "2026-08-01", "2026-08-08", "2026-08-15", "2026-08-22", "2026-08-29", "2026-09-05", "2026-09-12", "2026-09-19", "2026-09-26", "2026-10-03", "2026-10-10", "2026-10-17", "2026-10-24", "2026-10-31", "2026-11-07", "2026-11-14", "2026-11-21", "2026-11-28", "2026-12-05"], "v": [252000.0, 230000.0, 231000.0, 228000.0, 224000.0, 225000.0, 219000.0, 216000.0, 228000.0, 223000.0, 225000.0, 221000.0, 232000.0, 234000.0, 236000.0, 207000.0, 209000.0, 211000.0, 222000.0, 230000.0, 222000.0, 223000.0, 222000.0, 218000.0, 222000.0, 228000.0, 216000.0, 205000.0, 210000.0, 207000.0, 210000.0, 206000.0, 207000.0, 211000.0, 201000.0, 204000.0, 206000.0, 205000.0, 210000.0, 211000.0, 208000.0, 217000.0, 216000.0, 218000.0, 221000.0, 225000.0, 237000.0, 232000.0, 208000.0, 217000.0, 228000.0, 238000.0, 225000.0, 218000.0, 214000.0, 234000.0, 232000.0, 226000.0, 211000.0, 221000.0, 216000.0, 218000.0, 212000.0, 210000.0, 203000.0, 196000.0, 197000.0, 222000.0, 224000.0, 225000.0, 212000.0, 215000.0, 222000.0, 223000.0, 226000.0, 217000.0, 234000.0, 226000.0, 215000.0, 211000.0, 202000.0, 206000.0, 208000.0, 212000.0, 207000.0, 213000.0, 215000.0, 207000.0, 205000.0, 211000.0, 215000.0, 209000.0, 215000.0, 210000.0, 215000.0, 214000.0, 227000.0, 229000.0, 221000.0, 231000.0, 247000.0, 236000.0, 230000.0, 231000.0, 224000.0, 207000.0, 221000.0, 210000.0, 207000.0, 202000.0, 209000.0, 218000.0, 215000.0, 208000.0, 273000.0, 2914000.0, 5946000.0, 6137000.0, 4869000.0, 4201000.0, 3446000.0, 2796000.0, 2335000.0, 2176000.0, 1921000.0, 1639000.0, 1575000.0, 1473000.0, 1467000.0, 1446000.0, 1413000.0, 1468000.0, 1393000.0, 1260000.0, 1044000.0, 884000.0, 927000.0, 876000.0, 881000.0, 892000.0, 861000.0, 859000.0, 795000.0, 785000.0, 839000.0, 804000.0, 776000.0, 773000.0, 737000.0, 738000.0, 793000.0, 737000.0, 873000.0, 886000.0, 815000.0, 773000.0, 803000.0, 890000.0, 844000.0, 799000.0, 803000.0, 812000.0, 802000.0, 702000.0, 704000.0, 693000.0, 699000.0, 627000.0, 658000.0, 645000.0, 571000.0, 566000.0, 574000.0, 517000.0, 494000.0, 467000.0, 441000.0, 427000.0, 420000.0, 428000.0, 422000.0, 368000.0, 371000.0, 333000.0, 387000.0, 380000.0, 379000.0, 361000.0, 367000.0, 358000.0, 353000.0, 335000.0, 342000.0, 367000.0, 375000.0, 312000.0, 291000.0, 289000.0, 269000.0, 261000.0, 251000.0, 250000.0, 224000.0, 221000.0, 206000.0, 227000.0, 215000.0, 217000.0, 229000.0, 250000.0, 246000.0, 240000.0, 231000.0, 210000.0, 234000.0, 224000.0, 208000.0, 222000.0, 217000.0, 207000.0, 214000.0, 214000.0, 214000.0, 210000.0, 209000.0, 218000.0, 204000.0, 225000.0, 211000.0, 199000.0, 213000.0, 211000.0, 214000.0, 212000.0, 214000.0, 212000.0, 216000.0, 221000.0, 228000.0, 221000.0, 220000.0, 215000.0, 210000.0, 203000.0, 195000.0, 202000.0, 190000.0, 203000.0, 207000.0, 199000.0, 202000.0, 202000.0, 204000.0, 210000.0, 220000.0, 209000.0, 209000.0, 209000.0, 213000.0, 205000.0, 205000.0, 210000.0, 204000.0, 204000.0, 200000.0, 215000.0, 220000.0, 217000.0, 207000.0, 230000.0, 222000.0, 230000.0, 234000.0, 217000.0, 220000.0, 223000.0, 209000.0, 213000.0, 223000.0, 225000.0, 227000.0, 229000.0, 252000.0, 256000.0, 259000.0, 236000.0, 248000.0, 230000.0, 229000.0, 231000.0, 238000.0, 258000.0, 248000.0, 240000.0, 234000.0, 225000.0, 225000.0, 211000.0, 216000.0, 216000.0, 210000.0, 200000.0, 214000.0, 217000.0, 216000.0, 230000.0, 213000.0, 213000.0, 215000.0, 203000.0, 209000.0, 212000.0, 200000.0, 201000.0, 195000.0, 224000.0, 226000.0, 213000.0, 213000.0, 202000.0, 212000.0, 213000.0, 213000.0, 213000.0, 214000.0, 223000.0, 213000.0, 212000.0, 209000.0, 207000.0, 230000.0, 222000.0, 216000.0, 220000.0, 227000.0, 240000.0, 236000.0, 233000.0, 238000.0, 223000.0, 241000.0, 237000.0, 248000.0, 234000.0, 228000.0, 232000.0, 232000.0, 227000.0, 227000.0, 223000.0, 221000.0, 227000.0, 258000.0, 241000.0, 227000.0, 219000.0, 221000.0, 218000.0, 216000.0, 219000.0, 222000.0, 238000.0, 222000.0, 219000.0, 212000.0, 206000.0, 219000.0, 223000.0, 212000.0, 220000.0, 216000.0, 223000.0, 241000.0, 224000.0, 222000.0, 225000.0, 224000.0, 220000.0, 223000.0, 217000.0, 224000.0, 239000.0, 228000.0, 226000.0, 225000.0, 236000.0, 244000.0, 246000.0, 243000.0, 236000.0, 231000.0, 228000.0, 221000.0, 218000.0, 219000.0, 226000.0, 224000.0, 233000.0, 229000.0, 236000.0, 259000.0, 233000.0, 219000.0, 225000.0, 233000.0, 222000.0, 231000.0, 221000.0, 228000.0, 228000.0, 222000.0, 218000.0, 216000.0, 235000.0, 224000.0, 215000.0, 203000.0, 207000.0, 201000.0, 210000.0, 211000.0, 230000.0, 230000.0, 208000.0, 211000.0, 214000.0, 213000.0, 205000.0, 211000.0, 203000.0, 218000.0, 208000.0, 215000.0, 190000.0, 199000.0, 212000.0, 210000.0, 212000.0, 225000.0, 230000.0, 227000.0, 216000.0, 217000.0, 217000.0, 209000.0, 189000.0, 198000.0, 200000.0, 212000.0, 207000.0, 204000.0, 207000.0, 207000.0, 198000.0, 198000.0, 199000.0, 198000.0, 200000.0, 195000.0, 195000.0, 191000.0, 202000.0, 202000.0, 191000.0, 181000.0, 193000.0], "ma": [null, null, null, 235250, 228250, 227000, 224000, 221000, 222000, 221500, 223000, 224250, 225250, 228000, 230750, 227250, 221500, 215750, 212250, 218000, 221250, 224250, 224250, 221250, 221250, 222500, 221000, 217750, 214750, 209500, 208000, 208250, 207500, 208500, 206250, 205750, 205500, 204000, 206250, 208000, 208500, 211500, 213000, 214750, 218000, 220000, 225250, 228750, 225500, 223500, 221250, 222750, 227000, 227250, 223750, 222750, 224500, 226500, 225750, 222500, 218500, 216500, 216750, 214000, 210750, 205250, 201500, 204500, 209750, 217000, 220750, 219000, 218500, 218000, 221500, 222000, 225000, 225750, 223000, 221500, 213500, 208500, 206750, 207000, 208250, 210000, 211750, 210500, 210000, 209500, 209500, 210000, 212500, 212250, 212250, 213500, 216500, 221250, 222750, 227000, 232000, 233750, 236000, 236000, 230250, 223000, 220750, 215500, 211250, 210000, 207000, 209000, 211000, 212500, 228500, 902500, 2335250, 3817500, 4966500, 5288250, 4663250, 3828000, 3194500, 2688250, 2307000, 2017750, 1827750, 1652000, 1538500, 1490250, 1449750, 1448500, 1430000, 1383500, 1291250, 1145250, 1028750, 932750, 892000, 894000, 877500, 873250, 851750, 825000, 819500, 805750, 801000, 798000, 772500, 756000, 760250, 751250, 785250, 822250, 827750, 836750, 819250, 820250, 827500, 834000, 834000, 814500, 804000, 779750, 755000, 725250, 699500, 680750, 669250, 657250, 625250, 610000, 589000, 557000, 537750, 513000, 479750, 457250, 438750, 429000, 424250, 409500, 397250, 373500, 364750, 367750, 369750, 376750, 371750, 366250, 359750, 353250, 347000, 349250, 354750, 349000, 336250, 316750, 290250, 277500, 267500, 257750, 246500, 236500, 225250, 219500, 217250, 216250, 222000, 227750, 235500, 241250, 241750, 231750, 228750, 224750, 219000, 222000, 217750, 213500, 215000, 213000, 212250, 213000, 211750, 212750, 210250, 214000, 214500, 209750, 212000, 208500, 209250, 212500, 212750, 213000, 213500, 215750, 219250, 221500, 222500, 221000, 216500, 212000, 205750, 202500, 197500, 197500, 200500, 199750, 202750, 202500, 201750, 204500, 209000, 210750, 212000, 211750, 210000, 209000, 208000, 208250, 206000, 205750, 204500, 205750, 209750, 213000, 214750, 218500, 219000, 222250, 229000, 225750, 225250, 223500, 217250, 216250, 217000, 217500, 222000, 226000, 233250, 241000, 249000, 250750, 249750, 243250, 235750, 234500, 232000, 239000, 243750, 246000, 245000, 236750, 231000, 223750, 219250, 217000, 213250, 210500, 210000, 210250, 211750, 219250, 219000, 218000, 217750, 211000, 210000, 209750, 206000, 205500, 202000, 205000, 211500, 214500, 219000, 213500, 210000, 210000, 210000, 212750, 213250, 215750, 215750, 215500, 214250, 210250, 214500, 217000, 218750, 222000, 221250, 225750, 230750, 234000, 236750, 232500, 233750, 234750, 237250, 240000, 236750, 235500, 231500, 229750, 229500, 227250, 224500, 224500, 232250, 236750, 238250, 236250, 227000, 221250, 218500, 218500, 218750, 223750, 225250, 225250, 222750, 214750, 214000, 215000, 215000, 218500, 217750, 217750, 225000, 226000, 227500, 228000, 223750, 222750, 223000, 221000, 221000, 225750, 227000, 229250, 229500, 228750, 232750, 237750, 242250, 242250, 239000, 234500, 229000, 224500, 221500, 221000, 221750, 225500, 228000, 230500, 239250, 239250, 236750, 234000, 227500, 224750, 227750, 226750, 225500, 227000, 224750, 224000, 221000, 222750, 223250, 222500, 219250, 212250, 206500, 205250, 207250, 213000, 220250, 219750, 219750, 215750, 211500, 210750, 210750, 208000, 209250, 210000, 211000, 207750, 203000, 204000, 202750, 208250, 214750, 219250, 223500, 224500, 222500, 219250, 214750, 208000, 203250, 199000, 199750, 204250, 205750, 207500, 206250, 204000, 202500, 200500, 198250, 198750, 198000, 197000, 195250, 195750, 197500, 196500, 194000, 191750]}, "corepce": {"date": ["2021-11-01", "2021-12-01", "2022-01-01", "2022-02-01", "2022-03-01", "2022-04-01", "2022-05-01", "2022-06-01", "2022-07-01", "2022-08-01", "2022-09-01", "2022-10-01", "2022-11-01", "2022-12-01", "2023-01-01", "2023-02-01", "2023-03-01", "2023-04-01", "2023-05-01", "2023-06-01", "2023-07-01", "2023-08-01", "2023-09-01", "2023-10-01", "2023-11-01", "2023-12-01", "2024-01-01", "2024-02-01", "2024-03-01", "2024-04-01", "2024-05-01", "2024-06-01", "2024-07-01", "2024-08-01", "2024-09-01", "2024-10-01", "2024-11-01", "2024-12-01", "2025-01-01", "2025-02-01", "2025-03-01", "2025-04-01", "2025-05-01", "2025-06-01", "2025-07-01", "2025-08-01", "2025-09-01", "2025-10-01", "2025-11-01", "2025-12-01", "2026-01-01", "2026-02-01", "2026-03-01", "2026-04-01", "2026-05-01", "2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01", "2026-10-01"], "yoy": [4.8, 5.08, 5.33, 5.57, 5.56, 5.29, 5.17, 5.3, 5.22, 5.4, 5.64, 5.51, 5.29, 5.07, 5.0, 4.86, 4.86, 4.85, 4.83, 4.44, 4.24, 3.83, 3.74, 3.56, 3.44, 3.23, 3.22, 3.18, 3.15, 3.02, 2.81, 2.78, 2.81, 2.9, 2.84, 2.9, 2.87, 2.9, 2.81, 2.82, 2.56, 2.68, 2.79, 2.83, 2.84, 2.85, 2.82, 2.7, 2.72, 2.87, 2.94, 2.96, 3.11, 3.08, 3.16, 3.04, 3.0, 3.05, 3.14, 3.26], "sa6": [5.03, 5.15, 5.3, 5.6, 6.04, 5.63, 5.31, 5.45, 5.14, 5.2, 5.24, 5.39, 5.26, 4.69, 4.87, 4.52, 4.49, 4.32, 4.41, 4.19, 3.61, 3.14, 2.99, 2.8, 2.47, 2.26, 2.84, 3.21, 3.3, 3.24, 3.15, 3.3, 2.78, 2.59, 2.38, 2.58, 2.6, 2.51, 2.85, 3.06, 2.74, 2.78, 2.97, 3.14, 2.84, 2.65, 2.89, 2.63, 2.47, 2.6, 3.04, 3.27, 3.32, 3.54, 3.86, 3.48, 2.95, 2.82, 2.97, 2.98], "sa3": [4.96, 6.48, 6.33, 6.25, 5.6, 4.94, 4.37, 5.3, 5.33, 6.04, 5.19, 5.44, 4.49, 4.2, 4.3, 4.56, 4.78, 4.35, 4.26, 3.62, 2.88, 2.03, 2.38, 2.72, 2.92, 2.15, 2.96, 3.51, 4.45, 3.51, 2.78, 2.15, 2.04, 2.4, 2.62, 3.11, 2.8, 2.41, 2.59, 3.31, 3.08, 2.97, 2.64, 3.2, 2.7, 2.66, 2.58, 2.56, 2.28, 2.63, 3.52, 4.27, 4.02, 3.55, 3.45, 2.94, 2.35, 2.2, 2.99, 3.63]}, "unrate": {"date": ["2022-11-01", "2022-12-01", "2023-01-01", "2023-02-01", "2023-03-01", "2023-04-01", "2023-05-01", "2023-06-01", "2023-07-01", "2023-08-01", "2023-09-01", "2023-10-01", "2023-11-01", "2023-12-01", "2024-01-01", "2024-02-01", "2024-03-01", "2024-04-01", "2024-05-01", "2024-06-01", "2024-07-01", "2024-08-01", "2024-09-01", "2024-10-01", "2024-11-01", "2024-12-01", "2025-01-01", "2025-02-01", "2025-03-01", "2025-04-01", "2025-05-01", "2025-06-01", "2025-07-01", "2025-08-01", "2025-09-01", "2025-11-01", "2025-12-01", "2026-01-01", "2026-02-01", "2026-03-01", "2026-04-01", "2026-05-01", "2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01", "2026-10-01", "2026-11-01"], "v": [3.6, 3.5, 3.5, 3.6, 3.5, 3.4, 3.6, 3.6, 3.5, 3.7, 3.7, 3.9, 3.7, 3.8, 3.7, 3.9, 3.9, 3.9, 3.9, 4.1, 4.2, 4.2, 4.1, 4.1, 4.2, 4.1, 4.0, 4.2, 4.2, 4.2, 4.3, 4.1, 4.3, 4.3, 4.4, 4.5, 4.4, 4.3, 4.4, 4.3, 4.3, 4.3, 4.2, 4.1, 4.1, 4.2, 4.1, 4.0]}, "bei": {"date": ["2026-01-02", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06", "2026-02-09", "2026-02-10", "2026-02-11", "2026-02-12", "2026-02-13", "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-20", "2026-02-23", "2026-02-24", "2026-02-25", "2026-02-26", "2026-02-27", "2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-23", "2026-03-24", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-27", "2026-04-28", "2026-04-29", "2026-04-30", "2026-05-01", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15"], "v": [2.25, 2.26, 2.27, 2.27, 2.27, 2.28, 2.29, 2.3, 2.29, 2.29, 2.33, 2.33, 2.34, 2.31, 2.32, 2.32, 2.34, 2.36, 2.35, 2.36, 2.35, 2.36, 2.35, 2.32, 2.34, 2.35, 2.32, 2.32, 2.29, 2.27, 2.26, 2.29, 2.29, 2.28, 2.26, 2.26, 2.28, 2.28, 2.25, 2.29, 2.29, 2.29, 2.31, 2.35, 2.34, 2.33, 2.36, 2.38, 2.36, 2.36, 2.37, 2.4, 2.37, 2.38, 2.33, 2.33, 2.31, 2.34, 2.31, 2.31, 2.3, 2.31, 2.34, 2.36, 2.36, 2.37, 2.33, 2.34, 2.36, 2.38, 2.37, 2.39, 2.39, 2.36, 2.35, 2.38, 2.38, 2.42, 2.42, 2.44, 2.44, 2.46, 2.46, 2.48, 2.5, 2.47, 2.42, 2.45, 2.45, 2.47, 2.47, 2.47, 2.47, 2.49, 2.48, 2.49, 2.44, 2.39, 2.4, 2.4, 2.39, 2.39, 2.38, 2.4, 2.39, 2.38, 2.36, 2.36, 2.35, 2.33, 2.34, 2.29, 2.31, 2.32, 2.29, 2.26, 2.25, 2.23, 2.21, 2.18, 2.21, 2.2, 2.22, 2.24, 2.23, 2.23, 2.24, 2.25, 2.25, 2.23, 2.24, 2.26, 2.25, 2.23, 2.22, 2.24, 2.25, 2.26, 2.28, 2.28, 2.26, 2.21, 2.2, 2.26, 2.27, 2.28, 2.27, 2.23, 2.22, 2.26, 2.25, 2.29, 2.27, 2.26, 2.24, 2.27, 2.28, 2.3, 2.3, 2.34, 2.34, 2.32, 2.32, 2.32, 2.33, 2.31, 2.31, 2.35, 2.34, 2.35, 2.35, 2.37, 2.37, 2.4, 2.36, 2.37, 2.38, 2.33, 2.33, 2.33, 2.34, 2.33, 2.35, 2.33, 2.34, 2.34, 2.35, 2.36, 2.36, 2.36, 2.36, 2.36, 2.36, 2.35, 2.33, 2.33, 2.35, 2.32, 2.35, 2.35, 2.35, 2.37, 2.32, 2.34, 2.34, 2.35, 2.38, 2.35, 2.34, 2.29, 2.3, 2.26, 2.24, 2.23, 2.22, 2.2, 2.24, 2.24, 2.2, 2.21, 2.19, 2.16, 2.15, 2.13, 2.12, 2.12, 2.15, 2.15, 2.18, 2.16, 2.13, 2.11, 2.12, 2.13, 2.11, 2.13, 2.09, 2.08, 2.07]}, "snapshot": {"updated": "2026-12-16 22:59", "DGS2": {"date": "2026-12-14", "value": 4.72}, "DGS10": {"date": "2026-12-14", "value": 4.86}, "DGS30": {"date": "2026-12-14", "value": 5.24}, "DFEDTARU": {"date": "2026-12-16", "value": 4.25}, "EFFR": {"date": "2026-12-15", "value": 4.14}, "T10YIE": {"date": "2026-12-15", "value": 2.07}, "DFII10": {"date": "2026-12-14", "value": 2.78}, "ICSA": {"date": "2026-12-05", "value": 193000.0}, "UNRATE": {"date": "2026-11-01", "value": 4.0}, "PCEPILFE": {"date": "2026-10-01", "value": 131.312}, "corepce_yoy": 3.26, "claims_ma4": 191750, "spread_2y_upper": 0.47, "curve_10y_2y": 14.0}};</script><script>window.JIN10={"updated": "2026-12-16 23:01", "fedspeak": [{"time": "2026-12-16T22:44:27+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：预计随着能源价格回落，通胀将有所缓解。", "url": "https://flash.jin10.com/detail/20261216224427980800"}, {"time": "2026-12-16T22:38:34+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：就业市场缺乏活力。", "url": "https://flash.jin10.com/detail/20261216223834232800"}, {"time": "2026-12-16T22:37:18+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：美联储加息正在收紧金融环境。", "url": "https://flash.jin10.com/detail/20261216223718266800"}, {"time": "2026-12-16T22:35:39+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：不应利用利率来影响特定行业。利率对AI建设的影响仍是一个未解问题。", "url": "https://flash.jin10.com/detail/20261216223539716800"}, {"time": "2026-12-16T22:33:40+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：美联储利率预测是一种干扰。", "url": "https://flash.jin10.com/detail/20261216223340532800"}, {"time": "2026-12-16T22:33:23+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：不反对调整或取消点阵图。", "url": "https://flash.jin10.com/detail/20261216223323579800"}, {"time": "2026-12-16T22:33:09+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "【美联储鲍曼：支持上周加息，再次加息前需评估政策影响】金十数据12月16日讯， 美联储理事鲍曼表示，她支持上周的加息决定，目前通胀仍然过高，价格压力远超目标水平。在采取下一步政策行动前，需要密切关注相关经济条件，观察金融状况对以往加息的反应，同时给予能源市场充分的调整时间。她拒绝透露2027年利率预测中的异常值是否出自本人，并强调，未来经济形势可能出现明显变化，无论是向好还是恶化，美联储都必须及时作出反应。", "url": "https://flash.jin10.com/detail/20261216223309959800"}, {"time": "2026-12-16T22:31:20+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：未获悉美联储遭受任何重大网络攻击。", "url": "https://flash.jin10.com/detail/20261216223120286800"}, {"time": "2026-12-16T22:27:19+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：美联储必须及时作出反应。", "url": "https://flash.jin10.com/detail/20261216222719969800"}, {"time": "2026-12-16T22:27:13+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：形势可能出现明显变化，向好或向坏。", "url": "https://flash.jin10.com/detail/20261216222713525800"}, {"time": "2026-12-16T22:26:31+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼表示，不会透露2027年利率预测中的异常值是否是她本人的预测。", "url": "https://flash.jin10.com/detail/20261216222631047800"}, {"time": "2026-12-16T22:25:44+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：通胀过高，价格压力远高于目标水平。", "url": "https://flash.jin10.com/detail/20261216222544863800"}, {"time": "2026-12-16T22:25:20+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：在采取下一步行动前，重要的是观察金融状况如何对过去的加息作出反应。", "url": "https://flash.jin10.com/detail/20261216222520031800"}, {"time": "2026-12-16T22:24:40+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：支持上周的加息。", "url": "https://flash.jin10.com/detail/20261216222440675800"}, {"time": "2026-12-16T22:23:21+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：再次加息前需密切关注相关条件。让能源市场进行调整至关重要。", "url": "https://flash.jin10.com/detail/20261216222321415800"}, {"time": "2026-12-16T22:17:04+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "【美联储鲍曼：劳动力市场有所改善，政策重心转向通胀上行风险】金十数据12月16日讯， 美联储理事鲍曼表示，劳动力市场状况有所改善，就业增长的广度与2023年相当，但低失业率夸大了就业市场的健康程度。目前就业市场并不紧张，求职成功率较低，身兼多份工作的就业者比例有所上升。近期金融环境已显著收紧，随着劳动力市场前景改善，她更加关注通胀上行风险。货币政策制定应更具前瞻性，避免过度依赖最新经济数据，如有必要，她准备调整对适当政策路径的判断。", "url": "https://flash.jin10.com/detail/20261216221704510800"}, {"time": "2026-12-16T22:15:02+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "【美联储鲍曼：通胀仍具顽固性，2027年价格压力或迅速消退】金十数据12月16日讯， 美联储理事鲍曼表示，通胀仍处于高位，且比预期更为顽固，过去两年的通胀回落进程已经停滞，近期通胀上升主要源于能源成本和人工智能基础设施建设。当前重要的是防止价格压力进一步加剧和广泛蔓延。预计随着特殊因素消退，明年核心PCE通胀将有所放缓，薪资增长带来的通胀风险有限。如果能源价格继续下跌，通胀可能很快回落至2%的目标水平，2027年通胀压力可能迅速消退。", "url": "https://flash.jin10.com/detail/20261216221502232800"}, {"time": "2026-12-16T22:07:05+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：2027年通胀压力可能迅速消退。", "url": "https://flash.jin10.com/detail/20261216220705584800"}, {"time": "2026-12-16T22:06:32+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：美国最大的银行虽然面临人工智能风险，但资本充足。", "url": "https://flash.jin10.com/detail/20261216220632249800"}, {"time": "2026-12-16T22:06:27+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：更具限制性的政策可能会减缓人工智能的建设速度。", "url": "https://flash.jin10.com/detail/20261216220627208800"}, {"time": "2026-12-16T22:03:37+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：她预计，SI（超级智能）的采用将提高生产率，并降低通胀压力。", "url": "https://flash.jin10.com/detail/20261216220337930800"}, {"time": "2026-12-16T22:03:27+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：能源市场状况以及人工智能建设势头的持续性尤为重要。", "url": "https://flash.jin10.com/detail/20261216220327755800"}, {"time": "2026-12-16T22:03:18+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：数据中心建设的复杂且循环融资使风险评估更加困难。", "url": "https://flash.jin10.com/detail/20261216220318123800"}, {"time": "2026-12-16T22:03:07+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：尽管出现初步放缓迹象，科技建设带来的通胀压力似乎仍将持续。", "url": "https://flash.jin10.com/detail/20261216220307421800"}, {"time": "2026-12-16T22:03:01+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：数据中心建设可能受到监管加强、公众担忧及地方反对所导致延误的影响。", "url": "https://flash.jin10.com/detail/20261216220301961800"}, {"time": "2026-12-16T22:02:55+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：如有需要，准备调整对适当政策路径的看法。", "url": "https://flash.jin10.com/detail/20261216220255003800"}, {"time": "2026-12-16T22:02:47+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：数据中心投资回报似乎集中在少数大型企业，其中一些企业存在治理问题，这将带来额外风险。", "url": "https://flash.jin10.com/detail/20261216220247379800"}, {"time": "2026-12-16T22:02:40+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：数据中心建设给经济前景和金融稳定带来风险。", "url": "https://flash.jin10.com/detail/20261216220240733800"}, {"time": "2026-12-16T22:02:35+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：如果能源价格继续下跌，通胀可能很快回落至2%的目标水平。", "url": "https://flash.jin10.com/detail/20261216220235437800"}, {"time": "2026-12-16T22:02:28+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：随着劳动力市场前景改善，更加关注通胀上行风险。", "url": "https://flash.jin10.com/detail/20261216220228796800"}, {"time": "2026-12-16T22:02:07+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：如果过度关注最新数据，政策判断就会不可避免地局限于对过去情况的反应，因此需要采取更具前瞻性的政策制定方式。", "url": "https://flash.jin10.com/detail/20261216220207679800"}, {"time": "2026-12-16T22:01:51+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：预计随着特殊因素消退，核心PCE明年将放缓，薪资增长带来的风险不大。", "url": "https://flash.jin10.com/detail/20261216220151933800"}, {"time": "2026-12-16T22:01:45+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：过去两年通胀下降进程已停滞，近期上升源于能源成本和人工智能建设。", "url": "https://flash.jin10.com/detail/20261216220145536800"}, {"time": "2026-12-16T22:01:36+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：近期金融环境已显著收紧。", "url": "https://flash.jin10.com/detail/20261216220136897800"}, {"time": "2026-12-16T22:01:31+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：身兼多份工作的就业者比例有所上升。", "url": "https://flash.jin10.com/detail/20261216220131784800"}, {"time": "2026-12-16T22:01:03+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：就业市场看起来并不紧张，求职成功率较低。", "url": "https://flash.jin10.com/detail/20261216220103791800"}, {"time": "2026-12-16T22:00:52+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：劳动力市场状况有所改善，就业创造的广度与2023年相当，但低失业率夸大了就业市场的健康程度。", "url": "https://flash.jin10.com/detail/20261216220052922800"}, {"time": "2026-12-16T22:00:34+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：重要的是，不能让价格压力加剧并进一步广泛蔓延。", "url": "https://flash.jin10.com/detail/20261216220034635800"}, {"time": "2026-12-16T22:00:24+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：通胀仍处于高位，且比预期的更为顽固。", "url": "https://flash.jin10.com/detail/20261216220024990800"}, {"time": "2026-12-16T22:00:19+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼：关注油价下跌是否会持续，以及超级智能投资的强劲步伐能否延续。", "url": "https://flash.jin10.com/detail/20261216220019004800"}, {"time": "2026-12-16T21:50:00+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "美联储理事鲍曼将于十分钟后就“货币政策与监管”发表讲话。", "url": "https://flash.jin10.com/detail/20261216215000002800"}, {"time": "2026-12-16T16:36:09+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "1. 美联储威廉姆斯：明年可能需要进一步收紧货币政策。 2. 惠誉：美伊局势缓和有望减轻2027年全球信贷压力。 3. 贝莱德：随着美元的拖累效应减弱，新兴市场债券有望在2027年反弹。 4. 10月海外美债持仓反弹至6月以来最高。 5. 美银调查：AI企业债券被视为引发系统性信贷危机的最大潜在风险。 6. 中银证券：公开发行不超20亿元短期公司债券获证监会同意注册批复。 7. 年内券商投行业务收到50张罚单，债券承销及受托管理问题突出。 8. 河南首单报价发行金融债落地，郑州银行成功发行10亿元债券。 9. 广汽资本20亿元公司债获上交所受理，拟重点投向先进制造等领域。 10. Carmignac看好欧洲国债，认为德国中期国债具吸引力。 11. 甲骨文云业务收入提振优质发行人AI债券市场情绪。 12. 机构：日本10年期国债收益率未来三个月或回升至2.8%区间。", "url": "https://flash.jin10.com/detail/20261216163609927800"}, {"time": "2026-12-16T14:53:16+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美元： 1. 高盛将美联储本轮最后一次加息预期提前至1月。 2. 美国11月PPI月率五个月来首次转负，但核心数据意外走强。 3. 民主党将对特朗普调查美联储理事库克一事予以反击。 4. 美联储威廉姆斯：明年可能需要进一步收紧货币政策。AI热潮已成为美国持续性通胀推手。 5. “美联储传声筒”：威廉姆斯比任何人都更清楚地阐述了美联储近几个月来的鹰派立场转变。 6. 美银调查：“做多美元”自2023年1月以来首次成为最拥挤交易。10年期美债收益率需进一步走高，才会促使资金从股市流向债市。59%的受访者认为美联储加息周期将于2027年第一季度结束，85%认为将在7月前结束。 欧元： 1. 德国12月投资者信心大幅下滑。 2. 德国智库下调经济增长预期，能源价格上涨加剧通胀压力。 其他： 1. 智利央行意外加息25个基点。 2. 匈牙利央行基准利率维持在5.50%不变。 3. 日元兑美元自7月以", "url": "https://flash.jin10.com/detail/20261216145316309800"}, {"time": "2026-12-16T13:40:00+08:00", "who": "鲍曼", "role": "监管副主席", "voter2026": true, "voter2027": true, "text": "① 15:00 英国11月CPI月率 ② 15:00 英国11月零售物价指数月率 ③ 16:15 法国12月制造业PMI初值 ④ 16:30 德国12月制造业PMI初值 ⑤ 17:00 欧元区12月制造业PMI初值 ⑥ 17:30 英国12月制造业PMI初值 ⑦ 17:30 英国12月服务业PMI初值 ⑧ 18:00 欧元区10月季调后贸易帐 ⑨ 21:30 美国11月零售销售月率 ⑩ 22:00 美联储理事鲍曼发表讲话 ⑪ 22:15 美国11月工业产出月率 ⑫ 22:45 美国12月标普全球制造业PMI初值 ⑬ 22:45 美国12月标普全球服务业PMI初值 ⑭ 23:00 美国12月NAHB房产市场指数 ⑮ 23:00 美国10月商业库存月率 ⑯ 23:30 美国至12月11日当周EIA原油库存 ⑰ 23:30 美国至12月11日当周EIA库欣原油库存 ⑱ 23:30 美国至12月1", "url": "https://flash.jin10.com/detail/20261216134000000800"}, {"time": "2026-12-16T12:51:27+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "【高盛将美联储本轮最后一次加息预期提前至1月】金十数据12月16日讯，高盛表示，在纽约联储主席威廉姆斯暗示美联储不太可能继续维持渐进式加息节奏后，该行将对美联储本轮加息周期最后一次加息的预期时间从明年3月提前至1月。相比之下，多数同行仍预计美联储将持续加息至3月，摩根士丹利则预计加息行动将延续至4月。此前威廉姆斯警告称，通胀仍然“持续处于过高水平”，且通胀风险偏向上行。高盛策略师表示：“威廉姆斯的讲话表明，美联储领导层推动按照每隔一次会议加息的节奏持续收紧货币政策的可能性低于我们此前的预期。”高盛没有明确说明此次加息的幅度，但该行此前预计美联储将在3月加息25个基点。根据芝商所美联储观察工具，市场预计美联储1月加息的概率为82%。", "url": "https://flash.jin10.com/detail/20261216125127080800"}, {"time": "2026-12-16T06:31:50+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "国内新闻 1. 统计局：11月份经济运行总体平稳，向新向优态势明显。 2. 《求是》杂志发表习近平总书记重要文章，《扎扎实实建设现代化产业体系》。 3. 11月一线城市商品住宅销售价格同比由降转涨，二三线城市同比降幅继续收窄。 4. 中美同意延长关税暂停措施的期限？外交部：关于中美元首互动会适时发布消息。 5. 国际新闻 1. 墨西哥巴西加拿大宣布建立新合作框架。 2. 中国和英国在10月减持美债，日本增持。 3. 刚果（金）海关暂时禁止45家铜生产商出口。 4. 据悉普京告知助手拟于明年6月前控制顿巴斯全境。 5. 日本计划在未来五年内筹集近1000亿美元用于国防。 6. 美国众议院未能通过程序性规则，国防法案再陷僵局。 7. 美国11月PPI同比升5.7%，前值升6.5%；PPI环比下降0.1%，前值升0.3%。 8. G20领导人第二十一次峰会在美国迈阿密闭幕，英国接棒成为新一任轮值", "url": "https://flash.jin10.com/detail/20261216063150709800"}, {"time": "2026-12-16T04:00:52+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：从工资增长来看，当前就业市场并不紧张。", "url": "https://flash.jin10.com/detail/20261216040052421800"}, {"time": "2026-12-16T04:00:50+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：美联储银行监管工作与货币政策工作“完全”分离。", "url": "https://flash.jin10.com/detail/20261216040050539800"}, {"time": "2026-12-16T04:00:47+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：上周促使美联储加息的数据“非常明确”。", "url": "https://flash.jin10.com/detail/20261216040047424800"}, {"time": "2026-12-16T04:00:45+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：认为美联储在将通胀降至目标水平方面并未落后于形势。", "url": "https://flash.jin10.com/detail/20261216040045829800"}, {"time": "2026-12-16T04:00:29+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：数据流将决定未来货币政策行动的节奏。", "url": "https://flash.jin10.com/detail/20261216040029482800"}, {"time": "2026-12-16T04:00:28+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：美联储的行动及市场对其预期已明显收紧金融环境。", "url": "https://flash.jin10.com/detail/20261216040028046800"}, {"time": "2026-12-16T03:07:03+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：实行通胀目标制的央行在通胀预期方面表现更好。", "url": "https://flash.jin10.com/detail/20261216030703527800"}, {"time": "2026-12-16T03:03:30+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：金融状况指数难以捕捉所需的细微差别。", "url": "https://flash.jin10.com/detail/20261216030330868800"}, {"time": "2026-12-16T02:58:45+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：美联储对其经济和政策思路给出了“相当清晰的看法”。", "url": "https://flash.jin10.com/detail/20261216025845728800"}, {"time": "2026-12-16T02:57:42+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：美联储拥有一整套沟通工具，可用于分享对政策和前景的看法。", "url": "https://flash.jin10.com/detail/20261216025742524800"}, {"time": "2026-12-16T02:56:32+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：现在不是就利率提供前瞻性指引的时候，政策将需要根据数据作出反应。", "url": "https://flash.jin10.com/detail/20261216025632155800"}, {"time": "2026-12-16T02:52:34+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：关税推高了美国通胀，而非其他国家的通胀。", "url": "https://flash.jin10.com/detail/20261216025234631800"}, {"time": "2026-12-16T02:51:00+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：货币政策的关键在于限制供给冲击的传导。", "url": "https://flash.jin10.com/detail/20261216025100620800"}, {"time": "2026-12-16T02:50:55+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "【美联储威廉姆斯：AI热潮已成为美国持续性通胀推手】金十数据12月16日讯，纽约联储主席约翰·威廉姆斯表示，人工智能热潮带来的价格压力已明显成为持续性通胀驱动因素。美国生产者价格数据也显示，AI相关领域的通胀压力正在加剧。威廉姆斯指出，关税和能源价格对通胀的影响预计最终会逐渐消退，但AI供应链的需求与供应恢复平衡可能需要相当长时间。在供需失衡缓解之前，AI热潮带来的价格压力仍将持续。随着AI相关商品供需逐步恢复平衡，他预计通胀将在未来三年回落，并于2029年达到美联储2%的目标。", "url": "https://flash.jin10.com/detail/20261216025055666800"}, {"time": "2026-12-16T02:49:18+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：供应冲击的传导在系统中所需时间比此前认为的更长。", "url": "https://flash.jin10.com/detail/20261216024918187800"}, {"time": "2026-12-16T02:43:01+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：劳动力市场稳健，但完全没有增长。", "url": "https://flash.jin10.com/detail/20261216024301883800"}, {"time": "2026-12-16T02:42:46+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：自然失业率略低于4%。", "url": "https://flash.jin10.com/detail/20261216024246513800"}, {"time": "2026-12-16T02:41:09+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：预计在稳定、稳健的行业中，就业增长数据将有所下降。", "url": "https://flash.jin10.com/detail/20261216024109982800"}, {"time": "2026-12-16T02:40:58+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：劳动力规模零增长是劳动力市场的一大变化，目前盈亏平衡点尚不明确。", "url": "https://flash.jin10.com/detail/20261216024058835800"}, {"time": "2026-12-16T02:39:31+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：股市走势反映出围绕人工智能的不确定性。", "url": "https://flash.jin10.com/detail/20261216023931823800"}, {"time": "2026-12-16T02:37:26+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：人工智能也是明年风险的来源之一。", "url": "https://flash.jin10.com/detail/20261216023726544800"}, {"time": "2026-12-16T02:37:14+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：人工智能带来生产率大幅提升的时间尚不确定。", "url": "https://flash.jin10.com/detail/20261216023714183800"}, {"time": "2026-12-16T02:35:32+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：网络安全始终是关注重点，值得思考。", "url": "https://flash.jin10.com/detail/20261216023532994800"}, {"time": "2026-12-16T02:35:29+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：预计人工智能建设将持续推进，并将成为推动良好增长的重要动力。", "url": "https://flash.jin10.com/detail/20261216023529030800"}, {"time": "2026-12-16T02:25:32+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：人工智能热潮带来的通胀压力目前明显具有持续性。", "url": "https://flash.jin10.com/detail/20261216022532844800"}, {"time": "2026-12-16T02:23:32+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "【美联储威廉姆斯：明年可能需要进一步收紧货币政策】金十数据12月16日讯，纽约联储主席威廉姆斯表示，美国经济增长强劲、就业市场稳健，但通胀持续处于高位，核心服务通胀降温已经停滞，明年可能需要进一步收紧货币政策。他预计，美国今年经济增长2.75%至3%，2027年增长2.5%；2027年通胀率将降至2.5%，但要到2029年才能回到美联储2%的目标。威廉姆斯还预计，未来两年失业率将从目前的4%降至3.75%，并强调加息有助于防止价格冲击演变为更广泛的通胀。", "url": "https://flash.jin10.com/detail/20261216022332046800"}, {"time": "2026-12-16T02:22:03+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "【“美联储传声筒”：威廉姆斯比任何人都更清楚地阐述了美联储近几个月来的鹰派立场转变】金十数据12月16日讯，“美联储传声筒”Nick Timiraos表示，纽约联储主席约翰·威廉姆斯比任何人都更清楚地阐述了美联储近几个月来的鹰派立场转变，他现在预计明年将进一步加息。将他今天的演讲与他11月23日的讲话进行对比，有几点显而易见：人工智能：11月，他称人工智能对通胀的风险“具有两面性，大致平衡”。现在他表示，人工智能“显然已成为通胀的持续驱动因素”。关税：上个月，关税的影响“基本消退”。但他现在表示，最近宣布的关税将在未来一年左右加剧商品通胀。劳动力市场：他预计未来两年失业率将降至3.75%，而此前约为4%。经济“不仅没有好转，反而还在走强”。通胀：“剔除住房后的核心服务价格通缩已经停滞。”他此前预测通胀率将在2028年降至2%。现在，这一预测推迟到2029年，并且这一展望基于“明年可能适当收", "url": "https://flash.jin10.com/detail/20261216022203824800"}, {"time": "2026-12-16T02:17:14+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：近期数据证实，通胀的潜在趋势尚未朝着理想方向发展。", "url": "https://flash.jin10.com/detail/20261216021714748800"}, {"time": "2026-12-16T02:17:00+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：预计未来几年失业率将降至3.75%。", "url": "https://flash.jin10.com/detail/20261216021700697800"}, {"time": "2026-12-16T02:16:48+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：他预计未来通胀将有所缓解，到2029年回落至2%。", "url": "https://flash.jin10.com/detail/20261216021648897800"}, {"time": "2026-12-16T02:16:44+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：美国经济2027年预计增长2.5%。", "url": "https://flash.jin10.com/detail/20261216021644221800"}, {"time": "2026-12-16T02:16:30+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：核心服务领域的通胀回落已陷入停滞。", "url": "https://flash.jin10.com/detail/20261216021630930800"}, {"time": "2026-12-16T02:16:24+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：今年美国经济增长率可能在2.75%-3%。", "url": "https://flash.jin10.com/detail/20261216021624312800"}, {"time": "2026-12-16T02:16:15+08:00", "who": "威廉姆斯", "role": "纽约联储·副主席", "voter2026": true, "voter2027": true, "text": "美联储威廉姆斯：通胀预期得到良好锚定。", "url": "https://flash.jin10.com/detail/20261216021615624800"}], "quotes": {"XAUUSD": {"name": "现货黄金", "close": "3646.62", "ups_percent": "-1.54", "time": "2026-12-16T22:59:58+08:00"}, "XAGUSD": {"name": "现货白银", "close": "41.927", "ups_percent": "-1.962", "time": "2026-12-16T22:59:58+08:00"}, "USOIL": {"name": "WTI原油", "close": "77.695", "ups_percent": "2.109", "time": "2026-12-16T22:59:57+08:00"}, "UKOIL": {"name": "布伦特原油", "close": "85.32", "ups_percent": "2.44", "time": "2026-12-16T23:00:09+08:00"}, "COPPER": {"name": "现货铜", "close": "5.2218", "ups_percent": "0.2996", "time": "2026-12-16T23:01:02+08:00"}, "USDJPY": {"name": "美元/日元", "close": "161.855", "ups_percent": "0.059", "time": "2026-12-16T23:01:11+08:00"}, "EURUSD": {"name": "欧元/美元", "close": "1.07058", "ups_percent": "-0.51204", "time": "2026-12-16T23:00:34+08:00"}, "USDCNH": {"name": "美元/人民币", "close": "6.71312", "ups_percent": "0.13798", "time": "2026-12-16T23:01:16+08:00"}}, "voters2026": ["沃什", "威廉姆斯", "杰斐逊", "鲍曼", "库克", "沃勒", "巴尔", "鲍威尔", "哈马克", "卡什卡里", "洛根", "保尔森"], "voters2027": ["沃什", "威廉姆斯", "杰斐逊", "鲍曼", "库克", "沃勒", "巴尔", "鲍威尔", "古尔斯比", "巴尔金", "戴利", "维纳布尔"]};</script><script>/* ============ 美联储政策跟踪 · 图表逻辑 ============ */
 (function(){
-  var D={"meetings": ["1/27", "3/17", "4/28", "6/9", "7/28", "9/15", "11/17"], "cum": [20.7, 37.0, 43.7, 50.8, 49.7, 46.7, 36.9], "dots": {"labels": ["降2次", "降1次", "不动", "加1次", "加2次", "加3次", "加4次"], "sep": [1, 0, 6, 8, 0, 0, 0], "dec": [1, 0, 0, 0, 9, 8, 0]}, "taylor": {"upper": 4.25, "fair": 5.39}, "pce": {"date": ["2021-11-01", "2021-12-01", "2022-01-01", "2022-02-01", "2022-03-01", "2022-04-01", "2022-05-01", "2022-06-01", "2022-07-01", "2022-08-01", "2022-09-01", "2022-10-01", "2022-11-01", "2022-12-01", "2023-01-01", "2023-02-01", "2023-03-01", "2023-04-01", "2023-05-01", "2023-06-01", "2023-07-01", "2023-08-01", "2023-09-01", "2023-10-01", "2023-11-01", "2023-12-01", "2024-01-01", "2024-02-01", "2024-03-01", "2024-04-01", "2024-05-01", "2024-06-01", "2024-07-01", "2024-08-01", "2024-09-01", "2024-10-01", "2024-11-01", "2024-12-01", "2025-01-01", "2025-02-01", "2025-03-01", "2025-04-01", "2025-05-01", "2025-06-01", "2025-07-01", "2025-08-01", "2025-09-01", "2025-10-01", "2025-11-01", "2025-12-01", "2026-01-01", "2026-02-01", "2026-03-01", "2026-04-01", "2026-05-01", "2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01", "2026-10-01"], "yoy": [4.8, 5.08, 5.33, 5.57, 5.56, 5.29, 5.17, 5.3, 5.22, 5.4, 5.64, 5.51, 5.29, 5.07, 5.0, 4.86, 4.86, 4.85, 4.83, 4.44, 4.24, 3.83, 3.74, 3.56, 3.44, 3.23, 3.22, 3.18, 3.15, 3.02, 2.81, 2.78, 2.81, 2.9, 2.84, 2.9, 2.87, 2.9, 2.81, 2.82, 2.56, 2.68, 2.79, 2.83, 2.84, 2.85, 2.82, 2.7, 2.72, 2.87, 2.94, 2.96, 3.11, 3.08, 3.16, 3.04, 3.0, 3.05, 3.14, 3.26]}, "claims": {"date": ["2023-12-16", "2023-12-23", "2023-12-30", "2024-01-06", "2024-01-13", "2024-01-20", "2024-01-27", "2024-02-03", "2024-02-10", "2024-02-17", "2024-02-24", "2024-03-02", "2024-03-09", "2024-03-16", "2024-03-23", "2024-03-30", "2024-04-06", "2024-04-13", "2024-04-20", "2024-04-27", "2024-05-04", "2024-05-11", "2024-05-18", "2024-05-25", "2024-06-01", "2024-06-08", "2024-06-15", "2024-06-22", "2024-06-29", "2024-07-06", "2024-07-13", "2024-07-20", "2024-07-27", "2024-08-03", "2024-08-10", "2024-08-17", "2024-08-24", "2024-08-31", "2024-09-07", "2024-09-14", "2024-09-21", "2024-09-28", "2024-10-05", "2024-10-12", "2024-10-19", "2024-10-26", "2024-11-02", "2024-11-09", "2024-11-16", "2024-11-23", "2024-11-30", "2024-12-07", "2024-12-14", "2024-12-21", "2024-12-28", "2025-01-04", "2025-01-11", "2025-01-18", "2025-01-25", "2025-02-01", "2025-02-08", "2025-02-15", "2025-02-22", "2025-03-01", "2025-03-08", "2025-03-15", "2025-03-22", "2025-03-29", "2025-04-05", "2025-04-12", "2025-04-19", "2025-04-26", "2025-05-03", "2025-05-10", "2025-05-17", "2025-05-24", "2025-05-31", "2025-06-07", "2025-06-14", "2025-06-21", "2025-06-28", "2025-07-05", "2025-07-12", "2025-07-19", "2025-07-26", "2025-08-02", "2025-08-09", "2025-08-16", "2025-08-23", "2025-08-30", "2025-09-06", "2025-09-13", "2025-09-20", "2025-09-27", "2025-10-04", "2025-10-11", "2025-10-18", "2025-10-25", "2025-11-01", "2025-11-08", "2025-11-15", "2025-11-22", "2025-11-29", "2025-12-06", "2025-12-13", "2025-12-20", "2025-12-27", "2026-01-03", "2026-01-10", "2026-01-17", "2026-01-24", "2026-01-31", "2026-02-07", "2026-02-14", "2026-02-21", "2026-02-28", "2026-03-07", "2026-03-14", "2026-03-21", "2026-03-28", "2026-04-04", "2026-04-11", "2026-04-18", "2026-04-25", "2026-05-02", "2026-05-09", "2026-05-16", "2026-05-23", "2026-05-30", "2026-06-06", "2026-06-13", "2026-06-20", "2026-06-27", "2026-07-04", "2026-07-11", "2026-07-18", "2026-07-25", "2026-08-01", "2026-08-08", "2026-08-15", "2026-08-22", "2026-08-29", "2026-09-05", "2026-09-12", "2026-09-19", "2026-09-26", "2026-10-03", "2026-10-10", "2026-10-17", "2026-10-24", "2026-10-31", "2026-11-07", "2026-11-14", "2026-11-21", "2026-11-28", "2026-12-05"], "ma": [21.0, 20.98, 20.6, 20.55, 20.2, 20.5, 21.15, 21.45, 21.9, 21.35, 21.0, 21.0, 21.0, 21.27, 21.32, 21.57, 21.57, 21.55, 21.43, 21.02, 21.45, 21.7, 21.88, 22.2, 22.12, 22.57, 23.07, 23.4, 23.68, 23.25, 23.38, 23.48, 23.73, 24.0, 23.68, 23.55, 23.15, 22.98, 22.95, 22.73, 22.45, 22.45, 23.23, 23.68, 23.82, 23.62, 22.7, 22.12, 21.85, 21.85, 21.88, 22.38, 22.52, 22.52, 22.27, 21.48, 21.4, 21.5, 21.5, 21.85, 21.77, 21.77, 22.5, 22.6, 22.75, 22.8, 22.38, 22.27, 22.3, 22.1, 22.1, 22.57, 22.7, 22.93, 22.95, 22.88, 23.27, 23.77, 24.23, 24.23, 23.9, 23.45, 22.9, 22.45, 22.15, 22.1, 22.18, 22.55, 22.8, 23.05, 23.93, 23.93, 23.68, 23.4, 22.75, 22.48, 22.77, 22.68, 22.55, 22.7, 22.48, 22.4, 22.1, 22.27, 22.32, 22.25, 21.93, 21.23, 20.65, 20.52, 20.73, 21.3, 22.02, 21.98, 21.98, 21.57, 21.15, 21.07, 21.07, 20.8, 20.93, 21.0, 21.1, 20.77, 20.3, 20.4, 20.27, 20.82, 21.48, 21.93, 22.35, 22.45, 22.25, 21.93, 21.48, 20.8, 20.32, 19.9, 19.98, 20.43, 20.57, 20.75, 20.62, 20.4, 20.25, 20.05, 19.82, 19.88, 19.8, 19.7, 19.52, 19.57, 19.75, 19.65, 19.4, 19.18]}};
-  if(!window.echarts)return;
-  var BLUE='#175cd3',RED='#c0392b',TEAL='#0e8a6a',GREY='#8492a5',LINE='#e6ebf2';
-  var AX={color:'#5b6b7f',fontSize:11};
-  function mk(id,opt){var el=document.getElementById(id);if(!el)return;echarts.init(el).setOption(opt);}
-  mk('c_fed_path',{grid:{left:52,right:24,top:24,bottom:34},
-    tooltip:{trigger:'axis',valueFormatter:function(v){return '+'+v+'bp';}},
-    xAxis:{type:'category',data:D.meetings,axisLabel:AX,axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',axisLabel:Object.assign({formatter:'{value}'},AX),splitLine:{lineStyle:{color:LINE}}},
-    series:[{type:'line',data:D.cum,symbol:'circle',symbolSize:8,lineStyle:{width:3,color:BLUE},
-      itemStyle:{color:function(p){return p.value>=0?BLUE:TEAL;}},
-      label:{show:true,position:'top',fontSize:11,color:'#33475f',formatter:function(p){return '+'+p.value;}}}]});
-  if(D.dots){mk('c_fed_dot',{grid:{left:40,right:14,top:26,bottom:28},
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
-    legend:{data:['9月','12月'],top:0,itemWidth:12,itemHeight:8,textStyle:{fontSize:11,color:GREY}},
-    xAxis:{type:'category',data:D.dots.labels,axisLabel:AX,axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',axisLabel:AX,splitLine:{lineStyle:{color:LINE}}},
-    series:[{name:'9月',type:'bar',barWidth:'34%',itemStyle:{color:'#9db8dc',borderRadius:[3,3,0,0]},data:D.dots.sep,
-      label:{show:true,position:'top',fontSize:11,color:GREY,formatter:function(p){return p.value||'';}}},
-     {name:'12月',type:'bar',barWidth:'34%',itemStyle:{color:BLUE,borderRadius:[3,3,0,0]},data:D.dots.dec,
-      label:{show:true,position:'top',fontSize:11,color:'#17355c',fontWeight:'bold',formatter:function(p){return p.value||'';}}}]});}
-  if(D.taylor&&D.taylor.fair){mk('c_fed_taylor',{grid:{left:44,right:16,top:24,bottom:28},
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:function(v){return v+'%';}},
-    xAxis:{type:'category',data:['当前上沿','泰勒合理'],axisLabel:AX,axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',axisLabel:Object.assign({formatter:'{value}%'},AX),splitLine:{lineStyle:{color:LINE}}},
-    series:[{type:'bar',barWidth:'42%',data:[D.taylor.upper,D.taylor.fair],
-      itemStyle:{color:function(p){return p.dataIndex?'#c0392b':BLUE;},borderRadius:[4,4,0,0]},
-      label:{show:true,position:'top',fontSize:12,fontWeight:'bold',color:'#17355c',formatter:'{c}%'}}]});}
-  mk('c_fed_pce',{grid:{left:44,right:14,top:20,bottom:28},
-    tooltip:{trigger:'axis',valueFormatter:function(v){return v+'%';}},
-    xAxis:{type:'category',data:D.pce.date.map(function(d){return d.slice(2,7);}),axisLabel:AX,
-      axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',scale:true,axisLabel:Object.assign({formatter:'{value}%'},AX),splitLine:{lineStyle:{color:LINE}}},
-    series:[{type:'line',data:D.pce.yoy,symbol:'circle',symbolSize:6,lineStyle:{width:2.4,color:RED},
-      itemStyle:{color:RED}}]});
-  mk('c_fed_claims',{grid:{left:46,right:14,top:20,bottom:28},
-    tooltip:{trigger:'axis',valueFormatter:function(v){return v+' 万';}},
-    xAxis:{type:'category',data:D.claims.date.map(function(d){return d.slice(5);}),axisLabel:AX,
-      axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',scale:true,axisLabel:AX,splitLine:{lineStyle:{color:LINE}}},
-    series:[{type:'line',data:D.claims.ma,symbol:'circle',symbolSize:6,lineStyle:{width:2.4,color:TEAL},
-      itemStyle:{color:TEAL},
-      markLine:{silent:true,symbol:'none',lineStyle:{color:GREY,type:'dashed',width:1.2},
-        data:[{yAxis:D.claims.ma[D.claims.ma.length-1],label:{formatter:'最新 '+D.claims.ma[D.claims.ma.length-1]+' 万',color:TEAL,fontSize:11,position:'insideEndTop'}}]}}]});
-  window.addEventListener('resize',function(){['c_fed_path','c_fed_dot','c_fed_taylor','c_fed_pce','c_fed_claims']
-    .forEach(function(id){var el=document.getElementById(id);if(!el)return;var i=echarts.getInstanceByDom(el);if(i)i.resize();});});
+var F=window.FED, C=window.CME;
+var INK='#14161a',GRAY='#98a0ad';
+var B1='#1f3a93',B2='#5a7fc4',B3='#b9c9e6',B4='#e6ecf7',BD='#14294f';
+var RED='#c0392b',GREEN='#1e8449',AMBER='#b7791f',TEAL='#0e7490';
+var AX={color:GRAY,fontSize:10.5};
+var SP={lineStyle:{color:'#eef0f3'}};
+var TT={backgroundColor:'rgba(20,22,26,.92)',borderWidth:0,textStyle:{color:'#fff',fontSize:12}};
+function mk(id,opt){var el=document.getElementById(id);if(!el)return;var c=echarts.init(el);c.setOption(opt);
+  window.addEventListener('resize',function(){c.resize();});return c;}
+
+/* ===== 1.1 CME 概率分布热力图 =====
+   配色：蓝色 = 该次会议政策利率大概率的目标区间；其余白底灰字
+   注：heatmap 的 label.color 不支持回调，须逐格写入 itemStyle */
+var CME_MAX_BG='#bfe3f5', CME_MAX_FG='#0b3d5c';   // 浅蓝 = 大概率目标
+var CME_LOW_BG='#ffffff', CME_LOW_FG='#9aa1ac';   // 白底灰字
+var hd=[];
+C.meetings.forEach(function(m,i){
+  var top=Math.max.apply(null,C.prob[i]);
+  C.ranges.forEach(function(r,j){
+    var v=C.prob[i][j];
+    var isMax=(v===top&&v>0);
+    hd.push({value:[j,i,v],
+      itemStyle:{color:isMax?CME_MAX_BG:CME_LOW_BG,
+                 borderColor:'#e3e6ea',borderWidth:1},
+      label:{color:isMax?CME_MAX_FG:CME_LOW_FG,
+             fontWeight:isMax?'bold':'normal',
+             formatter:v>0?v.toFixed(1)+'%':'0.0%'}});
+  });
+});
+mk('c_cme',{grid:{left:86,right:16,top:30,bottom:56},
+  tooltip:Object.assign({position:'top',formatter:function(p){
+    return C.meetings[p.value[1]]+' 会议<br>利率区间 <b>'+C.ranges[p.value[0]]+'</b><br>概率 <b>'+p.value[2]+'%</b>';}},TT),
+  xAxis:{type:'category',data:C.ranges,position:'top',
+    axisLabel:{color:'#5a6170',fontSize:11},axisLine:{show:false},axisTick:{show:false},splitArea:{show:false}},
+  yAxis:{type:'category',data:C.meetings,
+    axisLabel:{color:'#5a6170',fontSize:11.5},axisLine:{show:false},axisTick:{show:false}},
+  series:[{name:'概率',type:'heatmap',data:hd,
+    label:{show:true,fontSize:11},
+    emphasis:{itemStyle:{borderColor:INK,borderWidth:2.5}}}]});
+
+/* ===== 1.1 CME 累计加息路径 ===== */
+mk('c_cumpath',{grid:{left:48,right:20,top:30,bottom:30},
+  tooltip:Object.assign({trigger:'axis',formatter:function(p){
+    return C.meetings[p[0].dataIndex]+' 会议<br>期望利率 <b>'+C.expected[p[0].dataIndex]+'%</b><br>累计隐含加息 <b>+'+p[0].value+'bp</b>';}},TT),
+  xAxis:{type:'category',data:C.meetings,axisLabel:{color:'#5a6170',fontSize:11},
+    axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'+{value}'},splitLine:SP,axisLine:{show:false},min:0,max:60},
+  series:[{name:'累计隐含加息',type:'line',data:C.cum,symbol:'circle',symbolSize:8,
+    lineStyle:{width:2.8,color:B1},itemStyle:{color:function(p){
+      return p.dataIndex===3?RED:(p.dataIndex===6?AMBER:B1);},borderColor:'#fff',borderWidth:2},
+    label:{show:true,position:'top',fontSize:11,fontWeight:'bold',color:INK,formatter:'+{c}'},
+    areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(31,58,147,.28)'},{offset:1,color:'rgba(31,58,147,.02)'}])},
+    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,fontWeight:'bold'},
+      data:[
+        {coord:[3,51.3],label:{color:RED,position:'top',formatter:'峰值 +51bp'}},
+        {coord:[6,36.8],label:{color:AMBER,position:'bottom',formatter:'回落至 +37bp'}}
+      ]}}]});
+
+/* ===== 2.2 泰勒敏感性：网格含当前实际读数3.26%，避免读数错位 ===== */
+var SENS=[];
+var GRID=[3.50,3.40,3.30,3.26,3.20,3.10,3.00,2.90,2.80,2.70,2.60,2.50];
+GRID.forEach(function(pi){
+  var t=1.4+pi+0.5*(pi-2)+0.5*(4.2-4.0);
+  SENS.push([pi.toFixed(2),Math.round((t-4.25)*100)]);
+});
+
+mk('c_sens',{grid:{left:48,right:20,top:30,bottom:32},
+  tooltip:Object.assign({trigger:'axis',formatter:function(p){
+    return '核心PCE '+p[0].name+'%<br>泰勒目标利率 <b>'+(4.25+p[0].value/100).toFixed(2)+'%</b><br>隐含加息 <b>'+(p[0].value>0?'+':'')+p[0].value+'bp</b>';}},TT),
+  xAxis:{type:'category',data:SENS.map(function(s){return s[0];}),axisLabel:{color:GRAY,fontSize:10,rotate:30},
+    axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'{value}'},splitLine:SP,axisLine:{show:false}},
+  series:[{name:'隐含加息bp',type:'line',data:SENS.map(function(s){return s[1];}),symbol:'circle',symbolSize:6,
+   lineStyle:{width:2.4,color:B1},itemStyle:{color:function(p){return p.value>0?B1:TEAL;}},
+   markLine:{silent:true,symbol:'none',lineStyle:{color:INK,width:1.2},
+    data:[{yAxis:0,label:{formatter:'0 = 无需加息',color:GRAY,fontSize:9.5,position:'end'}}]},
+   markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,fontWeight:'bold'},
+    data:[
+     {coord:['3.26',114],label:{color:B1,position:'top',formatter:'当前3.26% → +114bp'}},
+     {coord:['2.70',30],label:{color:AMBER,position:'top',formatter:'SEP预测2.7% → +30bp'}}
+    ]}}]});
+
+/* ===== 2.3 扩散指数 ===== */
+mk('c_diff',{grid:{left:46,right:20,top:28,bottom:28},
+  tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:function(v){return v+'%';}},TT),
+  xAxis:{type:'category',data:['疫情前20年均值','2026年12月（当前）','理想状态（近2%目标）'],
+    axisLabel:{color:'#5a6170',fontSize:11,interval:0},axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'{value}%'},splitLine:SP,axisLine:{show:false},max:60},
+  series:[{name:'扩散指数',type:'bar',barWidth:'42%',
+   data:[{value:32,itemStyle:{color:B3}},{value:52,itemStyle:{color:B1}},{value:25,itemStyle:{color:TEAL,opacity:.55}}],
+   label:{show:true,position:'top',fontSize:14,fontWeight:'bold',formatter:'{c}%',
+    color:function(p){return p.dataIndex===1?B1:(p.dataIndex===0?GRAY:TEAL);}},
+   markLine:{silent:true,symbol:'none',lineStyle:{color:AMBER,type:'dashed',width:1.4},
+    label:{formatter:'转向阈值 40%',color:AMBER,fontSize:9.5,position:'end'},data:[{yAxis:40}]}}]});
+
+/* ===== 2.3 初请（对数坐标：既保留疫情峰值，又看清非疫情期细节） ===== */
+var cl=F.claims;
+mk('c_claims',{grid:{left:54,right:20,top:30,bottom:26},
+  tooltip:Object.assign({trigger:'axis',
+    valueFormatter:function(v){return v==null?'-':(v/10000).toFixed(1)+' 万人';}},TT),
+  legend:{data:['周初请','四周均值'],top:0,itemWidth:13,itemHeight:7,textStyle:{fontSize:10.5,color:GRAY}},
+  xAxis:{type:'category',data:cl.date,axisLabel:{color:GRAY,fontSize:10,formatter:function(v){return v.slice(2,7);}},
+    axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'log',name:'万人（对数轴）',nameTextStyle:{color:GRAY,fontSize:10},
+    min:150000,max:7000000,
+    axisLabel:{color:GRAY,fontSize:10.5,formatter:function(v){
+      var w=v/10000; return w>=100?w.toFixed(0):w.toFixed(0);}},
+    splitLine:SP,axisLine:{show:false}},
+  series:[
+   {name:'周初请',type:'bar',data:cl.v,barMaxWidth:3,itemStyle:{color:B3}},
+   {name:'四周均值',type:'line',data:cl.ma,symbol:'none',connectNulls:true,
+    lineStyle:{width:2.6,color:B1},itemStyle:{color:B1},
+    markLine:{silent:true,symbol:'none',
+     data:[
+      {yAxis:250000,lineStyle:{color:AMBER,type:'dashed',width:1.5},
+       label:{formatter:'转向阈值 25万',color:AMBER,fontSize:9.5,position:'end'}},
+      {yAxis:221750,lineStyle:{color:RED,type:'dotted',width:1.3},
+       label:{formatter:'中位 22.2万',color:RED,fontSize:9.5,position:'start'}}]},
+    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'19.2万（历史最低）'},
+     data:[{coord:[cl.date.length-1,cl.ma[cl.ma.length-1]]}]}}]});
+
+/* ===== 2.4 票委矩阵（蓝白灰） ===== */
+var PERIODS=['7月','9月','10月','11月','12/11-13','12/14-16'];
+var MEM=[
+ {n:'哈马克',r:'克利夫兰·轮值',s:[3,3,3,3,3,3],say:'小幅多次连续加息；政策"未适当限制经济"'},
+ {n:'卡什卡里',r:'明尼阿波利斯·轮值',s:[3,3,3,3,3,3],say:'通胀仍过高；多数人预计明年至少再加两次'},
+ {n:'洛根',r:'达拉斯·轮值',s:[3,3,3,3,3,3],say:'至少再加息两次25bp；当前低50bp'},
+ {n:'沃勒',r:'理事·常任',s:[null,2,2,3,2,2],say:'12月+1月各25bp优于一次50bp（软化）'},
+ {n:'库克',r:'理事·常任',s:[null,2,3,3,3,3],say:'至少还应加息两到三次；通胀已扩散'},
+ {n:'威廉姆斯',r:'纽约·副主席',s:[null,2,1,1,2,3],say:'"数据非常明确"；AI成持续通胀推手'},
+ {n:'穆萨莱姆',r:'圣路易斯·非票委',s:[null,null,2,2,3,3],say:'加息数次直至2027春；金融条件不具限制性'},
+ {n:'巴尔',r:'理事·常任',s:[null,1,1,2,2,2],say:'通胀过高；金融条件仍相当宽松'},
+ {n:'保尔森',r:'费城·轮值',s:[null,1,1,2,2,2],say:'方向明确向上，但不预设节奏'},
+ {n:'杰斐逊',r:'副主席·常任',s:[null,1,1,1,1,1],say:'AI推升通胀，生产率改善在"未来"'},
+ {n:'鲍威尔',r:'理事(前主席)',s:[null,1,1,1,1,1],say:'留任理事；形成双重权力中心'},
+ {n:'鲍曼',r:'监管副主席·常任',s:[null,null,null,1,1,1],say:'量化通胀来源；近期未就货币政策置评'},
+ {n:'沃什',r:'主席',s:[null,2,1,2,2,2],say:'不提交点；1月取决于基础通胀回落速度'},
+ {n:'古尔斯比',r:'芝加哥·2027票委',s:[null,null,1,2,2,2],say:'服务通胀转向需求过热；需更积极'},
+ {n:'巴尔金',r:'里士满·2027票委',s:[null,null,1,1,1,1],say:'倾向渐进；怀疑Q1企业大幅提价'},
+ {n:'戴利',r:'旧金山·2027票委',s:[null,null,1,1,1,1],say:'仍需收紧，但立场相对温和'}
+];
+function cls(v){return v===null?'cx':(v>=3?'c3':(v===2?'c2':(v===1?'c1':'c0')));}
+var mh='<thead><tr><th class="nm">票委</th>';
+PERIODS.forEach(function(p){mh+='<th>'+p+'</th>';});
+mh+='<th style="text-align:left;padding-left:9px;min-width:210px">最新观点</th></tr></thead><tbody>';
+MEM.forEach(function(m){
+  var isOut=['哈马克','卡什卡里','洛根','保尔森'].indexOf(m.n)>=0;
+  mh+='<tr'+(isOut?' class="out"':'')+'><td class="nm"><b>'+m.n+'</b><span class="mini">'+m.r+'</span></td>';
+  m.s.forEach(function(v){mh+='<td><span class="cell '+cls(v)+'">'+(v===null?'·':v)+'</span></td>';});
+  mh+='<td class="say">'+m.say+'</td></tr>';
+});
+mh+='</tbody>';
+document.getElementById('memtab').innerHTML=mh;
+
+/* ===== 1.3 10Y盈亏平衡通胀 ===== */
+var bei=F.bei;
+mk('c_bei',{grid:{left:46,right:20,top:28,bottom:26},
+  tooltip:Object.assign({trigger:'axis',formatter:function(p){
+    return p[0].name+'<br>10Y盈亏平衡通胀 <b>'+p[0].value+'%</b><br><span style="font-size:11px;opacity:.85">市场定价的未来10年平均通胀预期</span>';}},TT),
+  xAxis:{type:'category',data:bei.date,axisLabel:{color:GRAY,fontSize:10,formatter:function(v){return v.slice(5);}},
+    axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'{value}%'},splitLine:SP,axisLine:{show:false},min:1.8,max:2.7},
+  series:[{name:'盈亏平衡通胀',type:'line',data:bei.v,symbol:'none',lineStyle:{width:2.2,color:TEAL},itemStyle:{color:TEAL},
+   areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(14,116,144,.24)'},{offset:1,color:'rgba(14,116,144,.02)'}])},
+   markLine:{silent:true,symbol:'none',lineStyle:{color:GREEN,type:'dashed',width:1.5},
+    label:{formatter:'2%目标（锚定线）',color:GREEN,fontSize:9.5,position:'start'},data:[{yAxis:2}]},
+   markLine:{silent:true,symbol:'none',lineStyle:{color:RED,type:'dotted',width:1.4},
+    label:{formatter:'2.5%脱锚警戒',color:RED,fontSize:9.5,position:'start'},data:[{yAxis:2.5}]},
+   markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:TEAL,fontWeight:'bold',position:'top',formatter:'当前 2.07%'},
+    data:[{coord:[bei.date.length-1,bei.v[bei.v.length-1]]}]}}]});
+
+/* ===== 2.2 泰勒动态推演：加息路径的自我收敛 ===== */
+var DYN=[
+ {k:'静态基准 2026-12',pi:3.26,u:4.0,pol:4.25},
+ {k:'A·加息1次 2027-01',pi:3.26,u:4.0,pol:4.50},
+ {k:'A·加息1次 2027-06',pi:2.96,u:4.1,pol:4.50},
+ {k:'A·加息1次 2027-12',pi:2.81,u:4.2,pol:4.50},
+ {k:'B·加息2次 2027-03',pi:3.26,u:4.0,pol:4.75},
+ {k:'B·加息2次 2027-06',pi:2.96,u:4.1,pol:4.75},
+ {k:'B·加息2次 2027-09',pi:2.76,u:4.3,pol:4.75},
+ {k:'B·加息2次 2027-12',pi:2.70,u:4.2,pol:4.75}
+];
+DYN.forEach(function(d){d.t=1.4+d.pi+0.5*(d.pi-2)+0.5*(4.2-d.u);d.gap=Math.round((d.t-d.pol)*100);});
+mk('c_dyn',{grid:{left:158,right:60,top:24,bottom:26},
+  tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},
+    formatter:function(p){var d=DYN[p[0].dataIndex];
+      return '<b>'+d.k+'</b><br>核心PCE '+d.pi+'% · 失业率 '+d.u+'%<br>泰勒目标利率 <b>'+d.t.toFixed(2)+'%</b><br>政策利率 '+d.pol+'% → 缺口 <b>'+(d.gap>0?'+':'')+d.gap+'bp</b>';}},TT),
+  xAxis:{type:'value',min:-60,max:130,axisLabel:{color:GRAY,fontSize:10.5,formatter:'{value}'},splitLine:SP,axisLine:{show:false}},
+  yAxis:{type:'category',data:DYN.map(function(d){return d.k;}),
+    axisLabel:{color:'#5a6170',fontSize:11},axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  series:[{name:'泰勒缺口',type:'bar',barWidth:'56%',
+   data:DYN.map(function(d){return{value:d.gap,itemStyle:{color:d.gap>0?B1:TEAL,borderRadius:d.gap>0?[0,3,3,0]:[3,0,0,3]}};}),
+   label:{show:true,position:function(p){return p.value>=0?'right':'left';},fontSize:11,fontWeight:'bold',
+    color:function(p){return p.value>=0?B1:TEAL;},
+    formatter:function(p){return (p.value>0?'+':'')+p.value+'bp';}},
+   markLine:{silent:true,symbol:'none',lineStyle:{color:INK,width:1.4},
+    data:[{xAxis:0,label:{show:false}}]}}]});
+
+
+/* ===== 1.3 2Y-上沿 ===== */
+var sp=F.spread;
+mk('c_spread',{grid:{left:46,right:44,top:28,bottom:26},
+  tooltip:Object.assign({trigger:'axis'},TT),
+  legend:{data:['2Y美债','政策利率上沿','利差（右轴）'],top:0,itemWidth:13,itemHeight:7,textStyle:{fontSize:10.5,color:GRAY}},
+  xAxis:{type:'category',data:sp.date,axisLabel:{color:GRAY,fontSize:10,formatter:function(v){return v.slice(5);}},
+    axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:[{type:'value',name:'%',nameTextStyle:{color:GRAY,fontSize:10},axisLabel:AX,splitLine:SP,axisLine:{show:false},scale:true},
+   {type:'value',name:'bp',nameTextStyle:{color:GRAY,fontSize:10},axisLabel:AX,splitLine:{show:false},axisLine:{show:false}}],
+  series:[
+   {name:'2Y美债',type:'line',data:sp.y2,symbol:'none',lineStyle:{width:2,color:B1},itemStyle:{color:B1}},
+   {name:'政策利率上沿',type:'line',data:sp.up,symbol:'none',lineStyle:{width:2,color:INK,type:'dashed'},itemStyle:{color:INK},step:'end'},
+   {name:'利差（右轴）',type:'line',yAxisIndex:1,data:sp.v.map(function(x){return Math.round(x*100);}),symbol:'none',lineStyle:{width:0},
+    areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(31,58,147,.34)'},{offset:1,color:'rgba(31,58,147,.02)'}])},
+    markLine:{silent:true,symbol:'none',lineStyle:{color:TEAL,type:'dashed',width:1.4},
+     label:{formatter:'0轴=定价降息',color:TEAL,fontSize:9.5,position:'end'},data:[{yAxis:0}]}}]});
+
+/* ===== 1.3 10Y-2Y ===== */
+mk('c_curve',{grid:{left:46,right:44,top:28,bottom:26},
+  tooltip:Object.assign({trigger:'axis'},TT),
+  legend:{data:['10Y-2Y利差（右轴）','2Y','10Y'],top:0,itemWidth:13,itemHeight:7,textStyle:{fontSize:10.5,color:GRAY}},
+  xAxis:{type:'category',data:sp.date,axisLabel:{color:GRAY,fontSize:10,formatter:function(v){return v.slice(5);}},
+    axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:[{type:'value',name:'%',nameTextStyle:{color:GRAY,fontSize:10},axisLabel:AX,splitLine:SP,axisLine:{show:false},scale:true},
+   {type:'value',name:'bp',nameTextStyle:{color:GRAY,fontSize:10},axisLabel:AX,splitLine:{show:false},axisLine:{show:false}}],
+  series:[
+   {name:'2Y',type:'line',data:sp.y2,symbol:'none',lineStyle:{width:1.8,color:B2},itemStyle:{color:B2}},
+   {name:'10Y',type:'line',data:sp.y10,symbol:'none',lineStyle:{width:1.8,color:B1},itemStyle:{color:B1}},
+   {name:'10Y-2Y利差（右轴）',type:'bar',yAxisIndex:1,data:sp.date.map(function(d,i){return Math.round((sp.y10[i]-sp.y2[i])*100);}),
+    itemStyle:{color:function(p){return p.value<0?TEAL:(p.value<25?B3:B2);},opacity:.75},
+    markLine:{silent:true,symbol:'none',lineStyle:{color:RED,type:'dashed',width:1.4},
+     label:{formatter:'0轴=倒挂（历史对应加息终点）',color:RED,fontSize:9.5,position:'end'},data:[{yAxis:0}]}}]});
+
+/* ===== 2.1 点阵图 ===== */
+mk('c_dot',{grid:{left:44,right:12,top:26,bottom:26},
+  tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},
+    formatter:function(p){return p[0].name+'<br>'+p[0].seriesName+': <b>'+p[0].value+'</b> 人';}},TT),
+  legend:{data:['9月','12月'],top:0,itemWidth:11,itemHeight:7,textStyle:{fontSize:10.5,color:GRAY}},
+  xAxis:{type:'category',data:['降2次','降1次','不动','加1次','加2次','加3次','加4次'],
+    axisLabel:{color:'#5a6170',fontSize:10.5},axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'value',name:'人数',nameTextStyle:{color:GRAY,fontSize:10},axisLabel:AX,splitLine:SP,axisLine:{show:false}},
+  series:[
+   {name:'9月',type:'bar',barWidth:'34%',itemStyle:{color:B3,borderRadius:[3,3,0,0]},
+    data:[1,0,6,8,0,0,0],label:{show:true,position:'top',fontSize:10.5,color:GRAY,formatter:function(p){return p.value||'';}}},
+   {name:'12月',type:'bar',barWidth:'34%',itemStyle:{color:B1,borderRadius:[3,3,0,0]},
+    data:[1,0,0,0,9,8,0],label:{show:true,position:'top',fontSize:11,color:INK,fontWeight:'bold',formatter:function(p){return p.value||'';}}}
+  ]});
+
+/* ===== 2.1 SEP 对比 ===== */
+mk('c_sep',{grid:{left:42,right:12,top:26,bottom:26},
+  tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:function(v){return v+'%';}},TT),
+  legend:{data:['9月','12月'],top:0,itemWidth:11,itemHeight:7,textStyle:{fontSize:10.5,color:GRAY}},
+  xAxis:{type:'category',data:['26GDP','27GDP','长期GDP','27核心PCE','27失业','27利率','长期中性'],
+    axisLabel:{color:'#5a6170',fontSize:10,interval:0},axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'{value}'},splitLine:SP,axisLine:{show:false}},
+  series:[
+   {name:'9月',type:'bar',barWidth:'34%',itemStyle:{color:B3,borderRadius:[3,3,0,0]},data:[2.3,2.4,2.0,2.5,4.1,4.1,3.2]},
+   {name:'12月',type:'bar',barWidth:'34%',itemStyle:{color:B1,borderRadius:[3,3,0,0]},data:[2.9,2.5,2.2,2.7,4.2,4.6,3.4],
+    label:{show:true,position:'top',fontSize:10,color:B1,fontWeight:'bold',formatter:'{c}'}}
+  ]});
+
+/* ===== 2.2 核心PCE ===== */
+var cp=F.corepce;
+mk('c_pce',{grid:{left:44,right:16,top:28,bottom:26},
+  tooltip:Object.assign({trigger:'axis',valueFormatter:function(v){return v==null?'-':v+'%';}},TT),
+  legend:{data:['同比','6个月年化','3个月年化'],top:0,itemWidth:13,itemHeight:7,textStyle:{fontSize:10.5,color:GRAY}},
+  xAxis:{type:'category',data:cp.date,axisLabel:{color:GRAY,fontSize:10,formatter:function(v){return v.slice(2,7);}},
+    axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'{value}'},splitLine:SP,axisLine:{show:false},min:1.5},
+  series:[
+   {name:'同比',type:'line',data:cp.yoy,symbol:'none',lineStyle:{width:2.4,color:B1},itemStyle:{color:B1}},
+   {name:'6个月年化',type:'line',data:cp.sa6,symbol:'none',lineStyle:{width:2,color:TEAL},itemStyle:{color:TEAL}},
+   {name:'3个月年化',type:'line',data:cp.sa3,symbol:'none',lineStyle:{width:2,color:AMBER,type:'dashed'},itemStyle:{color:AMBER},
+    markLine:{silent:true,symbol:'none',lineStyle:{color:GRAY,type:'dotted',width:1.4},
+     label:{formatter:'2%目标',color:GRAY,fontSize:9.5,position:'end'},data:[{yAxis:2}]}}
+  ]});
+
+/* ===== 2.2 失业率 ===== */
+var ur=F.unrate;
+mk('c_un',{grid:{left:44,right:18,top:28,bottom:26},
+  tooltip:Object.assign({trigger:'axis',valueFormatter:function(v){return v+'%';}},TT),
+  xAxis:{type:'category',data:ur.date,axisLabel:{color:GRAY,fontSize:10,formatter:function(v){return v.slice(2,7);}},
+    axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'value',axisLabel:{color:GRAY,fontSize:10.5,formatter:'{value}'},splitLine:SP,axisLine:{show:false},min:3.4,max:4.8},
+  series:[{name:'失业率',type:'line',data:ur.v,symbol:'circle',symbolSize:4,lineStyle:{width:2.4,color:B1},itemStyle:{color:B1},
+   areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(31,58,147,.22)'},{offset:1,color:'rgba(31,58,147,.02)'}])},
+   markLine:{silent:true,symbol:'none',lineStyle:{color:AMBER,type:'dashed',width:1.6},
+    label:{formatter:'SEP长期 4.2%',color:AMBER,fontSize:9.5,position:'start'},data:[{yAxis:4.2}]},
+   markPoint:{symbolSize:0,label:{show:true,fontSize:11,color:B1,fontWeight:'bold',position:'bottom',formatter:'当前4.0%（低于假设）'},
+    data:[{coord:[ur.date.length-1,ur.v[ur.v.length-1]]}]}}]});
+
+/* ===== 2.4 票委矩阵（蓝白灰） ===== */
+var PERIODS=['7月','9月','10月','11月','12/11-13','12/14-16'];
+var MEM=[
+ {n:'哈马克',r:'克利夫兰·轮值',s:[3,3,3,3,3,3],say:'小幅多次连续加息；政策"未适当限制经济"'},
+ {n:'卡什卡里',r:'明尼阿波利斯·轮值',s:[3,3,3,3,3,3],say:'通胀仍过高；多数人预计明年至少再加两次'},
+ {n:'洛根',r:'达拉斯·轮值',s:[3,3,3,3,3,3],say:'至少再加息两次25bp；当前低50bp'},
+ {n:'沃勒',r:'理事·常任',s:[null,2,2,3,2,2],say:'12月+1月各25bp优于一次50bp（软化）'},
+ {n:'库克',r:'理事·常任',s:[null,2,3,3,3,3],say:'至少还应加息两到三次；通胀已扩散'},
+ {n:'威廉姆斯',r:'纽约·副主席',s:[null,2,1,1,2,3],say:'"数据非常明确"；AI成持续通胀推手'},
+ {n:'穆萨莱姆',r:'圣路易斯·非票委',s:[null,null,2,2,3,3],say:'加息数次直至2027春；金融条件不具限制性'},
+ {n:'巴尔',r:'理事·常任',s:[null,1,1,2,2,2],say:'通胀过高；金融条件仍相当宽松'},
+ {n:'保尔森',r:'费城·轮值',s:[null,1,1,2,2,2],say:'方向明确向上，但不预设节奏'},
+ {n:'杰斐逊',r:'副主席·常任',s:[null,1,1,1,1,1],say:'AI推升通胀，生产率改善在"未来"'},
+ {n:'鲍威尔',r:'理事(前主席)',s:[null,1,1,1,1,1],say:'留任理事；形成双重权力中心'},
+ {n:'鲍曼',r:'监管副主席·常任',s:[null,null,null,1,1,1],say:'量化通胀来源；近期未就货币政策置评'},
+ {n:'沃什',r:'主席',s:[null,2,1,2,2,2],say:'不提交点；1月取决于基础通胀回落速度'},
+ {n:'古尔斯比',r:'芝加哥·2027票委',s:[null,null,1,2,2,2],say:'服务通胀转向需求过热；需更积极'},
+ {n:'巴尔金',r:'里士满·2027票委',s:[null,null,1,1,1,1],say:'倾向渐进；怀疑Q1企业大幅提价'},
+ {n:'戴利',r:'旧金山·2027票委',s:[null,null,1,1,1,1],say:'仍需收紧，但立场相对温和'}
+];
+function cls(v){return v===null?'cx':(v>=3?'c3':(v===2?'c2':(v===1?'c1':'c0')));}
+var mh='<thead><tr><th class="nm">票委</th>';
+PERIODS.forEach(function(p){mh+='<th>'+p+'</th>';});
+mh+='<th style="text-align:left;padding-left:9px;min-width:210px">最新观点</th></tr></thead><tbody>';
+MEM.forEach(function(m){
+  var isOut=['哈马克','卡什卡里','洛根','保尔森'].indexOf(m.n)>=0;
+  mh+='<tr'+(isOut?' class="out"':'')+'><td class="nm"><b>'+m.n+'</b><span class="mini">'+m.r+'</span></td>';
+  m.s.forEach(function(v){mh+='<td><span class="cell '+cls(v)+'">'+(v===null?'·':v)+'</span></td>';});
+  mh+='<td class="say">'+m.say+'</td></tr>';
+});
+mh+='</tbody>';
+document.getElementById('memtab').innerHTML=mh;
+
+
+/* ===== 2.3 初请·放大视图（剔除疫情异常期，聚焦18-45万区间） ===== */
+var cl2={date:[],v:[],ma:[]};
+F.claims.date.forEach(function(d,i){
+  if(d>='2020-03-01'&&d<='2021-06-30')return;   // 剔除疫情异常期
+  if(F.claims.ma[i]==null)return;                // 四周均值未形成的前3点
+  cl2.date.push(d); cl2.v.push(F.claims.v[i]); cl2.ma.push(F.claims.ma[i]);
+});
+mk('c_claims2',{grid:{left:54,right:20,top:30,bottom:26},
+  tooltip:Object.assign({trigger:'axis',
+    valueFormatter:function(v){return v==null?'-':(v/10000).toFixed(1)+' 万人';}},TT),
+  legend:{data:['周初请','四周均值'],top:0,itemWidth:13,itemHeight:7,textStyle:{fontSize:10.5,color:GRAY}},
+  xAxis:{type:'category',data:cl2.date,axisLabel:{color:GRAY,fontSize:10,formatter:function(v){return v.slice(2,7);}},
+    axisLine:{lineStyle:{color:'#dfe2e7'}},axisTick:{show:false}},
+  yAxis:{type:'value',name:'万人',nameTextStyle:{color:GRAY,fontSize:10},min:160000,max:460000,
+    axisLabel:{color:GRAY,fontSize:10.5,formatter:function(v){return (v/10000).toFixed(0);}},
+    splitLine:SP,axisLine:{show:false}},
+  series:[
+   {name:'周初请',type:'bar',data:cl2.v,barMaxWidth:3,itemStyle:{color:B3}},
+   {name:'四周均值',type:'line',data:cl2.ma,symbol:'none',connectNulls:true,
+    lineStyle:{width:2.6,color:B1},itemStyle:{color:B1},
+    markLine:{silent:true,symbol:'none',
+     data:[
+      {yAxis:250000,lineStyle:{color:AMBER,type:'dashed',width:1.5},
+       label:{formatter:'转向阈值 25万',color:AMBER,fontSize:9.5,position:'end'}},
+      {yAxis:221750,lineStyle:{color:RED,type:'dotted',width:1.3},
+       label:{formatter:'中位 22.2万',color:RED,fontSize:9.5,position:'start'}}]},
+    markPoint:{symbolSize:0,label:{show:true,fontSize:10.5,color:B1,fontWeight:'bold',position:'top',formatter:'19.2万'},
+     data:[{coord:[cl2.date.length-1,cl2.ma[cl2.ma.length-1]]}]}}]});
+
+
+/* ===== 2.4 实时票委表态（金十自动抓取） ===== */
+(function(){
+  var el=document.getElementById('live-fedspeak');
+  if(!el) return;
+  var J=window.JIN10;
+  if(!J||!J.fedspeak||!J.fedspeak.length){
+    el.innerHTML='<div class="cap">暂无自动抓取数据</div>';return;
+  }
+  // 按票委分组
+  var by={};
+  J.fedspeak.forEach(function(x){(by[x.who]=by[x.who]||[]).push(x);});
+  var names=Object.keys(by).sort(function(a,b){
+    return (by[b][0].voter2026?1:0)-(by[a][0].voter2026?1:0)||by[b].length-by[a].length;
+  });
+  var h='<div class="cap" style="border-top:none;margin-top:0;padding-top:0">'
+    +'<span class="k">更新</span> '+J.updated+' · 共 '+J.fedspeak.length+' 条 · '
+    +names.length+' 位票委有表态</div>';
+  h+='<div class="tw"><table><thead><tr><th style="width:88px">票委</th>'
+    +'<th style="width:128px">职务</th><th style="width:74px">投票权</th>'
+    +'<th>最新表态（按时间倒序）</th></tr></thead><tbody>';
+  names.forEach(function(n){
+    var arr=by[n], r=arr[0];
+    var badge=(r.voter2026&&r.voter2027)?'<span class="badge bh_">26+27</span>'
+      :(r.voter2026?'<span class="badge bh_">2026</span>'
+      :(r.voter2027?'<span class="badge bm_">2027</span>':'<span class="badge bm_">非票委</span>'));
+    var lines=arr.slice(0,4).map(function(x){
+      return '<div style="margin-bottom:3px"><span style="color:var(--ink3);font-size:10.5px">'
+        +x.time.slice(5,16)+'</span> '+x.text.replace(/</g,'&lt;').slice(0,130)+'</div>';
+    }).join('');
+    h+='<tr><td><b>'+n+'</b><span class="mini">'+arr.length+' 条</span></td>'
+      +'<td>'+r.role+'</td><td>'+badge+'</td><td>'+lines+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  // 实时报价条
+  if(J.quotes&&Object.keys(J.quotes).length){
+    h+='<div class="cap"><span class="k">实时报价</span> ';
+    h+=Object.keys(J.quotes).map(function(k){
+      var q=J.quotes[k], up=parseFloat(q.ups_percent);
+      return '<span style="margin-right:12px">'+q.name+' <b>'+q.close+'</b> '
+        +'<span style="color:'+(up>=0?'var(--up)':'var(--down)')+'">'
+        +(up>=0?'+':'')+q.ups_percent+'%</span></span>';
+    }).join('');
+    h+='</div>';
+  }
+  el.innerHTML=h;
+})();
+
+
 })();
 </script><div class="fy-author">作者：申万菱信基金 陈丰源　|　联系方式：chenfy@swsmu.com</div><footer class="fy-disclaimer"><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</footer><script src="assets/site.js"></script>
 </body></html>

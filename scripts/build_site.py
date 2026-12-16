@@ -873,11 +873,13 @@ FED_BASE = "https://fc2755-coder.github.io/FYFEDWATCH/"
 
 
 def fed_sources():
-    """抓取 FYFEDWATCH 页面与数据文件，失败时回退到 sources/ 下的缓存。"""
+    """抓取 FYFEDWATCH 的页面、样式、脚本与数据文件，失败时回退到 sources/ 缓存。"""
     items = (("index", "index.html", "fed_index.html"),
-             ("cme", "data/cme.json", "fed_cme.json"),
-             ("data", "data/fed_data.json", "fed_data.json"),
-             ("app", "app.js", "fed_app.js"))
+             ("css", "style.css", "fed_style.css"),
+             ("app", "app.js", "fed_app.js"),
+             ("cme", "cme_data.js", "fed_cme_data.js"),
+             ("fed", "fed_data.js", "fed_fed_data.js"),
+             ("jin10", "jin10_data.js", "fed_jin10_data.js"))
     out = {}
     for key, path, name in items:
         target = ROOT / "sources" / name
@@ -889,6 +891,10 @@ def fed_sources():
             text = read(target)
         out[key] = text
     return out
+
+
+def fed_json(js_text):
+    return json.loads(js_text[js_text.index("{"):js_text.rindex("}") + 1])
 
 
 def fed_text(value):
@@ -911,154 +917,110 @@ def fed_verdict(index_html):
     return cards[:5]
 
 
-def fed_dots(app_js):
-    try:
-        start = app_js.index("mk('c_dot'")
-        block = app_js[start:start + 2500]
-        categories = re.search(r"xAxis:\{type:'category',data:\[([^\]]*)\]", block)
-        arrays = re.findall(r"data:\[([0-9,\s]+)\]", block)
-        labels = [x.strip().strip("'\"") for x in categories.group(1).split(",")]
-        sep = [int(x) for x in arrays[0].split(",") if x.strip()]
-        dec = [int(x) for x in arrays[1].split(",") if x.strip()]
-        if len(labels) != len(sep) or len(labels) != len(dec):
-            return None
-        return {"labels": labels, "sep": sep, "dec": dec}
-    except Exception:
-        return None
+def scope_css(css, scope):
+    """把来源样式限定在容器内，避免污染站点页头页脚。"""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+    def scoped(selector_text):
+        out = []
+        for item in selector_text.split(","):
+            item = item.strip()
+            if not item:
+                continue
+            if item in (":root", "body", "html"):
+                out.append(scope)
+            elif item == "*":
+                out.append(scope + " *")
+            else:
+                out.append(scope + " " + item)
+        return ",".join(out)
+
+    def block_end(text, start):
+        depth = 0
+        index = start
+        while index < len(text):
+            if text[index] == "{":
+                depth += 1
+            elif text[index] == "}":
+                depth -= 1
+                if depth == 0:
+                    return index
+            index += 1
+        return len(text) - 1
+
+    result = []
+    index = 0
+    while index < len(css):
+        brace = css.find("{", index)
+        if brace == -1:
+            break
+        selector = css[index:brace].strip()
+        end = block_end(css, brace)
+        if selector.startswith("@media"):
+            result.append(selector + "{" + scope_css(css[brace + 1:end], scope) + "}")
+        elif selector.startswith("@"):
+            result.append(css[index:end + 1])
+        else:
+            result.append(scoped(selector) + "{" + css[brace + 1:end] + "}")
+        index = end + 1
+    return "".join(result)
+
+
+def fed_summary(sources):
+    cme = fed_json(sources["cme"])
+    fed = fed_json(sources["fed"])
+    cards = fed_verdict(sources["index"])
+    cum = cme["cum"]
+    peak_bp, end_bp = max(cum), cum[-1]
+    dot_card, taylor_card, diff_card, claims_card = cards[1], cards[2], cards[3], cards[4]
+    dot_bp = [float(x) for x in re.findall(r"[\d.]+", dot_card["value"])]
+    taylor_bp = float(re.sub(r"[^0-9.]", "", taylor_card["value"]) or 0)
+    claims_pairs = [(d, m / 10000.0) for d, m in zip(fed["claims"]["date"], fed["claims"]["ma"]) if m is not None]
+    return {
+        "date": cme.get("updated", ""),
+        "hikes": round(peak_bp / 25.0, 1),
+        "peak_bp": peak_bp, "end_bp": end_bp, "end_hikes": round(end_bp / 25.0, 1),
+        "boxes": [
+            {"label": "美联储点阵图指引", "value": dot_card["value"], "unit": dot_card["unit"],
+             "hikes": " / ".join("%.1f" % (x / 25.0) for x in dot_bp), "note": dot_card["note"]},
+            {"label": "泰勒规则基准指引", "value": taylor_card["value"], "unit": taylor_card["unit"],
+             "hikes": "%.1f" % (taylor_bp / 25.0), "note": taylor_card["note"]},
+            {"label": "通胀：PCE通胀扩散指数", "value": diff_card["value"], "unit": diff_card["unit"],
+             "hikes": "", "note": diff_card["note"]},
+            {"label": "就业：初请四周均值", "value": "%.1f" % claims_pairs[-1][1], "unit": claims_card["unit"],
+             "hikes": "", "note": claims_card["note"]},
+        ],
+    }
 
 
 def build_fed(sources):
-    cme = json.loads(sources["cme"])
-    data = json.loads(sources["data"])
-    cards = fed_verdict(sources["index"])
-    dots = fed_dots(sources["app"])
-    snapshot = data.get("snapshot", {})
-    upper = snapshot.get("DFEDTARU", {}).get("value")
-    cum, meetings = cme["cum"], cme["meetings"]
-    peak_bp = max(cum)
-    peak_meeting = meetings[cum.index(peak_bp)]
-    end_bp = cum[-1]
-    peak_hikes, end_hikes = peak_bp / 25.0, end_bp / 25.0
-
-    dot_card, taylor_card, diff_card, claims_card = cards[1], cards[2], cards[3], cards[4]
-    dot_bp = [float(x) for x in re.findall(r"[\d.]+", dot_card["value"])]
-    dot_hikes = " / ".join("%.1f" % (x / 25.0) for x in dot_bp) if dot_bp else ""
-    taylor_bp = float(re.sub(r"[^\d.]", "", taylor_card["value"]) or 0)
-    taylor_hikes = taylor_bp / 25.0
-    fair_rate = re.search(r"合理利率\s*([\d.]+)%", taylor_card["note"])
-    fair_rate = float(fair_rate.group(1)) if fair_rate else None
-    claims_pairs = [(d, m / 10000.0) for d, m in zip(data["claims"]["date"], data["claims"]["ma"]) if m is not None]
-    claims_pairs = claims_pairs[-156:]
-    pce_pairs = [(d, v) for d, v in zip(data["corepce"]["date"], data["corepce"]["yoy"]) if v is not None]
-    claims_date, claims_ma = claims_pairs[-1]
-    pce_date, pce_yoy = pce_pairs[-1]
-
-    chart_data = {
-        "meetings": meetings, "cum": cum,
-        "dots": dots,
-        "taylor": {"upper": upper, "fair": fair_rate},
-        "pce": {"date": [d for d, _ in pce_pairs], "yoy": [v for _, v in pce_pairs]},
-        "claims": {"date": [d for d, _ in claims_pairs], "ma": [round(v, 2) for _, v in claims_pairs]},
-    }
-
-    def card(label, value, unit, hikes, note, chart_id, chart_title):
-        hikes_html = '<div class="fed-hikes">指引加息 <b>%s</b> 次</div>' % hikes if hikes else ""
-        return ('<article class="fed-card"><div class="fed-card-head"><span class="fed-label">%s</span></div>'
-                '<div class="fed-value">%s<small>%s</small></div>%s'
-                '<div class="fed-note">%s</div>'
-                '<div class="fed-mini-title">%s</div><div class="fed-mini" id="%s"></div></article>'
-                % (html.escape(label), html.escape(value), html.escape(unit), hikes_html,
-                   html.escape(note), html.escape(chart_title), chart_id))
-
-    boxes = "".join([
-        card("美联储点阵图指引", dot_card["value"], dot_card["unit"], dot_hikes, dot_card["note"],
-             "c_fed_dot", "点阵图分布（人数）"),
-        card("泰勒规则基准指引", taylor_card["value"], taylor_card["unit"], "%.1f" % taylor_hikes,
-             taylor_card["note"], "c_fed_taylor", "当前上沿 vs 泰勒合理利率（%）"),
-        card("通胀：PCE通胀扩散指数", diff_card["value"], diff_card["unit"], "", diff_card["note"],
-             "c_fed_pce", "核心 PCE 同比（%）"),
-        card("就业：初请四周均值", "%.1f" % claims_ma, claims_card["unit"], "", claims_card["note"],
-             "c_fed_claims", "初请四周均值（万人）"),
-    ])
-
+    index_html = sources["index"]
+    body = index_html[index_html.index("<body"):index_html.index("</body>")]
+    start = body.index('<nav class="toc">')
+    end = body.index('<script src="echarts.min.js">')
+    content = body[start:end].rstrip()
+    stamp = re.search(r'政策利率\s*<b>([^<]+)</b>\s*·\s*([^<]+)<br>\s*([^<]+)', body)
+    chips = []
+    if stamp:
+        chips.append("政策利率 " + stamp.group(1).strip())
+        chips.append(stamp.group(3).strip().split("·")[0].strip())
+    chips.append("CME · 点阵图 · 泰勒规则 · 初请")
     title = "美联储跟踪｜政策利率与加息指引"
-    desc = "CME 利率期货隐含的加息次数，与点阵图、泰勒规则、通胀扩散指数和就业数据对照。"
-    chips = [cme.get("updated", "") + " CME", "政策利率上沿 %s%%" % upper if upper else "政策利率",
-             "点阵图 · 泰勒规则 · PCE · 初请"]
+    desc = "CME 利率期货与机构定价、美债定价，以及点阵图、泰勒规则、初请与扩散指数、票委态度。"
     auto = ('<div class="fy-auto-note"><span><i></i>数据来源 FYFEDWATCH；CME 期货为人工录入，'
             '点阵图与泰勒规则为最近一次 SEP 与模型口径。</span></div>')
-    body = ('<div class="fed-wrap">'
-            '<section class="fed-hero"><div class="fed-big">'
-            '<div class="fed-big-value">%.1f<small>次</small></div>'
-            '<div class="fed-big-label">CME 利率期货指引加息次数（2027 峰值）</div>'
-            '<div class="fed-big-sub">峰值 +%.1fbp（%s 会议），年末回落至 +%.1fbp（约 %.1f 次）</div>'
-            '<div class="fed-big-note">%s</div></div>'
-            '<div class="fed-hero-chart"><div class="fed-mini-title">CME 隐含累计加息路径（bp）</div>'
-            '<div class="fed-chart" id="c_fed_path"></div></div></section>'
-            '<section class="fed-grid">%s</section>'
-            '<div class="fed-source">口径：加息次数按 25bp 折算；CME 峰值取逐次会议期望累计加息最大值，'
-            '年末为最后一次会议读数。数据日期：CME %s、初请 %s、核心 PCE %s。</div></div>'
-            % (peak_hikes, peak_bp, peak_meeting, end_bp, end_hikes, html.escape(cards[0]["note"]),
-               boxes, cme.get("updated", ""), claims_date, pce_date))
-    text = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>' + title
-            + '</title><script src="assets/echarts.min.js"></script></head><body>' + body
-            + '<script>' + FED_CHART_SCRIPT.replace("__DATA__", json.dumps(chart_data, ensure_ascii=False))
-            + '</script></body></html>')
+    text = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>' + title + "</title>"
+            + "<style>" + scope_css(sources["css"], ".fy-fed-src") + "</style></head><body>"
+            + '<div class="fy-fed-src">' + content + "</div>"
+            + '<script src="assets/echarts.min.js"></script>'
+            + "<script>" + sources["cme"] + "</script>"
+            + "<script>" + sources["fed"] + "</script>"
+            + "<script>" + sources["jin10"] + "</script>"
+            + "<script>" + sources["app"] + "</script>"
+            + "</body></html>")
     intro = header("fed", title, desc, chips, "")
-    text = re.sub(r"<body>", '<body class="fy-source-page fy-fed-page">' + intro + auto, text, count=1)
+    text = re.sub(r"<body>", '<body class="fy-fed-page">' + intro + auto, text, count=1)
     return finish_page(text, title + "｜FYWATCH")
-
-
-FED_CHART_SCRIPT = """
-(function(){
-  var D=__DATA__;
-  if(!window.echarts)return;
-  var BLUE='#175cd3',RED='#c0392b',TEAL='#0e8a6a',GREY='#8492a5',LINE='#e6ebf2';
-  var AX={color:'#5b6b7f',fontSize:11};
-  function mk(id,opt){var el=document.getElementById(id);if(!el)return;echarts.init(el).setOption(opt);}
-  mk('c_fed_path',{grid:{left:52,right:24,top:24,bottom:34},
-    tooltip:{trigger:'axis',valueFormatter:function(v){return '+'+v+'bp';}},
-    xAxis:{type:'category',data:D.meetings,axisLabel:AX,axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',axisLabel:Object.assign({formatter:'{value}'},AX),splitLine:{lineStyle:{color:LINE}}},
-    series:[{type:'line',data:D.cum,symbol:'circle',symbolSize:8,lineStyle:{width:3,color:BLUE},
-      itemStyle:{color:function(p){return p.value>=0?BLUE:TEAL;}},
-      label:{show:true,position:'top',fontSize:11,color:'#33475f',formatter:function(p){return '+'+p.value;}}}]});
-  if(D.dots){mk('c_fed_dot',{grid:{left:40,right:14,top:26,bottom:28},
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
-    legend:{data:['9月','12月'],top:0,itemWidth:12,itemHeight:8,textStyle:{fontSize:11,color:GREY}},
-    xAxis:{type:'category',data:D.dots.labels,axisLabel:AX,axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',axisLabel:AX,splitLine:{lineStyle:{color:LINE}}},
-    series:[{name:'9月',type:'bar',barWidth:'34%',itemStyle:{color:'#9db8dc',borderRadius:[3,3,0,0]},data:D.dots.sep,
-      label:{show:true,position:'top',fontSize:11,color:GREY,formatter:function(p){return p.value||'';}}},
-     {name:'12月',type:'bar',barWidth:'34%',itemStyle:{color:BLUE,borderRadius:[3,3,0,0]},data:D.dots.dec,
-      label:{show:true,position:'top',fontSize:11,color:'#17355c',fontWeight:'bold',formatter:function(p){return p.value||'';}}}]});}
-  if(D.taylor&&D.taylor.fair){mk('c_fed_taylor',{grid:{left:44,right:16,top:24,bottom:28},
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:function(v){return v+'%';}},
-    xAxis:{type:'category',data:['当前上沿','泰勒合理'],axisLabel:AX,axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',axisLabel:Object.assign({formatter:'{value}%'},AX),splitLine:{lineStyle:{color:LINE}}},
-    series:[{type:'bar',barWidth:'42%',data:[D.taylor.upper,D.taylor.fair],
-      itemStyle:{color:function(p){return p.dataIndex?'#c0392b':BLUE;},borderRadius:[4,4,0,0]},
-      label:{show:true,position:'top',fontSize:12,fontWeight:'bold',color:'#17355c',formatter:'{c}%'}}]});}
-  mk('c_fed_pce',{grid:{left:44,right:14,top:20,bottom:28},
-    tooltip:{trigger:'axis',valueFormatter:function(v){return v+'%';}},
-    xAxis:{type:'category',data:D.pce.date.map(function(d){return d.slice(2,7);}),axisLabel:AX,
-      axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',scale:true,axisLabel:Object.assign({formatter:'{value}%'},AX),splitLine:{lineStyle:{color:LINE}}},
-    series:[{type:'line',data:D.pce.yoy,symbol:'circle',symbolSize:6,lineStyle:{width:2.4,color:RED},
-      itemStyle:{color:RED}}]});
-  mk('c_fed_claims',{grid:{left:46,right:14,top:20,bottom:28},
-    tooltip:{trigger:'axis',valueFormatter:function(v){return v+' 万';}},
-    xAxis:{type:'category',data:D.claims.date.map(function(d){return d.slice(5);}),axisLabel:AX,
-      axisLine:{lineStyle:{color:LINE}},axisTick:{show:false}},
-    yAxis:{type:'value',scale:true,axisLabel:AX,splitLine:{lineStyle:{color:LINE}}},
-    series:[{type:'line',data:D.claims.ma,symbol:'circle',symbolSize:6,lineStyle:{width:2.4,color:TEAL},
-      itemStyle:{color:TEAL},
-      markLine:{silent:true,symbol:'none',lineStyle:{color:GREY,type:'dashed',width:1.2},
-        data:[{yAxis:D.claims.ma[D.claims.ma.length-1],label:{formatter:'最新 '+D.claims.ma[D.claims.ma.length-1]+' 万',color:TEAL,fontSize:11,position:'insideEndTop'}}]}}]});
-  window.addEventListener('resize',function(){['c_fed_path','c_fed_dot','c_fed_taylor','c_fed_pce','c_fed_claims']
-    .forEach(function(id){var el=document.getElementById(id);if(!el)return;var i=echarts.getInstanceByDom(el);if(i)i.resize();});});
-})();
-"""
 
 
 def insight_data(source):
@@ -1108,7 +1070,7 @@ def build_insight(data):
     return finish_page(text, title + "｜FYWATCH")
 
 
-def build_summary(national, margin_data, fund, unlock_source, industry_source, insight):
+def build_summary(national, margin_data, fund, unlock_source, industry_source, insight, fed):
     nc = json_after(national, "var NC = ")
     group_returns = {g["label"]: g["pnl_pct"] for g in nc["grp"]}
     groups = json_after(national, "var HJ_GROUPS = ")
@@ -1168,7 +1130,8 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source, i
                      "recommend_top5": [{"name": x["name"], "value": x["totalScore"]} for x in l1_ranked[:5]],
                      "avoid_top5": [{"name": x["name"], "value": x["totalScore"]} for x in reversed(l1_ranked[-5:])]},
         "insight": {"date": insight["asof"], "count": len(insight["items"]),
-                    "headline": insight.get("headline", ""), "tags": insight_tags}
+                    "headline": insight.get("headline", ""), "tags": insight_tags},
+        "fed": fed
     }
     write(ROOT / "data/summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     summary_js = "window.FY_SUMMARY = " + json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + ";"
@@ -1304,20 +1267,21 @@ def main():
     write(ROOT / "industry.html", build_industry(industry_source, i_date, "main"))
     write(ROOT / "industry-logic.html", build_industry(industry_source, i_date, "logic"))
 
-    fed = fed_sources()
-    write(ROOT / "fed.html", build_fed(fed))
+    fed_src = fed_sources()
+    write(ROOT / "fed.html", build_fed(fed_src))
+    fed = fed_summary(fed_src)
 
     insight_path = Path(args.insight_source) if args.insight_source else ROOT / "sources/weekly_insight.json"
     insight = insight_data(sanitize_sources(read(insight_path)))
     write(ROOT / "sources/weekly_insight.json", json.dumps(insight, ensure_ascii=False, indent=2) + "\n")
     write(ROOT / "insight.html", build_insight(insight))
 
-    summary = build_summary(national, margin_data, fund_data, unlock_source, industry_source, insight)
+    summary = build_summary(national, margin_data, fund_data, unlock_source, industry_source, insight, fed)
     print(json.dumps({"status": "ok", "national": summary["national"]["date"],
                       "margin": summary["margin"]["official_date"], "fund": summary["fund"]["date"],
                       "unlock": summary["unlock"]["date"], "industry": summary["industry"]["date"],
                       "insight": summary["insight"]["date"],
-                      "fed": json.loads(fed["cme"]).get("updated")}, ensure_ascii=False))
+                      "fed": summary["fed"]["date"]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
