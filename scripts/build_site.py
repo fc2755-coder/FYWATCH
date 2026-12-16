@@ -1017,6 +1017,15 @@ def build_fed(sources):
     start = body.index('<nav class="toc">')
     end = body.index('<script src="echarts.min.js">')
     content = balance_divs(body[start:end].rstrip())
+    # 去掉原始抓取表（票委逐条表态 + 实时报价），只保留要点摘要式内容。
+    content = re.sub(r'<div class="pn mt">\s*<div class="pt">实时票委表态（金十数据自动抓取）</div>.*?'
+                     r'<div id="live-fedspeak"></div>\s*</div>', "", content, flags=re.S)
+    app_js = sources["app"]
+    marker = "/* ===== 2.4 实时票委表态"
+    if marker in app_js:
+        head = app_js.index(marker)
+        tail = app_js.index("})();", head)
+        app_js = app_js[:head] + app_js[tail + len("})();"):]
     stamp = re.search(r'政策利率\s*<b>([^<]+)</b>\s*·\s*([^<]+)<br>\s*([^<]+)', body)
     chips = []
     if stamp:
@@ -1034,7 +1043,7 @@ def build_fed(sources):
             + "<script>" + sources["cme"] + "</script>"
             + "<script>" + sources["fed"] + "</script>"
             + "<script>" + sources["jin10"] + "</script>"
-            + "<script>" + sources["app"] + "</script>"
+            + "<script>" + app_js + "</script>"
             + "</body></html>")
     intro = header("fed", title, desc, chips, "")
     text = re.sub(r"<body>", '<body class="fy-fed-page">' + intro + auto, text, count=1)

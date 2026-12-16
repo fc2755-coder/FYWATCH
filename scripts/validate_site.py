@@ -326,8 +326,10 @@ require(all(chart in fed_page for chart in
             ("c_cme", "c_cumpath", "c_spread", "c_curve", "c_bei", "c_dot", "c_sep",
              "c_pce", "c_un", "c_dyn", "c_sens", "c_diff", "c_claims", "c_claims2")),
         "fed port must keep all source charts")
-require('class="verdict"' in fed_page and 'id="memtab"' in fed_page and 'id="live-fedspeak"' in fed_page,
-        "fed port must keep the verdict block and voter sections")
+require('class="verdict"' in fed_page and 'id="memtab"' in fed_page and "讲话要点" in fed_page,
+        "fed port must keep the verdict block, voter matrix and speech digest")
+require("实时票委表态" not in fed_page and 'id="live-fedspeak"' not in fed_page,
+        "fed port must drop the raw fedspeak table")
 require('id="fed-hikes"' in home_page and 'href="fed.html"' in home_page,
         "overview fed card missing")
 
