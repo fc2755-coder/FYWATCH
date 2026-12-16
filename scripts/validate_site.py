@@ -11,7 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "national.html", "national-logic.html", "margin.html", "margin-logic.html",
          "fund.html", "fund-logic.html", "unlock.html", "unlock-logic.html", "industry.html", "industry-logic.html",
-         "insight.html"]
+         "insight.html", "fed.html"]
 errors = []
 
 
@@ -320,6 +320,14 @@ require('id="insight-headline"' not in home_page and 'id="insight-count"' not in
         "overview must not carry an insight card")
 require("市场表现" not in home_page and "market.html" not in home_page,
         "market module must stay removed")
+
+fed_page = (ROOT / "fed.html").read_text(encoding="utf-8")
+require(all(chart in fed_page for chart in
+            ('id="c_fed_path"', 'id="c_fed_dot"', 'id="c_fed_taylor"', 'id="c_fed_pce"', 'id="c_fed_claims"')),
+        "fed charts missing")
+require(fed_page.count('class="fed-card"') == 4, "fed must render four cards")
+require("CME 利率期货指引加息次数" in fed_page, "fed headline missing")
+require('href="fed.html"' in home_page, "overview nav must link to the fed page")
 
 node = shutil.which("node")
 if node:
