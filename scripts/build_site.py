@@ -1026,6 +1026,14 @@ def build_fed(sources):
         head = app_js.index(marker)
         tail = app_js.index("})();", head)
         app_js = app_js[:head] + app_js[tail + len("})();"):]
+    # CME 概率热力图纵轴改为自上而下按时间排列（1 月在最上），与下方逐次会议读数表一致。
+    heat = "mk('c_cme'"
+    if heat in app_js:
+        head = app_js.index(heat)
+        tail = app_js.index("mk('c_cumpath'", head)
+        block = app_js[head:tail].replace("yAxis:{type:'category',data:C.meetings,",
+                                          "yAxis:{type:'category',inverse:true,data:C.meetings,", 1)
+        app_js = app_js[:head] + block + app_js[tail:]
     stamp = re.search(r'政策利率\s*<b>([^<]+)</b>\s*·\s*([^<]+)<br>\s*([^<]+)', body)
     chips = []
     if stamp:
