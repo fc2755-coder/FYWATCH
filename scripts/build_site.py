@@ -1034,6 +1034,19 @@ def build_fed(sources):
         block = app_js[head:tail].replace("yAxis:{type:'category',data:C.meetings,",
                                           "yAxis:{type:'category',inverse:true,data:C.meetings,", 1)
         app_js = app_js[:head] + block + app_js[tail:]
+    # 泰勒缺口图：ECharts 的 label.position 不支持函数，源站写法会退化为 inside，
+    # 导致数值标签与同色柱体重叠看不清；改为逐数据项指定 position。
+    dyn = "mk('c_dyn'"
+    if dyn in app_js:
+        head = app_js.index(dyn)
+        tail = app_js.index("mk('c_spread'", head)
+        block = app_js[head:tail]
+        block = block.replace("borderRadius:d.gap>0?[0,3,3,0]:[3,0,0,3]}};}),",
+                              "borderRadius:d.gap>0?[0,3,3,0]:[3,0,0,3]},"
+                              "label:{position:d.gap>0?'right':'left'}};}),", 1)
+        block = block.replace("label:{show:true,position:function(p){return p.value>=0?'right':'left';},fontSize:11",
+                              "label:{show:true,position:'right',fontSize:11", 1)
+        app_js = app_js[:head] + block + app_js[tail:]
     stamp = re.search(r'政策利率\s*<b>([^<]+)</b>\s*·\s*([^<]+)<br>\s*([^<]+)', body)
     chips = []
     if stamp:
