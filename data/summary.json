@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-17 08:50:11",
+  "generated_at": "2026-12-17 09:02:03",
   "national": {
-    "date": "2026-12-15",
-    "pnl_yi": -291.27,
-    "return_pct": -3.4043,
-    "daily_net": 83.4,
-    "week_net": 110.67,
-    "hs300_return_pct": -1.13,
-    "star50_return_pct": -4.13,
-    "chinext_return_pct": -12.34
+    "date": "2026-12-16",
+    "pnl_yi": -268.04,
+    "return_pct": -3.0789,
+    "daily_net": 149.81,
+    "week_net": 260.47,
+    "hs300_return_pct": -1.02,
+    "star50_return_pct": -3.96,
+    "chinext_return_pct": -11.24
   },
   "margin": {
-    "official_date": "2026-12-15",
-    "official_wb": 254.1026,
-    "balance_yi": 22310.65,
-    "estimate_wb": 254.1328,
-    "estimate_delta": 0.0302,
-    "estimate_at": "2026-12-16 09:19",
+    "official_date": "2026-12-16",
+    "official_wb": 254.1078,
+    "balance_yi": 22300.79,
+    "estimate_wb": 253.9485,
+    "estimate_delta": -0.1593,
+    "estimate_at": "2026-12-16 16:14",
     "net_buy_date": "2026-12-15",
     "net_buy_yi": -0.7
   },

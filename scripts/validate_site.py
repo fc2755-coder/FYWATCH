@@ -138,12 +138,12 @@ require("nationalLiveReady" in home_script, "live national returns must not be o
 national_live = json.loads((ROOT / "data/national_live.js").read_text(encoding="utf-8").split("=", 1)[1].rsplit(";", 1)[0])
 require(len(national_live["funds"]) == 23 and len(national_live["groups"]) == 7,
         "national live-return snapshot must contain 23 funds and 7 groups")
-require(national_live.get("asof") == "2026-12-15",
-        "national live-return snapshot must use 2026-12-15 shares")
+require(national_live.get("asof") == "2026-12-16",
+        "national live-return snapshot must use 2026-12-16 shares")
 broad_snapshot = json.loads((ROOT / "data/national_broad.json").read_text(encoding="utf-8"))
-require(broad_snapshot.get("asof") == "2026-12-15" and broad_snapshot.get("week_start") == "2026-12-14",
-        "national broad snapshot must use the 2026-12-15 close")
-require(abs(sum(group["net"] for group in national_live["groups"].values()) - 8556.1) < 0.1,
+require(broad_snapshot.get("asof") == "2026-12-16" and broad_snapshot.get("week_start") == "2026-12-14",
+        "national broad snapshot must use the 2026-12-16 close")
+require(abs(sum(group["net"] for group in national_live["groups"].values()) - 8705.8) < 0.1,
         "national live-return net investment mismatch")
 require('refreshSummary();' in home_script, "immediate summary refresh missing")
 require('id="national-star50"' in home_page and 'id="national-chinext"' in home_page, "independent growth colors missing")
