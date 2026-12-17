@@ -48,7 +48,10 @@
     text('upd-netbuy',md(m.net_buy_date)+' 日度');
     text('upd-natlive',todayMD()+' 实时');
     text('upd-marginlive',todayMD()+' 实时');
+    ['national','margin','fund','unlock','industry'].forEach(function(k){text(k+'-conclusion',(s[k]||{}).conclusion||'—');});
     var fd=s.fed||{},bx=fd.boxes||[];
+    text('fed-sub',fd.sub||'—');
+    var fc=document.getElementById('fed-conclusion');if(fc)fc.innerHTML=fd.conclusion||'—';
     text('fed-date',fd.date||'—');
     text('fed-hikes',fd.hikes!=null?num(fd.hikes,1)+' 次':'—');
     ['fed-dot','fed-taylor','fed-diff','fed-claims'].forEach(function(id,i){var b=bx[i];text(id,b?(b.value+b.unit):'—');});

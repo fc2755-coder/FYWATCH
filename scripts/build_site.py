@@ -979,6 +979,9 @@ def fed_summary(sources):
     return {
         "date": cme.get("updated", ""),
         "hikes": round(peak_bp / 25.0, 1),
+        "sub": "峰值 +%.1fbp（%s 会议），年末回落至 +%.1fbp（约 %.1f 次）"
+               % (peak_bp, cme["meetings"][cum.index(peak_bp)], end_bp, end_bp / 25.0),
+        "conclusion": fed_conclusion(sources),
         "peak_bp": peak_bp, "end_bp": end_bp, "end_hikes": round(end_bp / 25.0, 1),
         "boxes": [
             {"label": "美联储点阵图指引", "value": dot_card["value"], "unit": dot_card["unit"],
@@ -1249,35 +1252,63 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source, i
         if item.get("tag") and item["tag"] not in insight_tags:
             insight_tags.append(item["tag"])
     estimate = margin.get("estimate") or {}
+    week_net = round(sum(g["week"] for g in groups), 2)
+    top_group = max(groups, key=lambda g: g["week"])
+    national_conclusion = ("最新变化：%s 汇金系净买入 %.1f 亿（本周累计 %.1f 亿），%s单周 %+.1f 亿领跑；持仓浮亏 %.1f 亿（%.2f%%）"
+                           % (nc["dates"][-1][5:], nc["daily_net"][-1], week_net, top_group["name"],
+                              top_group["week"], nc["cum_pnl"][-1], nc["r"][-1]))
+    margin_conclusion = ("最新变化：%s 官方维保 %.2f%%、两融余额 %.2f 亿；%s 融资净买入 %+.1f 亿"
+                         % (margin["kpi"]["official_date"][5:], margin["kpi"]["wb"],
+                            margin["kpi"].get("bal_yi") or 0, net_buy_date[5:], margin_net_buy))
+    buy_names = "、".join(x["name"] for x in active_desc[:2]) or "—"
+    sell_names = "、".join(x["name"] for x in active_asc[:2]) or "—"
+    fund_conclusion = ("最新变化：电子+通信仓位 %.2f%%（周环比 %+.2fpct，主动 %+.2fpct）；加仓 %s，减仓 %s"
+                       % (fund["summary"]["ec_current"], fund["summary"]["ec_week_total"],
+                          fund["summary"]["ec_week_active"], buy_names, sell_names))
+    if next_unlock:
+        unlock_conclusion = ("最新变化：%s 双创合计 %.2f 亿、12 月 %.2f 亿 / %d 笔；下一笔 %s %s（%.1f 亿）"
+                             % (unlock["cutoff"][5:], unlock["total"], unlock["dec_total"], unlock["dec_cnt"],
+                                next_unlock["name"], next_unlock["date"][5:], next_unlock["amount"]))
+    else:
+        unlock_conclusion = "最新变化：%s 双创合计 %.2f 亿、12 月 %.2f 亿 / %d 笔" % (
+            unlock["cutoff"][5:], unlock["total"], unlock["dec_total"], unlock["dec_cnt"])
+    industry_conclusion = ("最新变化：推荐 %s；规避 %s"
+                           % ("、".join(x["name"] for x in l1_ranked[:3]),
+                              "、".join(x["name"] for x in reversed(l1_ranked[-2:]))))
     summary = {
         "generated_at": datetime.now(BJT).strftime("%Y-%m-%d %H:%M:%S"),
         "national": {"date": nc["dates"][-1], "pnl_yi": nc["cum_pnl"][-1], "return_pct": nc["r"][-1],
                      "daily_net": nc["daily_net"][-1], "week_net": round(sum(g["week"] for g in groups), 2),
                      "hs300_return_pct": group_returns.get("沪深300系"),
                      "star50_return_pct": group_returns.get("科创50系"),
-                     "chinext_return_pct": group_returns.get("创业板系")},
+                     "chinext_return_pct": group_returns.get("创业板系"),
+                     "conclusion": national_conclusion},
         "margin": {"official_date": margin["kpi"]["official_date"], "official_wb": margin["kpi"]["wb"],
                    "balance_yi": margin["kpi"].get("bal_yi"), "estimate_wb": estimate.get("wb_main"),
                    "estimate_delta": estimate.get("dwb_main"), "estimate_at": estimate.get("fetched_at"),
-                   "net_buy_date": net_buy_date, "net_buy_yi": margin_net_buy},
+                   "net_buy_date": net_buy_date, "net_buy_yi": margin_net_buy,
+                   "conclusion": margin_conclusion},
         "fund": {"date": fund["summary"]["latest_date"], "ec_current": fund["summary"]["ec_current"],
                  "ec_week_total": fund["summary"]["ec_week_total"], "ec_week_active": fund["summary"]["ec_week_active"],
                  "cohort_ec_current": round(sum(cohort["indCur"][:2]), 2),
                  "active_buy_top3": [{"name": x["name"], "value": x["week_active"]} for x in active_desc[:3]],
-                 "active_sell_top3": [{"name": x["name"], "value": x["week_active"]} for x in active_asc[:3]]},
+                 "active_sell_top3": [{"name": x["name"], "value": x["week_active"]} for x in active_asc[:3]],
+                 "conclusion": fund_conclusion},
         "unlock": {"date": unlock["cutoff"], "dec_total": unlock["dec_total"], "dec_cnt": unlock["dec_cnt"],
                    "total": unlock["total"], "hk_dec_total": unlock_hk["dec_total"], "hk_total": unlock_hk["total"],
                    "events": unlock["events"], "history_n": 70,
                    "next_name": next_unlock["name"] if next_unlock else None,
                    "next_amount": next_unlock["amount"] if next_unlock else None,
-                   "next_date": next_unlock["date"] if next_unlock else None},
+                   "next_date": next_unlock["date"] if next_unlock else None,
+                   "conclusion": unlock_conclusion},
         "industry": {"date": industry["asof"], "stocks": sum(not x.get("recentIPO") for x in industry["stocks"]),
                      "stocks_total": len(industry["stocks"]),
                      "l1": sum(x["level"] == "L1" for x in industry["industries"]),
                      "l2": sum(x["level"] == "L2" for x in industry["industries"]), "dimensions": 5,
                      "leader_name": l1_ranked[0]["name"], "leader_score": l1_ranked[0]["totalScore"],
                      "recommend_top5": [{"name": x["name"], "value": x["totalScore"]} for x in l1_ranked[:5]],
-                     "avoid_top5": [{"name": x["name"], "value": x["totalScore"]} for x in reversed(l1_ranked[-5:])]},
+                     "avoid_top5": [{"name": x["name"], "value": x["totalScore"]} for x in reversed(l1_ranked[-5:])],
+                     "conclusion": industry_conclusion},
         "insight": {"date": insight["asof"], "count": len(insight["items"]),
                     "headline": insight.get("headline", ""), "tags": insight_tags},
         "fed": fed

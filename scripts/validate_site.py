@@ -336,6 +336,11 @@ require('id="memtab2"' in fed_page and "现任 12 位投票委员" in fed_page,
         "fed voter matrix must split current voters from non-voters")
 require('id="fed-hikes"' in home_page and 'href="fed.html"' in home_page,
         "overview fed card missing")
+require('class="fed-module"' in home_page and 'id="fed-conclusion"' in home_page,
+        "overview must keep the full-width fed module with conclusion")
+require(all('id="%s-conclusion"' % key in home_page
+            for key in ("national", "margin", "fund", "unlock", "industry")),
+        "overview cards must keep conclusion lines")
 
 node = shutil.which("node")
 if node:
