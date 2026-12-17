@@ -191,7 +191,13 @@ def finish_page(body, title):
     for name in ("margin", "national_live"):
         body = re.sub(r'<script src="data/%s\.js(?:\?v=[^"]*)?"></script>' % name,
                       '<script src="data/%s.js?v=%s"></script>' % (name, stamp), body)
-    return sanitize_sources(ensure_script_ids(body))
+    return sanitize_sources(ensure_script_ids(stamp_assets(body, stamp)))
+
+
+def stamp_assets(text, stamp):
+    """给 assets 下的样式与脚本加版本号，避免浏览器沿用旧缓存。"""
+    return re.sub(r'(assets/[A-Za-z0-9_.-]+\.(?:css|js))(?:\?v=[^"\']*)?',
+                  lambda match: "%s?v=%s" % (match.group(1), stamp), text)
 
 
 def tag_sections(text):
@@ -1332,6 +1338,7 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source, i
         index_text = re.sub(r'<script src="data/%s\.js(?:\?v=[^"]*)?"></script>' % name,
                             '<script src="data/%s.js?v=%s"></script>' % (name, stamp),
                             index_text, count=1)
+    index_text = stamp_assets(index_text, stamp)
     if 'assets/protect.js' not in index_text:
         index_text = index_text.replace(
             '</head>',
