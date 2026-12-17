@@ -982,6 +982,7 @@ def fed_summary(sources):
         "sub": "峰值 +%.1fbp（%s 会议），年末回落至 +%.1fbp（约 %.1f 次）"
                % (peak_bp, cme["meetings"][cum.index(peak_bp)], end_bp, end_bp / 25.0),
         "conclusion": fed_conclusion(sources),
+        "change": "<b>最新变化：</b>" + fed_change_text(sources),
         "peak_bp": peak_bp, "end_bp": end_bp, "end_hikes": round(end_bp / 25.0, 1),
         "boxes": [
             {"label": "美联储点阵图指引", "value": dot_card["value"], "unit": dot_card["unit"],
@@ -1026,20 +1027,9 @@ def fed_css(css):
     return css.replace(".fy-fed-src{", ".fy-fed-src{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;", 1)
 
 
-def fed_conclusion(sources):
-    """核心结论与最新变化：数字全部取自当前数据，不写死。"""
-    cme = fed_json(sources["cme"])
-    fed = fed_json(sources["fed"])
+def fed_change_text(sources):
+    """最新变化：最新一期最鹰的现任票委 + 金十最新表态。"""
     jin10 = fed_json(sources["jin10"])
-    cards = fed_verdict(sources["index"])
-    cum = cme["cum"]
-    peak_bp, end_bp = max(cum), cum[-1]
-    dot_card, taylor_card, diff_card, claims_card = cards[1], cards[2], cards[3], cards[4]
-    fair = re.search(r"合理利率\s*([\d.]+)%", taylor_card["note"])
-    fair = fair.group(1) if fair else "—"
-    upper = fed.get("snapshot", {}).get("DFEDTARU", {}).get("value", "—")
-    claims_pairs = [(d, m / 10000.0) for d, m in zip(fed["claims"]["date"], fed["claims"]["ma"]) if m is not None]
-    claims_ma = claims_pairs[-1][1]
     hawks = []
     seen = set()
     for match in re.finditer(r"\{n:'([^']+)',r:'[^']*',s:\[([^\]]*)\]", sources["app"]):
@@ -1064,14 +1054,30 @@ def fed_conclusion(sources):
     quotes = "；".join("%s「%s」" % (x["who"], x["text"][:36] + ("…" if len(x["text"]) > 36 else ""))
                      for x in latest)
     hawk_text = "、".join(hawks) if hawks else "多位票委"
+    return "票委表态继续偏鹰，%s 鹰鸽分值为 3（最鹰）；最新表态——%s。" % (hawk_text, quotes)
+
+
+def fed_conclusion(sources):
+    """核心结论与最新变化：数字全部取自当前数据，不写死。"""
+    cme = fed_json(sources["cme"])
+    fed = fed_json(sources["fed"])
+    jin10 = fed_json(sources["jin10"])
+    cards = fed_verdict(sources["index"])
+    cum = cme["cum"]
+    peak_bp, end_bp = max(cum), cum[-1]
+    dot_card, taylor_card, diff_card, claims_card = cards[1], cards[2], cards[3], cards[4]
+    fair = re.search(r"合理利率\s*([\d.]+)%", taylor_card["note"])
+    fair = fair.group(1) if fair else "—"
+    upper = fed.get("snapshot", {}).get("DFEDTARU", {}).get("value", "—")
+    claims_pairs = [(d, m / 10000.0) for d, m in zip(fed["claims"]["date"], fed["claims"]["ma"]) if m is not None]
+    claims_ma = claims_pairs[-1][1]
     return ('<div class="fed-conclusion">'
             '<b>核心结论：</b>市场与联储对“终点在哪”给出不同答案——CME 定价 2027 年峰值 +%.1fbp 后回落至 +%.1fbp'
             '（已在定价下半年降息），点阵图 2027 年 %s%s 且 2028 年才降息，泰勒规则基准 %s%s（合理利率 %s%% vs 当前上沿 %s%%）；'
             '通胀扩散指数 %s%% 与初请四周均值 %.1f 万说明就业不构成制约，通胀才是主要矛盾。'
-            '<br><b>最新变化：</b>票委表态继续偏鹰，%s 鹰鸽分值为 3（最鹰）；最新表态——%s。'
-            '</div>'
-            % (peak_bp, end_bp, dot_card["value"], dot_card["unit"], taylor_card["value"], taylor_card["unit"],
-               fair, upper, diff_card["value"], claims_ma, hawk_text, quotes))
+            '<br><b>最新变化：</b>' + fed_change_text(sources) + '</div>'
+            ) % (peak_bp, end_bp, dot_card["value"], dot_card["unit"], taylor_card["value"], taylor_card["unit"],
+                 fair, upper, diff_card["value"], claims_ma)
 
 
 def fed_memtab_patch(app_js):

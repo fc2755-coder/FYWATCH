@@ -51,7 +51,8 @@
     ['national','margin','fund','unlock','industry'].forEach(function(k){text(k+'-conclusion',(s[k]||{}).conclusion||'—');});
     var fd=s.fed||{},bx=fd.boxes||[];
     text('fed-sub',fd.sub||'—');
-    var fc=document.getElementById('fed-conclusion');if(fc)fc.innerHTML=fd.conclusion||'—';
+    ['dot','taylor','diff','claims'].forEach(function(k,i){var b=bx[i];text('fed-'+k+'-note',b?(b.note||'—'):'—');});
+    var fc=document.getElementById('fed-change');if(fc)fc.innerHTML=fd.change||'—';
     text('fed-date',fd.date||'—');
     text('fed-hikes',fd.hikes!=null?num(fd.hikes,1)+' 次':'—');
     ['fed-dot','fed-taylor','fed-diff','fed-claims'].forEach(function(id,i){var b=bx[i];text(id,b?(b.value+b.unit):'—');});
