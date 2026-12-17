@@ -336,9 +336,9 @@ require('id="memtab2"' in fed_page and "现任 12 位投票委员" in fed_page,
         "fed voter matrix must split current voters from non-voters")
 require('id="fed-hikes"' in home_page and 'href="fed.html"' in home_page,
         "overview fed card missing")
-require('class="fed-module"' in home_page and 'id="fed-change"' in home_page
-        and 'id="fed-dot-note"' in home_page,
-        "overview must keep the full-width fed module with change line and box notes")
+require('class="fed-module"' not in home_page and 'id="fed-change"' in home_page
+        and 'id="fed-dot-note"' in home_page and home_page.count('class="module-card"') == 6,
+        "overview must keep the fed card in the grid with change line and box notes")
 require(all('id="%s-conclusion"' % key in home_page
             for key in ("national", "margin", "fund", "unlock", "industry")),
         "overview cards must keep conclusion lines")
