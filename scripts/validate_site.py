@@ -330,6 +330,10 @@ require('class="verdict"' in fed_page and 'id="memtab"' in fed_page and "讲话�
         "fed port must keep the verdict block, voter matrix and speech digest")
 require("实时票委表态" not in fed_page and 'id="live-fedspeak"' not in fed_page,
         "fed port must drop the raw fedspeak table")
+require('class="fed-conclusion"' in fed_page and "核心结论" in fed_page and "最新变化" in fed_page,
+        "fed port must keep the conclusion paragraph")
+require('id="memtab2"' in fed_page and "现任 12 位投票委员" in fed_page,
+        "fed voter matrix must split current voters from non-voters")
 require('id="fed-hikes"' in home_page and 'href="fed.html"' in home_page,
         "overview fed card missing")
 

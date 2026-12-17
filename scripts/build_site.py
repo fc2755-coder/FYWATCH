@@ -1011,6 +1011,92 @@ def balance_divs(markup):
     return "".join(result)
 
 
+def fed_css(css):
+    """作用域化来源样式，并整体放大字号、换用更清晰的字体栈。"""
+    css = scope_css(css, ".fy-fed-src")
+    css = css.replace('font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif',
+                      'font-family:"HarmonyOS Sans SC","Source Han Sans SC","Noto Sans SC","PingFang SC",'
+                      '"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif')
+    css = re.sub(r"font-size:([\d.]+)px",
+                 lambda m: "font-size:%gpx" % (float(m.group(1)) + 1.5 if float(m.group(1)) < 12
+                                               else float(m.group(1)) + 1), css)
+    return css.replace(".fy-fed-src{", ".fy-fed-src{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;", 1)
+
+
+def fed_conclusion(sources):
+    """核心结论与最新变化：数字全部取自当前数据，不写死。"""
+    cme = fed_json(sources["cme"])
+    fed = fed_json(sources["fed"])
+    jin10 = fed_json(sources["jin10"])
+    cards = fed_verdict(sources["index"])
+    cum = cme["cum"]
+    peak_bp, end_bp = max(cum), cum[-1]
+    dot_card, taylor_card, diff_card, claims_card = cards[1], cards[2], cards[3], cards[4]
+    fair = re.search(r"合理利率\s*([\d.]+)%", taylor_card["note"])
+    fair = fair.group(1) if fair else "—"
+    upper = fed.get("snapshot", {}).get("DFEDTARU", {}).get("value", "—")
+    claims_pairs = [(d, m / 10000.0) for d, m in zip(fed["claims"]["date"], fed["claims"]["ma"]) if m is not None]
+    claims_ma = claims_pairs[-1][1]
+    hawks = []
+    seen = set()
+    for match in re.finditer(r"\{n:'([^']+)',r:'[^']*',s:\[([^\]]*)\]", sources["app"]):
+        name = match.group(1)
+        if name in seen:
+            continue
+        seen.add(name)
+        scores = [x.strip() for x in match.group(2).split(",") if x.strip()]
+        if scores and scores[-1] == "3" and name in set(jin10.get("voters2026", [])):
+            hawks.append(name)
+    latest = []
+    keywords = ("通胀", "就业", "利率", "加息", "降息", "经济", "政策", "金融条件")
+    for item in sorted(jin10.get("fedspeak", []), key=lambda x: x.get("time", ""), reverse=True):
+        if item["who"] in [x["who"] for x in latest]:
+            continue
+        text = re.sub(r"^[^：]{0,14}：", "", re.split(r"\s\d+\.\s", item["text"])[0]).strip()
+        if not text or not any(word in text for word in keywords):
+            continue
+        latest.append({"who": item["who"], "text": text})
+        if len(latest) == 3:
+            break
+    quotes = "；".join("%s「%s」" % (x["who"], x["text"][:36] + ("…" if len(x["text"]) > 36 else ""))
+                     for x in latest)
+    hawk_text = "、".join(hawks) if hawks else "多位票委"
+    return ('<div class="fed-conclusion">'
+            '<b>核心结论：</b>市场与联储对“终点在哪”给出不同答案——CME 定价 2027 年峰值 +%.1fbp 后回落至 +%.1fbp'
+            '（已在定价下半年降息），点阵图 2027 年 %s%s 且 2028 年才降息，泰勒规则基准 %s%s（合理利率 %s%% vs 当前上沿 %s%%）；'
+            '通胀扩散指数 %s%% 与初请四周均值 %.1f 万说明就业不构成制约，通胀才是主要矛盾。'
+            '<br><b>最新变化：</b>票委表态继续偏鹰，%s 鹰鸽分值为 3（最鹰）；最新表态——%s。'
+            '</div>'
+            % (peak_bp, end_bp, dot_card["value"], dot_card["unit"], taylor_card["value"], taylor_card["unit"],
+               fair, upper, diff_card["value"], claims_ma, hawk_text, quotes))
+
+
+def fed_memtab_patch(app_js):
+    """把票委矩阵拆成现任票委与非票委两张表（源站脚本里这段代码重复出现两次，需全部处理）。"""
+    head_marker = "var mh='<thead>"
+    tail_marker = "document.getElementById('memtab').innerHTML=mh;"
+    block = """var VOTERS=(window.JIN10&&window.JIN10.voters2026)||[];
+function memRows(list){var h='';list.forEach(function(m){
+  var isOut=['哈马克','卡什卡里','洛根','保尔森'].indexOf(m.n)>=0;
+  h+='<tr'+(isOut?' class="out"':'')+'><td class="nm"><b>'+m.n+'</b><span class="mini">'+m.r+'</span></td>';
+  m.s.forEach(function(v){h+='<td><span class="cell '+cls(v)+'">'+(v===null?'·':v)+'</span></td>';});
+  h+='<td class="say">'+m.say+'</td></tr>';});return h;}
+function memHead(first){var h='<thead><tr><th class="nm">'+first+'</th>';
+  PERIODS.forEach(function(p){h+='<th>'+p+'</th>';});
+  return h+'<th style="text-align:left;padding-left:9px;min-width:210px">最新观点</th></tr></thead><tbody>';}
+var mh=memHead('票委')+memRows(MEM.filter(function(m){return VOTERS.indexOf(m.n)>=0;}))+'</tbody>';
+document.getElementById('memtab').innerHTML=mh;
+var el2=document.getElementById('memtab2');
+if(el2){el2.innerHTML=memHead('非票委 / 2027 轮值')+memRows(MEM.filter(function(m){return VOTERS.indexOf(m.n)<0;}))+'</tbody>';}"""
+    count = 0
+    while head_marker in app_js and tail_marker in app_js:
+        start = app_js.index(head_marker)
+        end = app_js.index(tail_marker, start) + len(tail_marker)
+        app_js = app_js[:start] + (block if count == 0 else "") + app_js[end:]
+        count += 1
+    return app_js
+
+
 def build_fed(sources):
     index_html = sources["index"]
     body = index_html[index_html.index("<body"):index_html.index("</body>")]
@@ -1020,12 +1106,27 @@ def build_fed(sources):
     # 去掉原始抓取表（票委逐条表态 + 实时报价），只保留要点摘要式内容。
     content = re.sub(r'<div class="pn mt">\s*<div class="pt">实时票委表态（金十数据自动抓取）</div>.*?'
                      r'<div id="live-fedspeak"></div>\s*</div>', "", content, flags=re.S)
+    # 票委矩阵拆成「现任 12 位投票委员」与「非票委 / 2027 轮值」两张表。
+    content = content.replace('<div class="tw"><table class="memtab" id="memtab"></table></div>',
+                              '<div class="tw"><table class="memtab" id="memtab"></table></div>'
+                              '<div class="pt" style="margin-top:16px">非票委与 2027 年轮值委员（不参与本次投票）</div>'
+                              '<div class="tw"><table class="memtab" id="memtab2"></table></div>', 1)
+    content = content.replace("<span class=\"sub\">现任投票委员 + 2027年换届委员</span>",
+                              "<span class=\"sub\">现任 12 位投票委员</span>", 1)
+    # 核心结论与最新变化（由数据生成）。
+    content = content.replace("<!-- ================= 一、市场预期",
+                              fed_conclusion(sources) + "\n<!-- ================= 一、市场预期", 1)
     app_js = sources["app"]
     marker = "/* ===== 2.4 实时票委表态"
     if marker in app_js:
         head = app_js.index(marker)
         tail = app_js.index("})();", head)
         app_js = app_js[:head] + app_js[tail + len("})();"):]
+    # 图表字号整体放大，提升可读性。
+    app_js = re.sub(r"fontSize:([\d.]+)",
+                    lambda m: "fontSize:%g" % (float(m.group(1)) + 1.5 if float(m.group(1)) < 12
+                                               else float(m.group(1)) + 1), app_js)
+    app_js = fed_memtab_patch(app_js)
     # CME 概率热力图纵轴改为自上而下按时间排列（1 月在最上），与下方逐次会议读数表一致。
     heat = "mk('c_cme'"
     if heat in app_js:
@@ -1058,7 +1159,7 @@ def build_fed(sources):
     auto = ('<div class="fy-auto-note"><span><i></i>数据来源 FYFEDWATCH；CME 期货为人工录入，'
             '点阵图与泰勒规则为最近一次 SEP 与模型口径。</span></div>')
     text = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>' + title + "</title>"
-            + "<style>" + scope_css(sources["css"], ".fy-fed-src") + "</style></head><body>"
+            + "<style>" + fed_css(sources["css"]) + "</style></head><body>"
             + '<div class="fy-fed-src">' + content + "</div>"
             + '<script src="assets/echarts.min.js"></script>'
             + "<script>" + sources["cme"] + "</script>"
