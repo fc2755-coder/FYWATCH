@@ -11,7 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "national.html", "national-logic.html", "margin.html", "margin-logic.html",
          "fund.html", "fund-logic.html", "unlock.html", "unlock-logic.html", "industry.html", "industry-logic.html",
-         "insight.html", "fed.html"]
+         "insight.html", "fed.html", "manager.html"]
 errors = []
 
 
@@ -343,6 +343,20 @@ require('class="fed-module"' not in home_page and 'id="fed-change"' in home_page
 require(all('id="%s-conclusion"' % key in home_page
             for key in ("national", "margin", "fund", "unlock", "industry")),
         "overview cards must keep conclusion lines")
+
+manager_page = (ROOT / "manager.html").read_text(encoding="utf-8")
+manager_source = json.loads((ROOT / "sources/manager_views.json").read_text(encoding="utf-8"))
+require(manager_page.count('class="mgr-row"') == len(manager_source["managers"]),
+        "manager rows must match the source managers")
+require(all(item["name"] in manager_page for item in manager_source["managers"]),
+        "manager names missing from the page")
+require(all(item["views"] for item in manager_source["managers"]),
+        "every manager must carry at least one view")
+require(all(len(item["body"]) > 5 for item in manager_source["managers"]),
+        "every manager must carry the full transcript")
+require('id="mgr-drawer"' in manager_page and 'data-mgr-filter="all"' in manager_page,
+        "manager page must keep the drawer and filters")
+require('href="manager.html"' in home_page, "overview nav must link to the manager page")
 
 node = shutil.which("node")
 if node:

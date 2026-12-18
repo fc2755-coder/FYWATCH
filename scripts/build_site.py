@@ -147,7 +147,8 @@ def header(active, title, description, chips, actions=""):
     items = [("home", "index.html", "总览"), ("insight", "insight.html", "本周解读"),
              ("national", "national.html", "国家队"), ("margin", "margin.html", "两融"),
              ("fund", "fund.html", "公募基金"), ("industry", "industry.html", "行业比较"),
-             ("unlock", "unlock.html", "解禁"), ("fed", "fed.html", "美联储")]
+             ("unlock", "unlock.html", "解禁"), ("fed", "fed.html", "美联储"),
+             ("manager", "manager.html", "基金经理观点")]
     nav = "".join('<a%s href="%s">%s</a>' % (' class="active"' if key == active else "", url, label)
                   for key, url, label in items)
     chip_html = "".join('<span class="fy-chip%s">%s</span>' % (" live" if i == 0 else "", html.escape(x))
@@ -1203,6 +1204,138 @@ def build_fed(sources):
     return finish_page(text, title + "｜FYWATCH")
 
 
+def manager_data(source):
+    data = json.loads(source)
+    if not data.get("managers"):
+        raise ValueError("基金经理观点为空")
+    return data
+
+
+MANAGER_SCRIPT = """
+(function(){
+  var rows=document.querySelectorAll('.mgr-row');
+  var drawer=document.getElementById('mgr-drawer');
+  var mask=document.getElementById('mgr-mask');
+  var body=document.getElementById('mgr-drawer-body');
+  var title=document.getElementById('mgr-drawer-title');
+  var meta=document.getElementById('mgr-drawer-meta');
+  var count=document.getElementById('mgr-count');
+  function open(row){
+    rows.forEach(function(r){r.classList.remove('active');});
+    row.classList.add('active');
+    title.textContent=row.getAttribute('data-name')+'｜'+row.getAttribute('data-company');
+    meta.innerHTML='';
+    [['策略',row.getAttribute('data-strategy')],['赛道',row.getAttribute('data-sector')],
+     ['产品',row.getAttribute('data-products')],['调研日期',row.getAttribute('data-date')||'—']]
+      .forEach(function(p){var s=document.createElement('span');s.className='mgr-drawer-chip';
+        s.textContent=p[0]+'：'+p[1];meta.appendChild(s);});
+    body.innerHTML=row.getAttribute('data-body');
+    body.scrollTop=0;
+    drawer.classList.add('open');mask.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function close(){
+    drawer.classList.remove('open');mask.classList.remove('open');
+    document.body.style.overflow='';
+    rows.forEach(function(r){r.classList.remove('active');});
+  }
+  rows.forEach(function(r){r.addEventListener('click',function(){open(r);});});
+  mask.addEventListener('click',close);
+  var btn=document.getElementById('mgr-drawer-close');
+  if(btn)btn.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  var groups=document.querySelectorAll('[data-mgr-filter]');
+  groups.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var key=btn.getAttribute('data-mgr-key');
+      var val=btn.getAttribute('data-mgr-filter');
+      document.querySelectorAll('[data-mgr-key="'+key+'"]').forEach(function(x){x.classList.remove('on');});
+      btn.classList.add('on');
+      var shown=0;
+      rows.forEach(function(r){
+        var hit=(val==='all')||r.getAttribute('data-'+key)===val;
+        r.hidden=!hit;if(hit)shown++;
+      });
+      if(count)count.textContent=shown;
+    });
+  });
+})();
+"""
+
+
+def build_manager(data):
+    rows = []
+    for item in data["managers"]:
+        views = "".join("<li>%s</li>" % html.escape(v) for v in item["views"])
+        parts = []
+        for para in item["body"]:
+            if para.startswith("## "):
+                head = para[3:]
+                major = re.match(r"^[一二三四五六七八九十]+、", head)
+                parts.append('<h3 class="%s">%s</h3>'
+                             % ("major" if major else "minor", html.escape(head)))
+            else:
+                parts.append("<p>%s</p>" % html.escape(para))
+        body_html = "".join(parts)
+        rows.append(
+            '<tr class="mgr-row" data-name="%s" data-company="%s" data-strategy="%s" data-sector="%s"'
+            ' data-products="%s" data-date="%s" data-body="%s">'
+            '<td class="mgr-name"><b>%s</b><span>%s</span></td>'
+            '<td class="mgr-company">%s</td>'
+            '<td class="mgr-strategy"><span class="mgr-tag">%s</span></td>'
+            '<td class="mgr-sector"><span class="mgr-tag soft">%s</span></td>'
+            '<td class="mgr-views"><ul>%s</ul></td>'
+            '<td class="mgr-date">%s</td>'
+            '<td class="mgr-go"><span>查看纪要</span></td></tr>'
+            % (html.escape(item["name"]), html.escape(item["company"]), html.escape(item["strategy"]),
+               html.escape(item["sector"]), html.escape(item["products"]), html.escape(item["date"] or "—"),
+               html.escape(body_html, quote=True),
+               html.escape(item["name"]), html.escape(item["title"]),
+               html.escape(item["company"]), html.escape(item["strategy"]), html.escape(item["sector"]),
+               views, html.escape(item["date"] or "—")))
+
+    def filters(key, values, label):
+        buttons = ['<button class="mgr-filter on" data-mgr-key="%s" data-mgr-filter="all">全部</button>' % key]
+        for value in values:
+            buttons.append('<button class="mgr-filter" data-mgr-key="%s" data-mgr-filter="%s">%s</button>'
+                           % (key, html.escape(value), html.escape(value)))
+        return '<div class="mgr-filter-group"><span class="mgr-filter-label">%s</span>%s</div>' % (label, "".join(buttons))
+
+    strategies, sectors = [], []
+    for item in data["managers"]:
+        if item["strategy"] not in strategies:
+            strategies.append(item["strategy"])
+        if item["sector"] not in sectors:
+            sectors.append(item["sector"])
+
+    total = len(data["managers"])
+    title = "基金经理观点｜调研纪要汇总"
+    desc = "按产品类型与赛道归类基金经理观点，点击任一行查看完整调研纪要。"
+    chips = ["%d 位基金经理" % total, "%d 类策略" % len(strategies), "%d 个赛道" % len(sectors),
+             "纪要截至 " + data["asof"]]
+    auto = ('<div class="fy-auto-note"><span><i></i>纪要由人工整理录入，观点为摘录，'
+            '点击行可查看完整纪要原文；仅供研究参考，不构成投资建议。</span></div>')
+    body = ('<div class="mgr-wrap">'
+            '<div class="mgr-toolbar">%s%s<div class="mgr-count">当前显示 <b id="mgr-count">%d</b> 位</div></div>'
+            '<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr>'
+            '<th>基金经理</th><th>公司</th><th>策略类型</th><th>赛道</th><th>核心观点</th><th>调研日期</th><th></th>'
+            '</tr></thead><tbody>%s</tbody></table></div>'
+            '<div class="mgr-source">%s</div></div>'
+            '<div class="mgr-mask" id="mgr-mask"></div>'
+            '<aside class="mgr-drawer" id="mgr-drawer" aria-label="完整纪要">'
+            '<div class="mgr-drawer-head"><div><h2 id="mgr-drawer-title">—</h2>'
+            '<div class="mgr-drawer-meta" id="mgr-drawer-meta"></div></div>'
+            '<button class="mgr-drawer-close" id="mgr-drawer-close" aria-label="关闭">×</button></div>'
+            '<div class="mgr-drawer-body" id="mgr-drawer-body"></div></aside>'
+            % (filters("strategy", strategies, "策略类型"), filters("sector", sectors, "赛道"),
+               total, "".join(rows), html.escape(data.get("note", ""))))
+    text = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>' + title
+            + "</title></head><body>" + body + "<script>" + MANAGER_SCRIPT + "</script></body></html>")
+    intro = header("manager", title, desc, chips, "")
+    text = re.sub(r"<body>", '<body class="fy-source-page fy-manager-page">' + intro + auto, text, count=1)
+    return finish_page(text, title + "｜FYWATCH")
+
+
 def insight_data(source):
     data = json.loads(source)
     if not data.get("items"):
@@ -1383,6 +1516,7 @@ def main():
     parser.add_argument("--unlock-source")
     parser.add_argument("--industry-source")
     parser.add_argument("--insight-source")
+    parser.add_argument("--manager-source")
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
 
@@ -1491,6 +1625,11 @@ def main():
     write(ROOT / "fed.html", build_fed(fed_src))
     fed = fed_summary(fed_src)
 
+    manager_path = Path(args.manager_source) if args.manager_source else ROOT / "sources/manager_views.json"
+    manager = manager_data(sanitize_sources(read(manager_path)))
+    write(ROOT / "sources/manager_views.json", json.dumps(manager, ensure_ascii=False, indent=2) + "\n")
+    write(ROOT / "manager.html", build_manager(manager))
+
     insight_path = Path(args.insight_source) if args.insight_source else ROOT / "sources/weekly_insight.json"
     insight = insight_data(sanitize_sources(read(insight_path)))
     write(ROOT / "sources/weekly_insight.json", json.dumps(insight, ensure_ascii=False, indent=2) + "\n")
@@ -1501,7 +1640,8 @@ def main():
                       "margin": summary["margin"]["official_date"], "fund": summary["fund"]["date"],
                       "unlock": summary["unlock"]["date"], "industry": summary["industry"]["date"],
                       "insight": summary["insight"]["date"],
-                      "fed": summary["fed"]["date"]}, ensure_ascii=False))
+                      "fed": summary["fed"]["date"],
+                      "manager": len(manager["managers"])}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
