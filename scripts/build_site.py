@@ -1253,9 +1253,20 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source, i
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     next_unlock = pinned_unlock(unlock, UNLOCK_NEXT_PIN, today)
     if next_unlock is None:
-        upcoming = [x for x in unlock["top"] if x[0] >= today and x[7] >= 100]
-        row = min(upcoming, key=lambda r: (r[0], -r[7])) if upcoming else None
-        next_unlock = ({"name": row[5], "date": row[0], "amount": row[7]} if row else None)
+        cutoff_year, cutoff_month = int(unlock["cutoff"][:4]), int(unlock["cutoff"][5:7])
+        candidates = []
+        for key in ("dec_daily", "jan_daily"):
+            base_year = cutoff_year if (key == "dec_daily" or cutoff_month == 1) else cutoff_year + 1
+            for row in unlock.get(key, []):
+                date = "%s-%s" % (base_year, row[0])
+                if date >= today and row[1] >= 100:
+                    candidates.append({"name": row[2], "date": date, "amount": row[1]})
+        if candidates:
+            next_unlock = min(candidates, key=lambda r: (r["date"], -r["amount"]))
+        else:
+            upcoming = [x for x in unlock["top"] if x[0] >= today and x[7] >= 100]
+            row = min(upcoming, key=lambda r: (r[0], -r[7])) if upcoming else None
+            next_unlock = ({"name": row[5], "date": row[0], "amount": row[7]} if row else None)
     industry = industry_data(industry_source)
     l1_ranked = sorted((x for x in industry["industries"] if x["level"] == "L1"),
                        key=lambda x: x["totalScore"], reverse=True)
