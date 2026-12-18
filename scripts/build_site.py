@@ -1034,34 +1034,42 @@ def fed_css(css):
     return css.replace(".fy-fed-src{", ".fy-fed-src{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;", 1)
 
 
+def fed_quote_text(raw):
+    """清洗金十表态原文：去掉新闻导语、机构抬头与引语引导，只留观点本身。"""
+    text = (raw or "").strip()
+    # 【标题】正文形式：方括号内本身就是提炼后的要点，直接采用。
+    bracket = re.match(r"^【([^】]{6,80})】", text)
+    if bracket:
+        text = bracket.group(1).strip()
+    text = re.sub(r"^金十数据\d{1,2}月\d{1,2}日讯[，,]\s*", "", text)
+    text = re.sub(r"^美联储[^：:]{0,12}[：:]\s*", "", text)
+    text = re.sub(r"^[^。；]{0,10}(?:表示|指出|称|认为)[：:]\s*", "", text)
+    text = re.sub(r"^[“\"「]|[”\"」]$", "", text.strip())
+    # 只保留第一句完整表述，避免长文与截断。
+    parts = re.split(r"(?<=[。！？；])", text)
+    text = "".join(parts[:2]).strip() if parts else text
+    text = re.sub(r"[，、]\s*$", "", text)
+    return text.rstrip("。；，、 ")
+
+
 def fed_change_text(sources):
-    """最新变化：最新一期最鹰的现任票委 + 金十最新表态。"""
+    """最新变化：票委表态整体倾向 + 最近两位发言人的最新表态（节选）。"""
     jin10 = fed_json(sources["jin10"])
-    hawks = []
-    seen = set()
-    for match in re.finditer(r"\{n:'([^']+)',r:'[^']*',s:\[([^\]]*)\]", sources["app"]):
-        name = match.group(1)
-        if name in seen:
-            continue
-        seen.add(name)
-        scores = [x.strip() for x in match.group(2).split(",") if x.strip()]
-        if scores and scores[-1] == "3" and name in set(jin10.get("voters2026", [])):
-            hawks.append(name)
+    keywords = ("通胀", "就业", "利率", "加息", "降息", "经济", "政策", "金融条件", "缩表", "资产负债表")
     latest = []
-    keywords = ("通胀", "就业", "利率", "加息", "降息", "经济", "政策", "金融条件")
     for item in sorted(jin10.get("fedspeak", []), key=lambda x: x.get("time", ""), reverse=True):
-        if item["who"] in [x["who"] for x in latest]:
+        if item.get("who") in [x["who"] for x in latest]:
             continue
-        text = re.sub(r"^[^：]{0,14}：", "", re.split(r"\s\d+\.\s", item["text"])[0]).strip()
-        if not text or not any(word in text for word in keywords):
+        text = fed_quote_text(item.get("text", ""))
+        if len(text) < 8 or not any(word in text for word in keywords):
             continue
         latest.append({"who": item["who"], "text": text})
-        if len(latest) == 3:
+        if len(latest) == 2:
             break
-    quotes = "；".join("%s「%s」" % (x["who"], x["text"][:36] + ("…" if len(x["text"]) > 36 else ""))
-                     for x in latest)
-    hawk_text = "、".join(hawks) if hawks else "多位票委"
-    return "票委表态继续偏鹰，%s 鹰鸽分值为 3（最鹰）；最新表态——%s。" % (hawk_text, quotes)
+    if not latest:
+        return "票委表态继续偏鹰。"
+    quotes = "；".join("%s「%s」" % (x["who"], x["text"]) for x in latest)
+    return "票委表态继续偏鹰；最新表态——%s。" % quotes
 
 
 def fed_conclusion(sources):
