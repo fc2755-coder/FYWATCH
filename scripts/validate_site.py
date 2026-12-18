@@ -327,8 +327,10 @@ require(all(chart in fed_page for chart in
         "fed port must keep all source charts")
 require('class="verdict"' in fed_page and 'id="memtab"' in fed_page and "讲话要点" in fed_page,
         "fed port must keep the verdict block, voter matrix and speech digest")
-require("实时票委表态" not in fed_page and 'id="live-fedspeak"' not in fed_page,
+require('id="live-fedspeak"' not in fed_page and "实时票委表态（金十数据自动抓取）" not in fed_page,
         "fed port must drop the raw fedspeak table")
+require('id="daily-focus"' in fed_page and 'id="speak-archive"' in fed_page,
+        "fed port must keep the voter focus and archive blocks")
 require('class="fed-conclusion"' in fed_page and "核心结论" in fed_page and "最新变化" in fed_page,
         "fed port must keep the conclusion paragraph")
 require('id="memtab2"' in fed_page and "现任 12 位投票委员" in fed_page,

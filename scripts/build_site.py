@@ -1118,9 +1118,21 @@ def build_fed(sources):
     start = body.index('<nav class="toc">')
     end = body.index('<script src="echarts.min.js">')
     content = balance_divs(body[start:end].rstrip())
-    # 去掉原始抓取表（票委逐条表态 + 实时报价），只保留要点摘要式内容。
+    # 去掉原始抓取表（票委逐条表态 + 实时报价），只保留「今日聚焦 / 精编要点 / 归档」等摘要式内容。
     content = re.sub(r'<div class="pn mt">\s*<div class="pt">实时票委表态（金十数据自动抓取）</div>.*?'
                      r'<div id="live-fedspeak"></div>\s*</div>', "", content, flags=re.S)
+    # 「今日」标签必须与数据日期一致：数据不是今天时，去掉「今日」字样。
+    now = datetime.now(BJT)
+    today_md = "%d/%d" % (now.month, now.day)
+    jin = fed_json(sources["jin10"])
+    days = [x["time"][5:10].replace("-", "/") for x in jin.get("fedspeak", []) if x.get("time")]
+    latest_day = max(days) if days else None
+    if latest_day and latest_day != today_md:
+        content = content.replace("今日票委聚焦（自动更新）",
+                                  "最新票委聚焦（数据至 %s）" % latest_day, 1)
+    content = re.sub(r"今日\((\d{1,2}/\d{1,2})\)",
+                     lambda m: ("今日(%s)" % m.group(1)) if m.group(1) == today_md else m.group(1),
+                     content)
     # 票委矩阵拆成「现任 12 位投票委员」与「非票委 / 2027 轮值」两张表。
     content = content.replace('<div class="tw"><table class="memtab" id="memtab"></table></div>',
                               '<div class="tw"><table class="memtab" id="memtab"></table></div>'
@@ -1135,8 +1147,12 @@ def build_fed(sources):
     marker = "/* ===== 2.4 实时票委表态"
     if marker in app_js:
         head = app_js.index(marker)
-        tail = app_js.index("})();", head)
-        app_js = app_js[:head] + app_js[tail + len("})();"):]
+        start = app_js.index("(function(){", head)
+        guard = app_js.index("getElementById('live-fedspeak')", start)
+        tail = app_js.index("})();", guard) + len("})();")
+        # 只移除填充原始表的 IIFE，保留其上方的 JIN_HEAD / JIN_BODY / JIN_DUP 等清洗函数（供聚焦与归档块使用）。
+        app_js = app_js[:start] + app_js[tail:]
+        app_js = re.sub(r"/\* =+ 2\.4 实时票委表态[^=]*=+ \*/", "", app_js)
     # 图表字号整体放大，提升可读性。
     app_js = re.sub(r"fontSize:([\d.]+)",
                     lambda m: "fontSize:%g" % (float(m.group(1)) + 1.5 if float(m.group(1)) < 12
