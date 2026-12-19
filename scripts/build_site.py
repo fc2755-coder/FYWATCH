@@ -1233,7 +1233,7 @@ MANAGER_SCRIPT = """
     row.classList.add('active');
     title.textContent=row.getAttribute('data-name')+'｜'+row.getAttribute('data-company');
     meta.innerHTML='';
-    [['策略',row.getAttribute('data-strategy')],['赛道',row.getAttribute('data-sector')],
+    [['机构',row.getAttribute('data-org')],['策略',row.getAttribute('data-strategy')],['赛道',row.getAttribute('data-sector')],
      ['产品',row.getAttribute('data-products')],['调研日期',row.getAttribute('data-date')||'—']]
       .forEach(function(p){var s=document.createElement('span');s.className='mgr-drawer-chip';
         s.textContent=p[0]+'：'+p[1];meta.appendChild(s);});
@@ -1285,21 +1285,24 @@ def build_manager(data):
             else:
                 parts.append("<p>%s</p>" % html.escape(para))
         body_html = "".join(parts)
+        org = item.get("org", "公募")
         rows.append(
-            '<tr class="mgr-row" data-name="%s" data-company="%s" data-strategy="%s" data-sector="%s"'
+            '<tr class="mgr-row" data-name="%s" data-company="%s" data-org="%s" data-strategy="%s" data-sector="%s"'
             ' data-products="%s" data-date="%s" data-body="%s">'
             '<td class="mgr-name"><b>%s</b><span>%s</span></td>'
-            '<td class="mgr-company">%s</td>'
+            '<td class="mgr-company">%s<span class="mgr-org %s">%s</span></td>'
             '<td class="mgr-strategy"><span class="mgr-tag">%s</span></td>'
             '<td class="mgr-sector"><span class="mgr-tag soft">%s</span></td>'
             '<td class="mgr-views"><ul>%s</ul></td>'
             '<td class="mgr-date">%s</td>'
             '<td class="mgr-go"><span>查看纪要</span></td></tr>'
-            % (html.escape(item["name"]), html.escape(item["company"]), html.escape(item["strategy"]),
-               html.escape(item["sector"]), html.escape(item["products"]), html.escape(item["date"] or "—"),
+            % (html.escape(item["name"]), html.escape(item["company"]), html.escape(org),
+               html.escape(item["strategy"]), html.escape(item["sector"]),
+               html.escape(item["products"]), html.escape(item["date"] or "—"),
                html.escape(body_html, quote=True),
                html.escape(item["name"]), html.escape(item["title"]),
-               html.escape(item["company"]), html.escape(item["strategy"]), html.escape(item["sector"]),
+               html.escape(item["company"]), "private" if org == "私募" else "public", html.escape(org),
+               html.escape(item["strategy"]), html.escape(item["sector"]),
                views, html.escape(item["date"] or "—")))
 
     def filters(key, values, label):
@@ -1309,22 +1312,27 @@ def build_manager(data):
                            % (key, html.escape(value), html.escape(value)))
         return '<div class="mgr-filter-group"><span class="mgr-filter-label">%s</span>%s</div>' % (label, "".join(buttons))
 
-    strategies, sectors = [], []
+    strategies, sectors, orgs = [], [], []
     for item in data["managers"]:
         if item["strategy"] not in strategies:
             strategies.append(item["strategy"])
         if item["sector"] not in sectors:
             sectors.append(item["sector"])
+        org = item.get("org", "公募")
+        if org not in orgs:
+            orgs.append(org)
 
     total = len(data["managers"])
     title = "基金经理观点｜调研纪要汇总"
-    desc = "按产品类型与赛道归类基金经理观点，点击任一行查看完整调研纪要。"
-    chips = ["%d 位基金经理" % total, "%d 类策略" % len(strategies), "%d 个赛道" % len(sectors),
-             "纪要截至 " + data["asof"]]
+    desc = "按机构类型、策略类型与赛道归类基金经理观点，点击任一行查看完整调研纪要。"
+    chips = ["%d 份纪要" % total, "公募 %d · 私募 %d" % (
+        sum(1 for x in data["managers"] if x.get("org", "公募") == "公募"),
+        sum(1 for x in data["managers"] if x.get("org") == "私募")),
+        "%d 类策略" % len(strategies), "纪要截至 " + data["asof"]]
     auto = ('<div class="fy-auto-note"><span><i></i>纪要由人工整理录入，观点为摘录，'
             '点击行可查看完整纪要原文；仅供研究参考，不构成投资建议。</span></div>')
     body = ('<div class="mgr-wrap">'
-            '<div class="mgr-toolbar">%s%s<div class="mgr-count">当前显示 <b id="mgr-count">%d</b> 位</div></div>'
+            '<div class="mgr-toolbar">%s%s%s<div class="mgr-count">当前显示 <b id="mgr-count">%d</b> 份</div></div>'
             '<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr>'
             '<th>基金经理</th><th>公司</th><th>策略类型</th><th>赛道</th><th>核心观点</th><th>调研日期</th><th></th>'
             '</tr></thead><tbody>%s</tbody></table></div>'
@@ -1335,7 +1343,8 @@ def build_manager(data):
             '<div class="mgr-drawer-meta" id="mgr-drawer-meta"></div></div>'
             '<button class="mgr-drawer-close" id="mgr-drawer-close" aria-label="关闭">×</button></div>'
             '<div class="mgr-drawer-body" id="mgr-drawer-body"></div></aside>'
-            % (filters("strategy", strategies, "策略类型"), filters("sector", sectors, "赛道"),
+            % (filters("org", orgs, "机构类型"), filters("strategy", strategies, "策略类型"),
+               filters("sector", sectors, "赛道"),
                total, "".join(rows), html.escape(data.get("note", ""))))
     text = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>' + title
             + "</title></head><body>" + body + "<script>" + MANAGER_SCRIPT + "</script></body></html>")

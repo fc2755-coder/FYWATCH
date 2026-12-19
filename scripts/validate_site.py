@@ -356,6 +356,10 @@ require(all(len(item["body"]) > 5 for item in manager_source["managers"]),
         "every manager must carry the full transcript")
 require('id="mgr-drawer"' in manager_page and 'data-mgr-filter="all"' in manager_page,
         "manager page must keep the drawer and filters")
+require('data-mgr-key="org"' in manager_page and 'data-mgr-key="strategy"' in manager_page,
+        "manager page must keep the org and strategy filters")
+require(all(('data-org="%s"' % org) in manager_page for org in ("公募", "私募")),
+        "manager page must cover both public and private funds")
 require('href="manager.html"' in home_page, "overview nav must link to the manager page")
 
 node = shutil.which("node")
