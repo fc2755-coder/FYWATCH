@@ -1252,6 +1252,21 @@ MANAGER_SCRIPT = """
   var btn=document.getElementById('mgr-drawer-close');
   if(btn)btn.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.querySelectorAll('.mgr-jump').forEach(function(btn){
+    btn.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var name=btn.getAttribute('data-mgr-name');
+      var row=Array.prototype.find.call(rows,function(r){return r.getAttribute('data-name')===name;});
+      if(!row)return;
+      if(row.hidden){
+        document.querySelectorAll('[data-mgr-key]').forEach(function(x){x.classList.remove('on');});
+        document.querySelectorAll('[data-mgr-filter="all"]').forEach(function(x){x.classList.add('on');});
+        rows.forEach(function(r){r.hidden=false;});
+        if(count)count.textContent=rows.length;
+      }
+      open(row);
+    });
+  });
   var groups=document.querySelectorAll('[data-mgr-filter]');
   groups.forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -1271,7 +1286,43 @@ MANAGER_SCRIPT = """
 """
 
 
-def build_manager(data):
+def manager_summary_html(summary):
+    """页面顶部「重点关注 + 热点话题」总览，管理人标签可点击直达对应纪要。"""
+    def chips(items):
+        out = []
+        for item in items:
+            out.append('<li><span class="mgr-sum-text">%s</span>'
+                       '<button class="mgr-jump" data-mgr-name="%s">%s</button></li>'
+                       % (html.escape(item["text"]), html.escape(item["manager"]), html.escape(item["label"])))
+        return "".join(out)
+
+    focus = "".join(
+        '<article class="mgr-focus-card"><h3>%s</h3><ul class="mgr-sum-list">%s</ul></article>'
+        % (html.escape(block["title"]), chips(block["items"]))
+        for block in summary.get("focus", []))
+    topics = "".join(
+        '<article class="mgr-topic"><div class="mgr-topic-head"><span class="mgr-topic-no">%02d</span>'
+        '<h3>%s</h3>%s</div>'
+        '<p class="mgr-topic-lead">%s%s</p><ul class="mgr-sum-list">%s</ul></article>'
+        % (index, html.escape(topic["title"]),
+           '<span class="mgr-topic-tag">%s</span>' % html.escape(topic["tag"]) if topic.get("tag") else "",
+           html.escape(topic.get("short", "")), html.escape(topic.get("long", "")),
+           chips(topic["items"]))
+        for index, topic in enumerate(summary.get("topics", []), 1))
+    return ('<section class="mgr-summary">'
+            '<div class="mgr-summary-note"><b>阅读说明：</b>%s</div>'
+            '<div class="mgr-summary-block"><div class="mgr-summary-title">'
+            '<span class="mgr-summary-kicker">OVERVIEW</span><h2>重点关注</h2>'
+            '<p>按投资主线归纳，括号内为观点来源；点击标签可直达该管理人完整纪要。</p></div>'
+            '<div class="mgr-focus-grid">%s</div></div>'
+            '<div class="mgr-summary-block"><div class="mgr-summary-title">'
+            '<span class="mgr-summary-kicker">HOT TOPICS</span><h2>热点话题</h2>'
+            '<p>按议题归集买方观点，便于快速定位分歧与共识。</p></div>'
+            '<div class="mgr-topic-list">%s</div></div>'
+            '</section>' % (html.escape(summary.get("scope", "")), focus, topics))
+
+
+def build_manager(data, summary=None):
     rows = []
     for item in data["managers"]:
         views = "".join("<li>%s</li>" % html.escape(v) for v in item["views"])
@@ -1333,7 +1384,7 @@ def build_manager(data):
         "%d 类策略" % len(strategies), "纪要截至 " + data["asof"]]
     auto = ('<div class="fy-auto-note"><span><i></i>纪要由人工整理录入，观点为摘录，'
             '点击行可查看完整纪要原文；仅供研究参考，不构成投资建议。</span></div>')
-    body = ('<div class="mgr-wrap">'
+    body = ('<div class="mgr-wrap">' + (manager_summary_html(summary) if summary else "") +
             '<div class="mgr-toolbar">%s%s%s<div class="mgr-count">当前显示 <b id="mgr-count">%d</b> 份</div></div>'
             '<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr>'
             '<th>基金经理</th><th>公司</th><th>策略类型</th><th>赛道</th><th>核心观点</th><th>调研日期</th><th></th>'
@@ -1647,7 +1698,11 @@ def main():
     manager_path = Path(args.manager_source) if args.manager_source else ROOT / "sources/manager_views.json"
     manager = manager_data(sanitize_sources(read(manager_path)))
     write(ROOT / "sources/manager_views.json", json.dumps(manager, ensure_ascii=False, indent=2) + "\n")
-    write(ROOT / "manager.html", build_manager(manager))
+    summary_path = ROOT / "sources/manager_summary.json"
+    manager_summary = json.loads(read(summary_path)) if summary_path.exists() else None
+    if manager_summary:
+        write(summary_path, json.dumps(manager_summary, ensure_ascii=False, indent=2) + "\n")
+    write(ROOT / "manager.html", build_manager(manager, manager_summary))
 
     insight_path = Path(args.insight_source) if args.insight_source else ROOT / "sources/weekly_insight.json"
     insight = insight_data(sanitize_sources(read(insight_path)))

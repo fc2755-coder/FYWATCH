@@ -360,6 +360,17 @@ require('data-mgr-key="org"' in manager_page and 'data-mgr-key="strategy"' in ma
         "manager page must keep the org and strategy filters")
 require(all(('data-org="%s"' % org) in manager_page for org in ("公募", "私募")),
         "manager page must cover both public and private funds")
+summary_source = json.loads((ROOT / "sources/manager_summary.json").read_text(encoding="utf-8"))
+require('class="mgr-summary"' in manager_page and "重点关注" in manager_page and "热点话题" in manager_page,
+        "manager page must keep the overview blocks")
+require(manager_page.count('class="mgr-topic"') == len(summary_source["topics"]),
+        "manager topics must match the summary source")
+require(summary_source["scope"] in manager_page,
+        "manager page must state the long-term buy-side scope")
+names = {item["name"] for item in manager_source["managers"]}
+jump_targets = set(re.findall(r'data-mgr-name="([^"]+)"', manager_page))
+require(jump_targets and jump_targets <= names,
+        "manager summary jump labels must point to existing managers")
 require('href="manager.html"' in home_page, "overview nav must link to the manager page")
 
 node = shutil.which("node")
