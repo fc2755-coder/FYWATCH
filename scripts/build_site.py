@@ -1312,15 +1312,17 @@ def build_manager(data):
                            % (key, html.escape(value), html.escape(value)))
         return '<div class="mgr-filter-group"><span class="mgr-filter-label">%s</span>%s</div>' % (label, "".join(buttons))
 
-    strategies, sectors, orgs = [], [], []
+    strategies, orgs = [], []
+    counts = {}
     for item in data["managers"]:
         if item["strategy"] not in strategies:
             strategies.append(item["strategy"])
-        if item["sector"] not in sectors:
-            sectors.append(item["sector"])
+        counts[item["sector"]] = counts.get(item["sector"], 0) + 1
         org = item.get("org", "公募")
         if org not in orgs:
             orgs.append(org)
+    # 赛道按样本数从多到少排列，样本数相同按名称，保证筛选条稳定且高频赛道在前。
+    sectors = sorted(counts, key=lambda x: (-counts[x], x))
 
     total = len(data["managers"])
     title = "基金经理观点｜调研纪要汇总"
