@@ -1457,7 +1457,7 @@ def build_insight(data):
         if item.get("tag") and item["tag"] not in tags:
             tags.append(item["tag"])
     title = "本周解读｜资金面观点"
-    desc = "结合机构调研与量化数据：科技抱团、国家队、增量资金、美联储、主题窗口、内需与外需，附关键数据与交叉验证。"
+    desc = "从仓位分位、主动变化与拥挤度出发，拆解科技抱团、政策底、增量资金、外部利率约束与内需外需的结构性机会。"
     chips = [data["asof"] + " 数据截止", "%d 条观点" % len(data["items"]), " · ".join(tags)]
     actions = ""
     auto = ('<div class="fy-auto-note"><span><i></i>周频更新；观点来自当周资金点评，数据截止 '
