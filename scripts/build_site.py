@@ -1323,6 +1323,10 @@ def manager_summary_html(summary):
 
 
 def build_manager(data, summary=None):
+    # 按调研日期由近到远排序；未标注日期的排在最后。
+    data = dict(data)
+    data["managers"] = sorted(data["managers"],
+                              key=lambda item: (item["date"] or "", item["name"]), reverse=True)
     rows = []
     for item in data["managers"]:
         views = "".join("<li>%s</li>" % html.escape(v) for v in item["views"])
@@ -1378,10 +1382,11 @@ def build_manager(data, summary=None):
     total = len(data["managers"])
     title = "基金经理观点｜调研纪要汇总"
     desc = "按机构类型、策略类型与赛道归类基金经理观点，点击任一行查看完整调研纪要。"
+    latest_date = max((x["date"] for x in data["managers"] if x.get("date")), default="")
     chips = ["%d 份纪要" % total, "公募 %d · 私募 %d" % (
         sum(1 for x in data["managers"] if x.get("org", "公募") == "公募"),
         sum(1 for x in data["managers"] if x.get("org") == "私募")),
-        "%d 类策略" % len(strategies), "纪要截至 " + data["asof"]]
+        "%d 类策略" % len(strategies), "最新调研 " + (latest_date or data["asof"])]
     auto = ('<div class="fy-auto-note"><span><i></i>纪要由人工整理录入，观点为摘录，'
             '点击行可查看完整纪要原文；仅供研究参考，不构成投资建议。</span></div>')
     body = ('<div class="mgr-wrap">' + (manager_summary_html(summary) if summary else "") +
