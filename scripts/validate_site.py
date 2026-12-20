@@ -348,6 +348,10 @@ manager_page = (ROOT / "manager.html").read_text(encoding="utf-8")
 manager_source = json.loads((ROOT / "sources/manager_views.json").read_text(encoding="utf-8"))
 require(manager_page.count('class="mgr-row"') == len(manager_source["managers"]),
         "manager rows must match the source managers")
+row_dates = re.findall(r'<td class="mgr-date">([^<]*)</td>', manager_page)
+dated = [d for d in row_dates if d != "—"]
+require(dated == sorted(dated, reverse=True),
+        "manager rows must be ordered by survey date, newest first")
 require(all(item["name"] in manager_page for item in manager_source["managers"]),
         "manager names missing from the page")
 require(all(item["views"] for item in manager_source["managers"]),
