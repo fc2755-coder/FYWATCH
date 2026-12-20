@@ -164,8 +164,9 @@ def header(active, title, description, chips, actions=""):
 def assets_and_refresh(title):
     return ('<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">'
             '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
+            '<link rel="preload" href="assets/site.css" as="style">'
             '<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/modules.css">'
-            '<script src="assets/protect.js"></script>'
+            '<script defer src="assets/protect.js"></script>'
             '<title>' + html.escape(title) + '</title>')
 
 
@@ -186,19 +187,32 @@ def finish_page(body, title):
     # 缓存源已带 robots 元信息，重建时先去重，避免重复标签累积。
     body = re.sub(r'<meta name="robots"[^>]*>\s*', "", body)
     body = body.replace("</head>", assets_and_refresh(title) + "\n</head>", 1)
-    body = body.replace("</body>", DISCLAIMER + '<script src="assets/site.js"></script>\n</body>', 1)
+    body = body.replace("</body>", DISCLAIMER + '<script defer src="assets/site.js"></script>\n</body>', 1)
     # 数据脚本加版本号，避免浏览器沿用旧缓存导致页面显示上一交易日快照。
     stamp = datetime.now(BJT).strftime("%Y%m%d%H%M%S")
     for name in ("margin", "national_live"):
         body = re.sub(r'<script src="data/%s\.js(?:\?v=[^"]*)?"></script>' % name,
                       '<script src="data/%s.js?v=%s"></script>' % (name, stamp), body)
-    return sanitize_sources(ensure_script_ids(stamp_assets(body, stamp)))
+    body = sanitize_sources(ensure_script_ids(stamp_assets(body, stamp)))
+    # 最后一步：protect.js 与 site.js 延迟执行，不阻塞首屏渲染。
+    # （echarts 必须保持同步——页面内联图表脚本在解析时立即读取它。）
+    for name in ("protect.js", "site.js"):
+        body = re.sub(r'<script src="(assets/%s)"' % re.escape(name),
+                      r'<script defer src="\1"', body)
+    return body
+
+
+# 不随构建变化的静态库：使用固定版本号，让浏览器长期缓存、跨页面复用。
+STABLE_ASSETS = {"assets/echarts.min.js": "5.5"}
 
 
 def stamp_assets(text, stamp):
     """给 assets 下的样式与脚本加版本号，避免浏览器沿用旧缓存。"""
-    return re.sub(r'(assets/[A-Za-z0-9_.-]+\.(?:css|js))(?:\?v=[^"\']*)?',
-                  lambda match: "%s?v=%s" % (match.group(1), stamp), text)
+    def repl(match):
+        path = match.group(1)
+        version = STABLE_ASSETS.get(path, stamp)
+        return "%s?v=%s" % (path, version)
+    return re.sub(r'(assets/[A-Za-z0-9_.-]+\.(?:css|js))(?:\?v=[^"\']*)?', repl, text)
 
 
 def tag_sections(text):
@@ -1579,6 +1593,10 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source, i
             '</head>',
             '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">'
             '<script src="assets/protect.js"></script></head>', 1)
+    # 全部注入完成后再统一加 defer（此时标签可能已带 ?v= 版本号）。
+    for name in ("protect.js", "site.js"):
+        index_text = re.sub(r'<script src="(assets/%s(?:\?v=[^"]*)?)"' % re.escape(name),
+                            r'<script defer src="\1"', index_text)
     write(index_path, index_text)
     return summary
 
