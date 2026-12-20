@@ -162,8 +162,12 @@ require((ROOT / "robots.txt").exists() and "Disallow: /" in (ROOT / "robots.txt"
 protect_text = (ROOT / "assets/protect.js").read_text(encoding="utf-8")
 require("fy-protect-watermark" not in protect_text and "refreshWatermark" not in protect_text,
         "visitor watermark must be removed")
-require("fy-protect-mask" in protect_text and "copy" in protect_text,
-        "content mask and copy protection must remain")
+# 按用户要求：取消复制、选中、右键、截图与失焦遮罩限制，仅保留打印与导出拦截。
+require("fy-protect-mask" in protect_text,
+        "print and export guard must remain")
+for banned in ("user-select", "contextmenu", "selectstart", "printscreen", "addEventListener('blur'"):
+    require(banned not in protect_text,
+            "copy and blur restrictions must stay removed: %s" % banned)
 margin_source_text = (ROOT / "data/margin.js").read_text(encoding="utf-8")
 require(not INSTITUTION_PATTERN.search(margin_source_text), "institution name remains in margin data sources")
 require("三大宽基ETF净流入" in national and "汇金系ETF净流入" in national,
