@@ -12,9 +12,7 @@
 
   var style = document.createElement('style');
   style.textContent = [
-    'html.fy-protected,html.fy-protected body{user-select:none!important;-webkit-user-select:none!important}',
-    'html.fy-protected *{-webkit-touch-callout:none!important}',
-    'html.fy-protected img,html.fy-protected canvas,html.fy-protected svg{-webkit-user-drag:none!important}',
+    /* 文本选中与图片拖拽限制已取消 */
     '#fy-protect-mask{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;background:#f4f7fc;color:#14365e;text-align:center;font-family:"Microsoft YaHei","PingFang SC",sans-serif}',
     'html.fy-masked #fy-protect-mask{display:flex}',
     '#fy-protect-mask b{display:block;font-size:24px;font-weight:500;margin-bottom:10px}',
@@ -90,39 +88,10 @@
       } catch (error) { /* ignore */ }
     }
 
-    document.addEventListener('contextmenu', block, true);
-    document.addEventListener('copy', block, true);
-    document.addEventListener('cut', block, true);
-    document.addEventListener('selectstart', block, true);
-    document.addEventListener('dragstart', block, true);
+    // 复制、右键、选中、拖拽限制已取消，页面可正常操作。
     document.addEventListener('beforeprint', function () { mask(true, '打印已禁用'); });
 
-    document.addEventListener('keydown', function (event) {
-      var key = (event.key || '').toLowerCase();
-      var modifier = event.ctrlKey || event.metaKey;
-      if (key === 'printscreen') {
-        mask(true, '检测到截图操作');
-        clearClipboard();
-        block(event);
-        return;
-      }
-      if (modifier && event.shiftKey && ['3', '4', '5'].indexOf(key) >= 0) {
-        mask(true, '检测到截图操作');
-        block(event);
-        return;
-      }
-      if (key === 'f12' || (modifier && event.shiftKey && ['i', 'j', 'c'].indexOf(key) >= 0) ||
-          (modifier && ['c', 'x', 's', 'u', 'p', 'a'].indexOf(key) >= 0)) {
-        block(event);
-      }
-    }, true);
-
-    document.addEventListener('keyup', function (event) {
-      if ((event.key || '').toLowerCase() === 'printscreen') {
-        mask(true, '检测到截图操作');
-        clearClipboard();
-      }
-    }, true);
+    // 截图键与开发者工具快捷键拦截已取消。
 
     document.addEventListener('click', function (event) {
       var target = event.target && event.target.closest ? event.target.closest('button,a') : null;
@@ -134,11 +103,7 @@
       }
     }, true);
 
-    window.addEventListener('blur', function () { mask(true, '窗口失焦，内容已隐藏'); });
-    window.addEventListener('focus', function () { window.setTimeout(function () { mask(false); }, 300); });
-    document.addEventListener('visibilitychange', function () {
-      mask(document.hidden, '页面离开前台，内容已隐藏');
-    });
+    // 失焦与切换标签页不再遮罩：切回页面时图表与内容应立即可见。
     window.print = function () { mask(true, '打印已禁用'); };
 
     whenReady(function () {
