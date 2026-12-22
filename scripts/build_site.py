@@ -389,6 +389,11 @@ def build_national_summary_card(text):
     huijin_daily_total = sum(group_daily.values())
     huijin_weekly_total = sum(group_weekly.values())
 
+    # 日期从上游序列派生，避免 national_broad.json 的 asof/week_start 停留在旧截面。
+    nc_dates = json_after(text, "var NC = ")["dates"]
+    asof = nc_dates[-1]
+    week_start = broad.get("week_start") or asof
+
     def block(name, daily, weekly):
         return ('<div class="fy-etf-block"><b>%s</b>'
                 '<span>当日 <em class="%s">%s</em></span>'
@@ -413,11 +418,11 @@ def build_national_summary_card(text):
         '</div><div class="fy-etf-blocks fy-etf-groups">%s</div></div>'
         '</div>'
     ) % (
-        broad["asof"], value_class(broad_daily_total), signed_value(broad_daily_total),
-        broad["week_start"], broad["asof"], value_class(broad_weekly_total), signed_value(broad_weekly_total),
+        asof, value_class(broad_daily_total), signed_value(broad_daily_total),
+        week_start, asof, value_class(broad_weekly_total), signed_value(broad_weekly_total),
         broad_blocks,
-        broad["asof"], value_class(huijin_daily_total), signed_value(huijin_daily_total),
-        broad["week_start"], broad["asof"], value_class(huijin_weekly_total), signed_value(huijin_weekly_total),
+        asof, value_class(huijin_daily_total), signed_value(huijin_daily_total),
+        week_start, asof, value_class(huijin_weekly_total), signed_value(huijin_weekly_total),
         huijin_blocks,
     )
     start, end = div_span(text, '<div class="kpi fy-kpi-etf">')
