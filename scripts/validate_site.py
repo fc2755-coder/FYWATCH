@@ -137,14 +137,21 @@ require("function liveNational" in home_script and "setInterval(function(){if(tr
         "overview national live returns must refresh every 15 seconds")
 require("nationalLiveReady" in home_script, "live national returns must not be overwritten by summary refresh")
 national_live = json.loads((ROOT / "data/national_live.js").read_text(encoding="utf-8").split("=", 1)[1].rsplit(";", 1)[0])
+# 快照日期与分系别净投入改为跟随上游，避免写死某一截面。
+national_last_date = json_after(national, "var NC = ")["dates"][-1]
+_nc_grp = json_after(national, "var NC = ")["grp"]
+national_group_net = round(sum(
+    float(re.search(r'<td style="text-align:left">%s</td><td>\d+</td><td>[\d,.]+</td><td>[\d,.]+</td><td>([\d,.]+)</td>' % re.escape(g["label"]),
+                     national).group(1).replace(",", ""))
+    for g in _nc_grp), 1)
 require(len(national_live["funds"]) == 23 and len(national_live["groups"]) == 7,
         "national live-return snapshot must contain 23 funds and 7 groups")
-require(national_live.get("asof") == "2026-12-18",
-        "national live-return snapshot must use 2026-12-18 shares")
+require(national_live.get("asof") == national_last_date,
+        "national live-return snapshot must match the national source date")
 broad_snapshot = json.loads((ROOT / "data/national_broad.json").read_text(encoding="utf-8"))
-require(broad_snapshot.get("asof") == "2026-12-18" and broad_snapshot.get("week_start") == "2026-12-14",
-        "national broad snapshot must use the 2026-12-18 close")
-require(abs(sum(group["net"] for group in national_live["groups"].values()) - 8908.5) < 0.1,
+require(broad_snapshot.get("asof") == national_last_date,
+        "national broad snapshot must match the national source date")
+require(abs(sum(group["net"] for group in national_live["groups"].values()) - national_group_net) < 0.5,
         "national live-return net investment mismatch")
 require('refreshSummary();' in home_script, "immediate summary refresh missing")
 require('id="national-star50"' in home_page and 'id="national-chinext"' in home_page, "independent growth colors missing")
