@@ -118,8 +118,10 @@ require("下一笔解禁" in home_page and "下一笔解禁" in home_script,
 require((unlock_next.get("next_name") or "") in unlock,
         "overview unlock next event must come from the source data")
 nb_dates = json_after(national, "var NB_DATES = ")
-require(summary_data["margin"]["net_buy_date"].endswith(nb_dates[-1]),
-        "overview margin net-buy date must match the national net-buy series")
+# 净买入日期允许两种来源：上游 KPI 的最新口径（EDB 额度耗尽后由橘子口径顶上），
+# 或 NB_* 历史序列末值；两者都必须不早于历史序列末值。
+require(summary_data["margin"]["net_buy_date"][5:] >= nb_dates[-1],
+        "overview margin net-buy date must not precede the national net-buy series")
 require("hero-tags" not in home_page, "overview hero module tags must be removed")
 require(all(item in home_page for item in
             ("公募基金", "行业比较", "解禁", "国家队", "两融净买入", "国家队持仓收益率", "两融维保比例推算")),
