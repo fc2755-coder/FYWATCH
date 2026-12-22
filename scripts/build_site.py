@@ -347,8 +347,8 @@ def simplify_national_history(text, date=None):
                         '<div id="chart6b" class="chart" style="height:460px;"></div>', 1)
     text = text.replace('grid: { left: 56, right: 24, top: 34, bottom: 30 }',
                         'grid: { left: 56, right: 24, top: 72, bottom: 30 }', 1)
-    text = text.replace('<div class="row2">\n      <div>\n        <div class="panel-title">24年以来救市事件',
-                        '<div class="row2 fy-national-remove">\n      <div>\n        <div class="panel-title">24年以来救市事件', 1)
+    text = re.sub(r'<div class="row2">(\s*<div>\s*<div class="panel-title">24年以来救市事件)',
+                  r'<div class="row2 fy-national-remove">\1', text, count=1)
     text = text.replace('<div class="scrollbox" style="margin-top:14px; max-height:300px;">',
                         '<div class="scrollbox fy-national-remove" style="margin-top:14px; max-height:300px;">', 1)
     text = text.replace('<div class="scrollbox" style="margin-top:14px; max-height:220px;">',
@@ -539,8 +539,8 @@ def national_date(text):
 def build_national(source, mode, date):
     text = tag_national_logic(tag_sections(source))
     text = text.replace('<div class="header">', '<div class="header fy-original-header">', 1)
-    text = text.replace('<div class="kpi">\n      <div class="label">④ 宽基ETF',
-                        '<div class="kpi fy-kpi-etf">\n      <div class="label">① 宽基ETF', 1)
+    text = re.sub(r'<div class="kpi">(\s*)<div class="label">④ 宽基ETF',
+                  r'<div class="kpi fy-kpi-etf">\1<div class="label">① 宽基ETF', text, count=1)
     text = re.sub(r'<script src="https://cdn\.jsdelivr\.net/npm/echarts@5/dist/echarts\.min\.js"></script>',
                   '<script src="assets/echarts.min.js"></script>', text)
     text = unify_national_july_base(text)
@@ -635,7 +635,7 @@ def transform_margin_common(source, mode, date):
 
 def national_margin_fragment(national):
     start = national.index('<div class="wrap">')
-    script_start = national.index('<script>\nvar CONC_DATES')
+    script_start = re.search(r'<script>\s*var CONC_DATES', national).start()
     fragment = national[start:script_start]
     script = national[script_start:national.index('</script>', script_start) + 9]
     fragment = tag_sections(fragment)
@@ -1476,9 +1476,15 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source, i
     nc = json_after(national, "var NC = ")
     group_returns = {g["label"]: g["pnl_pct"] for g in nc["grp"]}
     groups = json_after(national, "var HJ_GROUPS = ")
+    # 融资净买入：NB_* 历史序列为 iFinD EDB 口径；上游 EDB 额度耗尽后 KPI 改用橘子口径，
+    # 因此优先取上游 KPI 里的最新净买入，取不到时回退到 NB_VAL 末值。
     margin_net_buy = json_after(national, "var NB_VAL = ")[-1]
     nb_last = json_after(national, "var NB_DATES = ")[-1]
     net_buy_date = nb_last if len(nb_last) == 10 else "%s-%s" % (nc["dates"][-1][:4], nb_last)
+    kpi_net = re.search(r"(\d{2}-\d{2})\s*橘\s*融资净买入\s*<span class=\"\w+\">([+-]?[\d.]+)亿</span>", national)
+    if kpi_net:
+        net_buy_date = "%s-%s" % (nc["dates"][-1][:4], kpi_net.group(1))
+        margin_net_buy = float(kpi_net.group(2))
     margin = json_after(margin_data, "var DATA = ")
     cohort = fund["cohort"]
     active_desc = sorted((x for x in fund["weekly"] if x.get("week_active") is not None and x["week_active"] > 0),
