@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NATIONAL_URL = "https://raw.githubusercontent.com/fc2755-coder/SWSMULiquidityWatch/main/index.html"
 MARGIN_URL = "https://raw.githubusercontent.com/fc2755-coder/liangrongweibao/main/index.html"
 ECHARTS_URL = "https://raw.githubusercontent.com/fc2755-coder/liangrongweibao/main/echarts.min.js"
-UNLOCK_URL = "https://unlock-pressure-dashboard.app.workbuddy.host/?sharecode=3SL7PWTC75&shareId=d2372b025cd8410d86ce050225840cec"
+UNLOCK_URL = "https://unlock-pressure-dashboard-12633.app.workbuddy.host/?sharecode=N5BASRTFUO"
 INDUSTRY_API = "https://api.github.com/repos/fc2755-coder/SWSMUindustryComparison/contents/docs"
 BJT = timezone(timedelta(hours=8))
 AUTHOR_BLOCK = '<div class="fy-author">作者：申万菱信基金 陈丰源　|　联系方式：chenfy@swsmu.com</div>'
@@ -1491,6 +1491,12 @@ def build_summary(national, margin_data, fund, unlock_source, industry_source, i
         net_buy_date = "%s-%s" % (nc["dates"][-1][:4], kpi_net.group(1))
         margin_net_buy = float(kpi_net.group(2))
     margin = json_after(margin_data, "var DATA = ")
+    # 两融模块自带净买入口径（mnb_last/mnb_date）；当其日期不早于 NB/橘 KPI 推导日期时，
+    # 以两融模块自身数值为准，保证总览结论与两融页面的同一指标同值。
+    m_kpi = margin["kpi"]
+    if m_kpi.get("mnb_date") and m_kpi["mnb_date"] >= net_buy_date:
+        net_buy_date = m_kpi["mnb_date"]
+        margin_net_buy = m_kpi.get("mnb_last") if m_kpi.get("mnb_last") is not None else margin_net_buy
     cohort = fund["cohort"]
     active_desc = sorted((x for x in fund["weekly"] if x.get("week_active") is not None and x["week_active"] > 0),
                          key=lambda x: x["week_active"], reverse=True)
