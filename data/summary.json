@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 14:57:57",
+  "generated_at": "2026-12-23 18:54:31",
   "national": {
     "date": "2026-12-22",
     "pnl_yi": -411.81,
@@ -13,14 +13,14 @@
   },
   "margin": {
     "official_date": "2026-12-22",
-    "official_wb": 251.2833,
-    "balance_yi": 22231.3,
-    "estimate_wb": 247.4323,
-    "estimate_delta": -3.851,
-    "estimate_at": "2026-12-23 14:57",
+    "official_wb": 251.28,
+    "balance_yi": 22231.37,
+    "estimate_wb": 247.4528,
+    "estimate_delta": -3.8272,
+    "estimate_at": "2026-12-23 15:32",
     "net_buy_date": "2026-12-21",
     "net_buy_yi": 37.33,
-    "conclusion": "最新变化：12-22 官方维保 251.28%、两融余额 22231.30 亿；12-21 融资净买入 +37.3 亿"
+    "conclusion": "最新变化：12-22 官方维保 251.28%、两融余额 22231.37 亿；12-21 融资净买入 +37.3 亿"
   },
   "fund": {
     "date": "2026-12-18",
