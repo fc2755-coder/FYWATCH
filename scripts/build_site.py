@@ -818,14 +818,16 @@ def fetch_industry_latest():
     if not candidates:
         raise ValueError("上游未找到行业比较日期文件")
     date, item = max(candidates, key=lambda x: x[0])
+    # 页面 modelData 的 asof 为带横线格式（2026-12-18），元数据与其保持一致，避免校验失败。
+    date_iso = "%s-%s-%s" % (date[:4], date[4:6], date[6:])
     meta_path = ROOT / "sources/industry_meta.json"
     meta = json.loads(read(meta_path)) if meta_path.exists() else {}
     cache = ROOT / "sources/industry_template.html"
-    if meta.get("sha") == item.get("sha") and meta.get("asof") == date and cache.exists():
+    if meta.get("sha") == item.get("sha") and meta.get("asof") == date_iso and cache.exists():
         return read(cache)
     source = fetch(item["download_url"]).decode("utf-8").replace("\r\n", "\n")
     write(cache, source)
-    write(meta_path, json.dumps({"asof": date, "sha": item.get("sha"), "filename": item["name"]}, ensure_ascii=False, indent=2) + "\n")
+    write(meta_path, json.dumps({"asof": date_iso, "sha": item.get("sha"), "filename": item["name"]}, ensure_ascii=False, indent=2) + "\n")
     return source
 
 
