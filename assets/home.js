@@ -45,7 +45,6 @@
     text('upd-industry',md(i.date)+' 周度');
     text('upd-unlock',md(u.date)+' 日度');
     text('upd-national',md(n.date)+' 日度');
-    text('upd-netbuy',md(m.net_buy_date)+' 日度');
     text('upd-natlive',todayMD()+' 实时');
     text('upd-marginlive',todayMD()+' 实时');
     ['national','margin','fund','unlock','industry'].forEach(function(k){text(k+'-conclusion',(s[k]||{}).conclusion||'—');});
