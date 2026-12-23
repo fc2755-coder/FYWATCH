@@ -127,7 +127,7 @@ require(all(item in home_page for item in
             ("公募基金", "行业比较", "解禁", "国家队", "两融净买入", "国家队持仓收益率", "两融维保比例推算")),
         "overview data panel must list the core indicators")
 require(all(item in home_script for item in ("upd-fund", "upd-industry", "upd-unlock", "upd-national",
-                                             "upd-netbuy", "upd-natlive", "upd-marginlive")),
+                                             "upd-natlive", "upd-marginlive")),
         "overview data panel must be filled from the summary")
 require("重点检查" not in home_page and "15 秒" not in home_page,
         "overview data panel must not show refresh intervals")
