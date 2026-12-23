@@ -314,7 +314,8 @@ require(summary["national"]["date"] == json_after(national, "var NC = ")["dates"
 require(summary["unlock"]["date"] == json_after(unlock, "const D =")["cutoff"], "unlock summary date mismatch")
 require(f'"asof":"{summary["industry"]["date"]}"' in industry, "industry summary date mismatch")
 industry_meta = json.loads((ROOT / "sources/industry_meta.json").read_text(encoding="utf-8"))
-require(industry_meta.get("asof") == summary["industry"]["date"], "industry source metadata date mismatch")
+require((industry_meta.get("asof") or "").replace("-", "") == summary["industry"]["date"].replace("-", ""),
+        "industry source metadata date mismatch")
 require(summary["industry"]["date"].replace("-", "") in industry_meta.get("filename", ""),
         "industry source filename lost upstream date")
 
