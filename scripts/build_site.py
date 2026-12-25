@@ -631,7 +631,7 @@ def transform_margin_common(source, mode, date):
         title = "两融｜杠杆风险与资金行为"
         desc = "展示模型推算、官方 T+1、维保走势、60 日明细，以及余额、融资净买入和行业维度。"
         actions = '<a class="fy-btn primary" href="margin-logic.html">进入核心逻辑 →</a>'
-        chips = [date + " 官方值", "盘中 15 秒推算", "红涨绿跌"]
+        chips = [datetime.now(timezone(timedelta(hours=8))).strftime("%m-%d") + " 实时推算更新", "盘中 15 秒推算", "红涨绿跌"]
         intro = header("margin", title, desc, chips, actions)
         auto = '<div class="fy-auto-note"><span><i></i>实时值由行情驱动模型推算；官方值 T+1 发布，二者不可混为同一口径。</span></div>'
         text = re.sub(r'<body>', '<body class="fy-source-page fy-margin-main">' + intro + auto, text, count=1)
