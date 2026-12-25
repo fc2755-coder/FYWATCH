@@ -12,6 +12,7 @@
     var n=s.national||{},m=s.margin||{},f=s.fund||{},u=s.unlock||{},i=s.industry||{};
     if(!nationalLiveReady)text('national-date',n.date||'—');
     text('national-daily',sign(n.daily_net,1)+' 亿');color('national-daily',n.daily_net);
+    text('national-daily-label',md(n.date)+' 当日净流入');
     text('national-week',sign(n.week_net,1)+' 亿');color('national-week',n.week_net);
     if(!nationalLiveReady){
       text('national-return',sign(n.return_pct,2)+'%');color('national-return',n.return_pct);
@@ -115,7 +116,7 @@
         text('national-hs300',sign(returns['沪深300系'],2)+'%');color('national-hs300',returns['沪深300系']);
         text('national-star50',sign(returns['科创50系'],2)+'%');color('national-star50',returns['科创50系']);
         text('national-chinext',sign(returns['创业板系'],2)+'%');color('national-chinext',returns['创业板系']);
-        if(ts)text('national-date','行情 '+ts.slice(8,10)+':'+ts.slice(10,12)+' · 份额 '+nationalLive.asof.slice(5));
+        if(ts){var dd=new Date(),bb=new Date(dd.getTime()+(dd.getTimezoneOffset()+480)*60000),tmd=(bb.getMonth()+1<10?'0':'')+(bb.getMonth()+1)+'-'+(bb.getDate()<10?'0':'')+bb.getDate();text('national-date',tmd+' 实时推算收益率');}
         text('national-live-note','盘中估算 · 基于 '+nationalLive.asof+' 收盘份额与实时价格');
       }catch(e){text('national-live-note','行情连接待重试 · 显示最近快照')}
       if(s.parentNode)s.parentNode.removeChild(s);
