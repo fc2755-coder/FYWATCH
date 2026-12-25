@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 12:13:30",
+  "generated_at": "2026-12-25 15:30:29",
   "national": {
     "date": "2026-12-24",
     "pnl_yi": -502.44,
@@ -15,9 +15,9 @@
     "official_date": "2026-12-24",
     "official_wb": 249.1175,
     "balance_yi": 22137.44,
-    "estimate_wb": 246.2481,
-    "estimate_delta": -2.8694,
-    "estimate_at": "2026-12-25 12:05",
+    "estimate_wb": 244.8953,
+    "estimate_delta": -4.2222,
+    "estimate_at": "2026-12-25 15:30",
     "net_buy_date": "2026-12-24",
     "net_buy_yi": -14.0,
     "conclusion": "最新变化：12-24 官方维保 249.12%、两融余额 22137.44 亿；12-24 融资净买入 -14.0 亿"
