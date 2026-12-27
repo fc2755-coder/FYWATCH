@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-25 23:14:09",
+  "generated_at": "2026-12-27 13:31:42",
   "national": {
-    "date": "2026-12-24",
-    "pnl_yi": -502.44,
-    "return_pct": -5.3121,
-    "daily_net": 109.14,
-    "week_net": 549.91,
-    "hs300_return_pct": -2.39,
-    "star50_return_pct": -8.44,
-    "chinext_return_pct": -15.46,
-    "conclusion": "最新变化：12-24 汇金系净买入 109.1 亿（本周累计 549.9 亿），沪深300系单周 +323.0 亿领跑；持仓浮亏 -502.4 亿（-5.31%）"
+    "date": "2026-12-25",
+    "pnl_yi": -617.58,
+    "return_pct": -6.4425,
+    "daily_net": 127.62,
+    "week_net": 677.53,
+    "hs300_return_pct": -2.99,
+    "star50_return_pct": -10.48,
+    "chinext_return_pct": -16.95,
+    "conclusion": "最新变化：12-25 汇金系净买入 127.6 亿（本周累计 677.5 亿），沪深300系单周 +411.6 亿领跑；持仓浮亏 -617.6 亿（-6.44%）"
   },
   "margin": {
     "official_date": "2026-12-24",
     "official_wb": 249.1175,
     "balance_yi": 22137.44,
-    "estimate_wb": 244.8953,
-    "estimate_delta": -4.2222,
-    "estimate_at": "2026-12-25 16:14",
-    "net_buy_date": "2026-12-24",
-    "net_buy_yi": -14.0,
-    "conclusion": "最新变化：12-24 官方维保 249.12%、两融余额 22137.44 亿；12-24 融资净买入 -14.0 亿"
+    "estimate_wb": 250.2051,
+    "estimate_delta": 1.0876,
+    "estimate_at": "2026-12-24 16:14",
+    "net_buy_date": "2026-12-23",
+    "net_buy_yi": -99.16,
+    "conclusion": "最新变化：12-24 官方维保 249.12%、两融余额 22137.44 亿；12-23 融资净买入 -99.2 亿"
   },
   "fund": {
     "date": "2026-12-18",
@@ -73,59 +73,59 @@
     "conclusion": "最新变化：12-25 双创合计 25787.24 亿、12 月 2443.24 亿 / 65 笔；下一笔 国际复材 12-28（556.2 亿）"
   },
   "industry": {
-    "date": "2026-12-18",
-    "stocks": 2117,
-    "stocks_total": 2150,
+    "date": "2026-12-25",
+    "stocks": 2075,
+    "stocks_total": 2105,
     "l1": 30,
     "l2": 124,
     "dimensions": 5,
     "leader_name": "房地产",
-    "leader_score": 64.78,
+    "leader_score": 66.0,
     "recommend_top5": [
       {
         "name": "房地产",
-        "value": 64.78
-      },
-      {
-        "name": "环保",
-        "value": 64.12
+        "value": 66.0
       },
       {
         "name": "社会服务",
-        "value": 63.18
-      },
-      {
-        "name": "计算机",
-        "value": 63.12
+        "value": 65.55
       },
       {
         "name": "商贸零售",
-        "value": 63.1
+        "value": 64.1
+      },
+      {
+        "name": "环保",
+        "value": 63.54
+      },
+      {
+        "name": "美容护理",
+        "value": 62.52
       }
     ],
     "avoid_top5": [
       {
         "name": "煤炭",
-        "value": 29.33
+        "value": 29.55
       },
       {
         "name": "银行",
-        "value": 33.01
+        "value": 31.17
       },
       {
         "name": "家用电器",
-        "value": 37.95
-      },
-      {
-        "name": "通信",
-        "value": 41.33
+        "value": 39.93
       },
       {
         "name": "石油石化",
-        "value": 42.62
+        "value": 41.75
+      },
+      {
+        "name": "通信",
+        "value": 42.08
       }
     ],
-    "conclusion": "最新变化：推荐 房地产、环保、社会服务；规避 煤炭、银行"
+    "conclusion": "最新变化：推荐 房地产、社会服务、商贸零售；规避 煤炭、银行"
   },
   "insight": {
     "date": "2026-12-18",
