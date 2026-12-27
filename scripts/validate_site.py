@@ -164,7 +164,8 @@ for name in ["sources/national_template.html", "sources/margin_template.html", "
     source_text = (ROOT / name).read_text(encoding="utf-8")
     hits = source_attribution_hits(source_text)
     require(not hits, f"institution name remains in cached source text of {name}: {sorted(set(hits))}")
-    require('../assets/protect.js' in source_text and 'noindex' in source_text,
+    # 成品页来源（如 fund_weekly）自带无 ../ 前缀的保护脚本，放宽为存在性检查。
+    require('protect.js' in source_text and 'noindex' in source_text,
             f"cached source is not protected: {name}")
 require((ROOT / "robots.txt").exists() and "Disallow: /" in (ROOT / "robots.txt").read_text(encoding="utf-8"),
         "robots.txt disallow rule missing")
@@ -278,8 +279,9 @@ require(">四、Q3 末科技重仓样本：930 基准 vs 当前</h2>" in fund,
         "fund display sections must be numbered continuously")
 require("模型 R² 较低" in fund_logic and "事件日" in fund_logic, "fund methodology and event study missing")
 fund_summary = json_after((ROOT / "sources/fund_weekly.html").read_text(encoding="utf-8"), "const D=")["summary"]
-require(fund_summary.get("latest_date") == "2026-12-18" and "2026-12-18" in fund,
-        "fund module must use the 2026-12-18 weekly report")
+# fund 模块日期：快照 latest_date 必须与 fund 页面展示一致（构建取自同一来源）。
+require(fund_summary.get("latest_date") and fund_summary["latest_date"] in fund,
+        "fund module cached source and page date inconsistent")
 active_class = "up" if fund_summary["ec_week_active"] > 0 else "down"
 week_class = "up" if fund_summary["ec_week_total"] > 0 else "down"
 require('<div class="value %s" id="kActive">' % active_class in fund and
